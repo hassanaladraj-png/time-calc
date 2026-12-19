@@ -1,0 +1,11 @@
+{
+  "name": "Time Calc — HHMM Calculator",
+  "short_name": "Time Calc",
+  "description": "Offline-ready HHMM time adding calculator with 24h Next Day rollover.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14"
+}
