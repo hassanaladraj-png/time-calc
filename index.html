@@ -2,48 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="app-version" content="1.5" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Time Calc" />
-  <meta name="theme-color" content="#0a0c10" />
+  <meta name="theme-color" content="#0B0D11" />
   <link rel="manifest" href="./manifest.json" />
   <title>Time Calc — Precision HHMM &amp; Decimal Hour Calculator</title>
   <style>
     :root {
-      /* Deep Obsidian-Graphite Hardware Palette */
-      --bg-base: #0a0c10;
-      --bg-elevated: #11151d;
-      --bg-glass: rgba(22, 27, 37, 0.72);
-      --bg-glass-strong: rgba(28, 35, 48, 0.88);
-      --bg-lcd: #06080c;
+      /* Luxury iOS Dark-Hardware Palette */
+      --bg-base: #0B0D11;
+      --bg-card: #13161D;
+      --bg-elevated: #1A1E27;
+      --bg-glass: rgba(19, 22, 29, 0.78);
+      --bg-glass-strong: rgba(26, 30, 39, 0.92);
+      --bg-lcd: #07090D;
 
       --hairline: rgba(255, 255, 255, 0.08);
       --hairline-strong: rgba(255, 255, 255, 0.14);
-      --specular: rgba(255, 255, 255, 0.12);
 
-      --text-primary: #f5f7fa;
-      --text-secondary: #98a2b3;
-      --text-muted: #667085;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
 
       /* Accents */
-      --amber: #ff9f0a;
-      --amber-deep: #ff8c00;
-      --amber-soft: rgba(255, 159, 10, 0.15);
-      --amber-border: rgba(255, 159, 10, 0.42);
-      --amber-glow: rgba(255, 159, 10, 0.32);
+      --amber: #F59E0B;
+      --amber-warm: #FB923C;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(245, 158, 11, 0.42);
+      --amber-glow: rgba(245, 158, 11, 0.3);
 
-      --emerald: #30d158;
-      --emerald-soft: rgba(48, 209, 88, 0.14);
-      --emerald-border: rgba(48, 209, 88, 0.36);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.36);
 
-      --cyan: #38bdf8;
-      --cyan-soft: rgba(56, 189, 248, 0.14);
-      --cyan-border: rgba(56, 189, 248, 0.38);
+      --cyan: #22D3EE;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --cyan-border: rgba(34, 211, 238, 0.4);
+      --cyan-glow: rgba(34, 211, 238, 0.28);
 
-      --rose: #ff453a;
-      --rose-soft: rgba(255, 69, 58, 0.14);
-      --rose-border: rgba(255, 69, 58, 0.35);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.36);
 
       --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
@@ -62,13 +64,11 @@
       max-height: 100dvh;
       overflow: hidden;
       background:
-        radial-gradient(110% 70% at 50% -10%, #161d2b 0%, #0d1118 48%, #0a0c10 100%);
+        radial-gradient(110% 70% at 50% -12%, #181D29 0%, #0E1117 48%, #0B0D11 100%);
       color: var(--text-primary);
       font-family: var(--font-display);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      user-select: none;
-      -webkit-user-select: none;
     }
 
     button {
@@ -79,11 +79,18 @@
       cursor: pointer;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
       outline: none;
     }
 
     button:focus-visible {
-      box-shadow: 0 0 0 2px var(--amber);
+      box-shadow: 0 0 0 2px var(--cyan);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .hidden {
@@ -91,7 +98,7 @@
     }
 
     /* =========================================================================
-       APP SHELL (100dvh, Safe-Area Aware, Zero Page Scroll)
+       APP SHELL (100dvh, Safe-Area Aware, Zero Vertical Scroll)
        ========================================================================= */
     .app-shell {
       width: 100%;
@@ -109,14 +116,14 @@
     }
 
     /* =========================================================================
-       TWO-ROW NON-OVERLAPPING iOS HEADER
+       TWO-ROW NON-OVERLAPPING TOP CHROME
        ========================================================================= */
     .app-header {
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
-      margin-bottom: 0.6rem;
+      gap: 0.48rem;
+      margin-bottom: 0.58rem;
     }
 
     /* Row 1: App Bar */
@@ -124,14 +131,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
+      gap: 0.5rem;
       min-height: 36px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.52rem;
       min-width: 0;
     }
 
@@ -140,17 +147,17 @@
       height: 32px;
       flex-shrink: 0;
       border-radius: 10px;
-      background: linear-gradient(155deg, #ffb340 0%, #ff9f0a 52%, #e07600 100%);
-      border: 1px solid rgba(255, 224, 166, 0.45);
-      box-shadow: 0 4px 14px rgba(255, 159, 10, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      background: linear-gradient(155deg, #FB923C 0%, #F59E0B 55%, #D97706 100%);
+      border: 1px solid rgba(254, 215, 170, 0.45);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #0b0d11;
+      color: #0B0D11;
     }
 
     .brand-title {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 700;
       letter-spacing: -0.025em;
       color: var(--text-primary);
@@ -171,7 +178,7 @@
       align-items: center;
       gap: 0.4rem;
       height: 32px;
-      padding: 0 0.7rem;
+      padding: 0 0.72rem;
       border-radius: 999px;
       background: var(--bg-glass);
       border: 1px solid var(--hairline);
@@ -181,7 +188,7 @@
       font-weight: 600;
       color: var(--text-secondary);
       white-space: nowrap;
-      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
     }
 
     .status-pill:hover {
@@ -190,33 +197,40 @@
       color: var(--text-primary);
     }
 
+    .status-pill.is-update-ready {
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+      color: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan-glow);
+    }
+
     .status-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       flex-shrink: 0;
-      position: relative;
     }
 
     .status-dot.dot-green {
       background: var(--emerald);
-      box-shadow: 0 0 8px rgba(48, 209, 88, 0.75);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
       animation: pulse-dot 2.4s infinite ease-in-out;
     }
 
     .status-dot.dot-amber {
       background: var(--amber);
-      box-shadow: 0 0 8px rgba(255, 159, 10, 0.75);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.75);
     }
 
     .status-dot.dot-cyan {
       background: var(--cyan);
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+      box-shadow: 0 0 9px rgba(34, 211, 238, 0.85);
+      animation: pulse-dot 1.6s infinite ease-in-out;
     }
 
     @keyframes pulse-dot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.65; transform: scale(0.88); }
+      50% { opacity: 0.6; transform: scale(0.86); }
     }
 
     .circle-btn {
@@ -253,7 +267,7 @@
       padding: 0 4px;
       border-radius: 999px;
       background: var(--amber);
-      color: #0a0c10;
+      color: #0B0D11;
       font-size: 0.64rem;
       font-weight: 800;
       display: inline-flex;
@@ -262,14 +276,14 @@
       border: 1.5px solid var(--bg-base);
     }
 
-    /* Row 2: Dedicated Glass Controls Bar (Zero Overlap) */
+    /* Row 2: Dedicated Glass Controls Bar (Zero Overlap 320px-430px) */
     .controls-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
+      gap: 0.5rem;
       width: 100%;
-      padding: 0.36rem 0.45rem 0.36rem 0.7rem;
+      padding: 0.34rem 0.42rem 0.34rem 0.68rem;
       border-radius: 14px;
       background: var(--bg-glass);
       border: 1px solid var(--hairline);
@@ -278,17 +292,17 @@
       -webkit-backdrop-filter: blur(14px);
     }
 
-    /* Tactile iOS Animated Toggle Switch */
+    /* Spring-Animated iOS Toggle Switch */
     .ios-switch-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      padding: 0.15rem 0;
+      gap: 0.5rem;
+      padding: 0.12rem 0;
       min-width: 0;
     }
 
     .ios-switch-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-primary);
       letter-spacing: -0.01em;
@@ -300,7 +314,7 @@
       width: 44px;
       height: 26px;
       border-radius: 999px;
-      background: #232a36;
+      background: #232834;
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
       flex-shrink: 0;
@@ -314,32 +328,32 @@
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 1px rgba(0, 0, 0, 0.2);
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
       transform: translateX(0);
       transition: transform 280ms var(--spring);
     }
 
     .ios-switch-btn.is-on .ios-track {
       background: var(--emerald);
-      border-color: rgba(48, 209, 88, 0.55);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15), 0 0 12px rgba(48, 209, 88, 0.32);
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15), 0 0 12px rgba(16, 185, 129, 0.3);
     }
 
     .ios-switch-btn.is-on .ios-thumb {
       transform: translateX(18px);
     }
 
-    /* iOS Sliding Segmented Control */
+    /* Sliding iOS Segmented Control */
     .ios-segmented {
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      width: 124px;
+      width: 118px;
       height: 30px;
       padding: 2px;
       border-radius: 10px;
-      background: rgba(8, 10, 14, 0.72);
+      background: rgba(7, 9, 13, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.07);
       box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
       flex-shrink: 0;
@@ -352,7 +366,7 @@
       width: calc(50% - 2px);
       height: calc(100% - 4px);
       border-radius: 8px;
-      background: linear-gradient(180deg, #2b3446 0%, #202736 100%);
+      background: linear-gradient(180deg, #282F3E 0%, #1E2430 100%);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       transform: translateX(0);
@@ -368,7 +382,7 @@
       position: relative;
       z-index: 1;
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       color: var(--text-muted);
@@ -398,36 +412,35 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, rgba(20, 25, 35, 0.9) 0%, rgba(13, 17, 24, 0.96) 100%);
+      background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
       border: 1px solid var(--hairline);
       border-radius: 26px;
-      padding: 0.7rem;
+      padding: 0.68rem;
       box-shadow:
         0 20px 44px rgba(0, 0, 0, 0.55),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     /* =========================================================================
-       RECESSED GLOSSY DISPLAY READOUT CARD
+       RECESSED SPECULAR LCD/OLED DISPLAY CARD
        ========================================================================= */
     .display-card {
       position: relative;
       flex-shrink: 0;
-      background: linear-gradient(180deg, #0b0e14 0%, #06080c 100%);
+      background: linear-gradient(180deg, #0C0F15 0%, var(--bg-lcd) 100%);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 18px;
-      padding: 0.72rem 0.95rem 0.65rem;
-      margin-bottom: 0.65rem;
+      padding: 0.7rem 0.92rem 0.62rem;
+      margin-bottom: 0.62rem;
       display: flex;
       flex-direction: column;
-      gap: 0.28rem;
+      gap: 0.25rem;
       box-shadow:
-        inset 0 4px 16px rgba(0, 0, 0, 0.8),
+        inset 0 4px 16px rgba(0, 0, 0, 0.82),
         inset 0 1px 0 rgba(255, 255, 255, 0.09);
       overflow: hidden;
     }
 
-    /* Subtle top glass specular reflection */
     .display-card::before {
       content: "";
       position: absolute;
@@ -449,7 +462,7 @@
 
     .display-expr {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
@@ -474,21 +487,21 @@
     .pill-next {
       background: var(--amber-soft);
       border: 1px solid var(--amber-border);
-      color: #ffb340;
-      box-shadow: 0 0 12px rgba(255, 159, 10, 0.2);
+      color: var(--amber-warm);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
     }
 
     .pill-prev {
       background: var(--rose-soft);
       border: 1px solid var(--rose-border);
-      color: #ff6961;
+      color: #FDA4AF;
     }
 
     .pill-decimal-conv {
       background: var(--cyan-soft);
       border: 1px solid var(--cyan-border);
       color: var(--cyan);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.18);
     }
 
     .display-main-row {
@@ -496,13 +509,13 @@
       align-items: baseline;
       justify-content: flex-end;
       gap: 0.5rem;
-      min-height: 52px;
+      min-height: 50px;
     }
 
     .display-readout {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: clamp(2.15rem, 9.6vw, 3.15rem);
+      font-size: clamp(2.1rem, 9.4vw, 3.1rem);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.04;
@@ -514,7 +527,7 @@
     }
 
     .display-readout.is-typing {
-      color: #ffffff;
+      color: #FFFFFF;
     }
 
     .display-readout.is-decimal {
@@ -524,7 +537,7 @@
     .readout-unit {
       font-size: 0.44em;
       font-weight: 600;
-      color: rgba(56, 189, 248, 0.8);
+      color: rgba(34, 211, 238, 0.8);
       margin-left: 0.18em;
       letter-spacing: 0;
     }
@@ -534,15 +547,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding-top: 0.4rem;
-      margin-top: 0.1rem;
+      padding-top: 0.38rem;
+      margin-top: 0.08rem;
       border-top: 1px solid rgba(255, 255, 255, 0.07);
     }
 
     .telemetry-metrics {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.52rem;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: 0.74rem;
@@ -588,7 +601,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(5, 1fr);
-      gap: 0.52rem;
+      gap: 0.5rem;
     }
 
     .key {
@@ -598,7 +611,7 @@
       border-radius: 16px;
       font-family: var(--font-display);
       font-variant-numeric: tabular-nums;
-      font-size: clamp(1.22rem, 5vw, 1.52rem);
+      font-size: clamp(1.2rem, 5vw, 1.5rem);
       font-weight: 600;
       display: flex;
       flex-direction: column;
@@ -608,66 +621,66 @@
       box-shadow:
         0 3px 0 rgba(0, 0, 0, 0.55),
         inset 0 1px 0 rgba(255, 255, 255, 0.09);
-      transition: transform 70ms ease, filter 110ms ease, background-color 120ms ease, box-shadow 120ms ease;
+      transition: transform 65ms ease, filter 110ms ease, background-color 120ms ease, box-shadow 120ms ease;
     }
 
     .key:active, .key.pressed {
       transform: translateY(2px) scale(0.985);
       box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(0, 0, 0, 0.35);
-      filter: brightness(1.16);
+      filter: brightness(1.15);
     }
 
     .key-num {
-      background: linear-gradient(180deg, #222937 0%, #1a202c 100%);
+      background: linear-gradient(180deg, #232936 0%, #1A1F2A 100%);
       color: var(--text-primary);
     }
 
     .key-num:hover {
-      background: linear-gradient(180deg, #293142 0%, #202736 100%);
+      background: linear-gradient(180deg, #2A3140 0%, #202634 100%);
     }
 
     .key-fn {
-      background: linear-gradient(180deg, #1b2230 0%, #151a25 100%);
+      background: linear-gradient(180deg, #1B202C 0%, #151923 100%);
       color: var(--text-secondary);
-      font-size: clamp(0.95rem, 3.8vw, 1.08rem);
+      font-size: clamp(0.94rem, 3.8vw, 1.06rem);
       font-weight: 600;
     }
 
     .key-fn:hover {
       color: var(--text-primary);
-      background: linear-gradient(180deg, #222b3d 0%, #1a2130 100%);
+      background: linear-gradient(180deg, #222938 0%, #1A202D 100%);
     }
 
     .key-ac {
-      background: linear-gradient(180deg, rgba(255, 69, 58, 0.2) 0%, rgba(255, 69, 58, 0.11) 100%);
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.2) 0%, rgba(244, 63, 94, 0.11) 100%);
       border-color: var(--rose-border);
-      color: #ff6961;
+      color: #FDA4AF;
     }
 
     .key-op {
-      background: linear-gradient(180deg, rgba(255, 159, 10, 0.22) 0%, rgba(255, 140, 0, 0.13) 100%);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.22) 0%, rgba(251, 146, 60, 0.12) 100%);
       border-color: var(--amber-border);
-      color: #ffb340;
-      font-size: clamp(1.42rem, 5.8vw, 1.78rem);
+      color: var(--amber-warm);
+      font-size: clamp(1.42rem, 5.8vw, 1.76rem);
       font-weight: 600;
     }
 
     .key-op.active-op {
-      background: linear-gradient(180deg, #ffb340 0%, #ff9f0a 100%);
-      color: #0a0c10;
-      border-color: rgba(255, 224, 166, 0.7);
-      box-shadow: 0 0 18px var(--amber-glow), 0 3px 0 #a35b00, inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      background: linear-gradient(180deg, #FB923C 0%, #F59E0B 100%);
+      color: #0B0D11;
+      border-color: rgba(254, 215, 170, 0.72);
+      box-shadow: 0 0 18px var(--amber-glow), 0 3px 0 #9A4E04, inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
     .key-eq {
-      background: linear-gradient(180deg, #ffb340 0%, #ff9f0a 52%, #ff8c00 100%);
-      border-color: rgba(255, 224, 166, 0.55);
-      color: #0a0c10;
-      font-size: clamp(1.52rem, 6.2vw, 1.88rem);
+      background: linear-gradient(180deg, #FB923C 0%, #F59E0B 52%, #D97706 100%);
+      border-color: rgba(254, 215, 170, 0.55);
+      color: #0B0D11;
+      font-size: clamp(1.5rem, 6.2vw, 1.86rem);
       font-weight: 700;
       box-shadow:
-        0 4px 16px rgba(255, 159, 10, 0.26),
-        0 3px 0 #995400,
+        0 4px 16px rgba(245, 158, 11, 0.26),
+        0 3px 0 #92400E,
         inset 0 1px 0 rgba(255, 255, 255, 0.38);
     }
 
@@ -684,10 +697,10 @@
 
     .key-dot-caption {
       font-family: var(--font-mono);
-      font-size: 0.56rem;
+      font-size: 0.55rem;
       font-weight: 700;
       letter-spacing: 0.09em;
-      color: rgba(56, 189, 248, 0.78);
+      color: rgba(34, 211, 238, 0.8);
       text-transform: uppercase;
     }
 
@@ -703,7 +716,7 @@
       flex-direction: column;
       height: 100%;
       min-height: 0;
-      background: linear-gradient(180deg, rgba(20, 25, 35, 0.88) 0%, rgba(13, 17, 24, 0.94) 100%);
+      background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
       border: 1px solid var(--hairline);
       border-radius: 26px;
       overflow: hidden;
@@ -731,7 +744,7 @@
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 600;
-      color: #ff6961;
+      color: #FDA4AF;
       background: var(--rose-soft);
       border: 1px solid var(--rose-border);
     }
@@ -806,7 +819,7 @@
       font-size: 0.76rem;
       color: var(--text-secondary);
       line-height: 1.45;
-      max-width: 250px;
+      max-width: 260px;
     }
 
     .demo-group {
@@ -831,7 +844,7 @@
 
     .btn-demo:active { transform: scale(0.96); }
     .btn-demo-cyan { background: var(--cyan-soft); border-color: var(--cyan-border); color: var(--cyan); }
-    .btn-demo-amber { background: var(--amber-soft); border-color: var(--amber-border); color: #ffb340; }
+    .btn-demo-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-warm); }
 
     /* =========================================================================
        MODALS & BOTTOM SHEETS
@@ -839,7 +852,7 @@
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(3, 5, 9, 0.72);
+      background: rgba(5, 7, 11, 0.74);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 50;
@@ -851,8 +864,8 @@
     .sheet {
       width: 100%;
       max-width: 520px;
-      max-height: 82dvh;
-      background: #131822;
+      max-height: 86dvh;
+      background: var(--bg-card);
       border: 1px solid var(--hairline-strong);
       border-radius: 26px 26px 0 0;
       display: flex;
@@ -878,35 +891,131 @@
       -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.82rem;
+    }
+
+    /* Top Priority App Updates Card */
+    .update-card {
+      padding: 0.88rem;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.08) 0%, rgba(19, 22, 29, 0.6) 100%);
+      border: 1px solid var(--cyan-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.62rem;
+    }
+
+    .update-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .update-ver-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text-primary);
+    }
+
+    .update-status-msg {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .update-status-msg.is-found {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .update-status-msg.is-ok {
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .update-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .btn-cyan-full {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #38BDF8 0%, #22D3EE 100%);
+      color: #06131A;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.25);
+      transition: transform 90ms ease, filter 120ms ease;
+    }
+
+    .btn-cyan-full:active {
+      transform: scale(0.985);
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary-full {
+      width: 100%;
+      padding: 0.56rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color 130ms ease, color 130ms ease;
+    }
+
+    .btn-secondary-full:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
     }
 
     .diag-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.5rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
     }
 
     .diag-card {
-      padding: 0.62rem 0.78rem;
+      padding: 0.58rem 0.65rem;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--hairline);
     }
 
     .diag-label {
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.15rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.14rem;
     }
 
     .diag-val {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--emerald);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .diag-val.info { color: var(--cyan); }
@@ -919,7 +1028,7 @@
       border: 1px solid var(--hairline);
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.52rem;
     }
 
     .pack-title {
@@ -941,7 +1050,7 @@
       gap: 0.5rem;
       padding: 0.52rem 0.68rem;
       border-radius: 12px;
-      background: rgba(8, 10, 14, 0.75);
+      background: rgba(7, 9, 13, 0.75);
       border: 1px solid var(--hairline);
     }
 
@@ -971,23 +1080,105 @@
     .btn-sm-primary {
       background: var(--amber-soft);
       border-color: var(--amber-border);
-      color: #ffb340;
+      color: var(--amber-warm);
     }
 
-    .update-toast {
+    .install-steps {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      padding-left: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    /* =========================================================================
+       FLOATING UPDATE AVAILABLE BANNER
+       ========================================================================= */
+    .update-banner {
       position: fixed;
       left: 50%;
-      bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 0.85rem);
       transform: translateX(-50%);
+      width: calc(100% - 1.6rem);
+      max-width: 440px;
       z-index: 60;
-      padding: 0.62rem 1.05rem;
-      border-radius: 999px;
-      background: var(--amber);
-      color: #0a0c10;
-      font-size: 0.8rem;
+      padding: 0.65rem 0.72rem 0.65rem 0.9rem;
+      border-radius: 18px;
+      background: rgba(15, 21, 30, 0.96);
+      border: 1px solid var(--cyan-border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 22px rgba(34, 211, 238, 0.22);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .update-banner-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+      min-width: 0;
+    }
+
+    .update-banner-title {
+      font-size: 0.82rem;
       font-weight: 700;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      color: var(--text-primary);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .update-banner-sub {
+      font-size: 0.68rem;
+      color: var(--cyan);
+    }
+
+    .update-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .btn-banner-update {
+      padding: 0.44rem 0.82rem;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #38BDF8 0%, #22D3EE 100%);
+      color: #06131A;
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .btn-banner-dismiss {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
     }
 
     /* Desktop Breakpoint */
@@ -1010,7 +1201,7 @@
       }
       .sheet {
         border-radius: 24px;
-        max-height: 85vh;
+        max-height: 86vh;
       }
       .sheet-drag-bar {
         display: none;
@@ -1020,7 +1211,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- TWO-ROW NON-OVERLAPPING HEADER -->
+    <!-- NON-OVERLAPPING TWO-ROW TOP CHROME -->
     <header class="app-header">
       <!-- Row 1: App Bar -->
       <div class="header-row-1">
@@ -1035,9 +1226,9 @@
         </div>
 
         <div class="header-actions">
-          <button id="btn-status-pill" type="button" class="status-pill" title="Offline diagnostics and hosting pack">
+          <button id="btn-status-pill" type="button" class="status-pill" title="App status, updates, and offline setup">
             <span id="status-dot" class="status-dot dot-cyan"></span>
-            <span id="status-label">v1.4 Ready</span>
+            <span id="status-label">v1.5 Ready</span>
           </button>
 
           <button id="btn-open-history" type="button" class="circle-btn mobile-only" aria-label="Open history">
@@ -1049,9 +1240,8 @@
         </div>
       </div>
 
-      <!-- Row 2: Dedicated Full-Width Glass Controls Bar -->
+      <!-- Row 2: Dedicated Glass Controls Bar -->
       <div class="controls-bar">
-        <!-- Tactile iOS Animated Toggle Switch -->
         <button id="btn-toggle-nextday" type="button" class="ios-switch-btn is-on" role="switch" aria-checked="true">
           <span class="ios-switch-label">24h Next Day</span>
           <span class="ios-track" aria-hidden="true">
@@ -1059,7 +1249,6 @@
           </span>
         </button>
 
-        <!-- Sliding iOS Segmented Control -->
         <div id="segmented-fmt" class="ios-segmented" role="group" aria-label="Time display format">
           <span class="seg-slider" aria-hidden="true"></span>
           <button id="btn-fmt-colon" type="button" class="seg-option active">HH:MM</button>
@@ -1070,9 +1259,8 @@
 
     <!-- MAIN WORKSPACE -->
     <main class="workspace">
-      <!-- Precision Hardware Calculator -->
       <section class="calc-chassis" aria-label="Time Calculator">
-        <!-- Glossy Recessed Display Card -->
+        <!-- Specular Recessed Display Card -->
         <div class="display-card">
           <div class="display-top">
             <div id="display-expr" class="display-expr">Ready &bull; HHMM or 1.2 hr</div>
@@ -1090,7 +1278,7 @@
               <span id="metric-minutes">0 min</span>
             </div>
             <button id="btn-copy" type="button" class="copy-pill">
-              <svg id="copy-icon" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                 <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
               </svg>
@@ -1160,38 +1348,58 @@
     </div>
   </div>
 
-  <!-- OFFLINE DIAGNOSTICS & HOSTING PACK MODAL -->
-  <div id="pwa-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Offline Status and Setup">
+  <!-- APP STATUS, UPDATES & OFFLINE SETUP MODAL -->
+  <div id="pwa-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="App Status, Updates and Offline Setup">
     <div class="sheet">
       <div class="sheet-drag-bar"></div>
       <div class="panel-head">
-        <span class="panel-title">Offline Status &amp; iPhone Pack</span>
+        <span class="panel-title">App Status, Updates &amp; Setup</span>
         <button id="btn-close-pwa" type="button" class="btn-sm">Close</button>
       </div>
       <div class="modal-body">
-        <div class="diag-grid">
-          <div class="diag-card">
-            <div class="diag-label">App Version</div>
-            <div class="diag-val">v1.4</div>
+        <!-- TOP PRIORITY: APP UPDATES -->
+        <div class="update-card">
+          <div class="update-card-head">
+            <span class="pack-title">App Updates</span>
+            <span class="update-ver-pill">Current: v1.5</span>
           </div>
+          <p id="update-status-msg" class="update-status-msg">
+            Tap below to check your hosted server for a newer version.
+          </p>
+          <div class="update-btn-stack">
+            <button id="btn-check-update" type="button" class="btn-cyan-full">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+              </svg>
+              <span id="btn-check-update-label">Check for Update</span>
+            </button>
+            <button id="btn-force-refresh" type="button" class="btn-secondary-full">
+              Force Refresh Cache
+            </button>
+          </div>
+        </div>
+
+        <!-- DIAGNOSTICS GRID -->
+        <div class="diag-grid">
           <div class="diag-card">
             <div class="diag-label">Network</div>
             <div id="diag-network" class="diag-val">Online</div>
           </div>
           <div class="diag-card">
-            <div class="diag-label">Offline Cache</div>
-            <div id="diag-cache" class="diag-val info">Not hosted yet</div>
+            <div class="diag-label">SW Cache</div>
+            <div id="diag-cache" class="diag-val info">Not Registered</div>
           </div>
           <div class="diag-card">
-            <div class="diag-label">Local Storage</div>
+            <div class="diag-label">Storage</div>
             <div id="diag-storage" class="diag-val">Active</div>
           </div>
         </div>
 
+        <!-- OFFLINE HOSTING PACK (v1.5) -->
         <div class="pack-section">
-          <div class="pack-title">Offline Hosting Pack (v1.4)</div>
+          <div class="pack-title">Offline Hosting Pack (v1.5)</div>
           <p class="pack-desc">
-            Host this file (renamed to <strong>index.html</strong>) with <strong>sw.js</strong> and <strong>manifest.json</strong> on Netlify Drop or GitHub Pages, open in iPhone Safari, then tap <strong>Share &rarr; Add to Home Screen</strong>.
+            Host this file (as <strong>index.html</strong>) alongside <strong>sw.js</strong> and <strong>manifest.json</strong> on GitHub Pages or Netlify Drop.
           </p>
 
           <div class="pack-row">
@@ -1210,14 +1418,31 @@
             </div>
           </div>
         </div>
+
+        <!-- COMPACT iPHONE INSTALL INSTRUCTIONS -->
+        <div id="install-guide-box" class="pack-section">
+          <div class="pack-title" id="install-guide-title">Install on iPhone Home Screen</div>
+          <ol id="install-guide-steps" class="install-steps">
+            <li>Open your hosted URL in <strong>Safari</strong> on iPhone.</li>
+            <li>Tap the <strong>Share</strong> icon at the bottom of Safari.</li>
+            <li>Tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- UPDATE AVAILABLE TOAST -->
-  <button id="update-toast" type="button" class="update-toast hidden">
-    Update available &mdash; Tap to refresh
-  </button>
+  <!-- FLOATING UPDATE AVAILABLE BANNER -->
+  <div id="update-banner" class="update-banner hidden" role="status" aria-live="polite">
+    <div class="update-banner-text">
+      <span id="update-banner-title" class="update-banner-title">Update Available</span>
+      <span class="update-banner-sub">Tap to refresh offline cache</span>
+    </div>
+    <div class="update-banner-actions">
+      <button id="btn-banner-update" type="button" class="btn-banner-update">Update Now</button>
+      <button id="btn-banner-dismiss" type="button" class="btn-banner-dismiss" aria-label="Dismiss update">&times;</button>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1226,13 +1451,13 @@
       // =========================================================================
       // 1. CONSTANTS & SAFE STORAGE
       // =========================================================================
-      var APP_VERSION = 'v1.4';
-      var MAX_INPUT_LEN = 7;
-      var MINUTES_PER_DAY = 1440;
-      var MAX_HISTORY = 50;
+      const APP_VERSION = '1.5';
+      const MAX_INPUT_LEN = 7;
+      const MINUTES_PER_DAY = 1440;
+      const MAX_HISTORY = 50;
 
-      var KEY_STATE = 'timecalc_v14_state';
-      var KEY_HIST = 'timecalc_v14_history';
+      const KEY_STATE = 'timecalc_v15_state';
+      const KEY_HIST = 'timecalc_v15_history';
 
       function safeGet(key) {
         try { return window.localStorage.getItem(key); } catch (e) { return null; }
@@ -1244,10 +1469,19 @@
 
       function isStorageActive() {
         try {
-          var k = '__tc_v14__';
+          var k = '__tc_v15__';
           window.localStorage.setItem(k, '1');
           window.localStorage.removeItem(k);
           return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function isHttpHosted() {
+        try {
+          var p = window.location.protocol;
+          return (p === 'https:' || p === 'http:') && window.location.href.indexOf('blob:') !== 0;
         } catch (e) {
           return false;
         }
@@ -1257,20 +1491,23 @@
       // 2. APPLICATION STATE
       // =========================================================================
       var state = {
-        input: '',              // Raw typed string (e.g. "0305" or "1.2")
-        accumulator: null,      // Stored integer minutes
-        accumulatorLabel: '',   // Formatted label of accumulator for expression display
-        operator: null,         // '+' | '-' | null
-        resultMinutes: 0,       // Current result in integer minutes
-        justEvaluated: false,   // True right after '='
-        lastExpression: '',     // Expression shown on top line
-        nextDayMode: true,      // 24h Next Day rollover ON by default
-        compactMode: false,     // false = HH:MM, true = HHMM
-        history: [],            // [{ expr, totalMinutes, ts }]
-        swActive: false
+        input: '',
+        accumulator: null,
+        accumulatorLabel: '',
+        operator: null,
+        resultMinutes: 0,
+        justEvaluated: false,
+        lastExpression: '',
+        nextDayMode: true,
+        compactMode: false,
+        history: [],
+        swActive: false,
+        swRegistration: null,
+        remoteUpdateVersion: null,
+        updateDismissed: false,
+        isUpdating: false
       };
 
-      // Restore persisted state & history
       (function restore() {
         try {
           var raw = safeGet(KEY_STATE);
@@ -1345,11 +1582,22 @@
       var elDiagNetwork = document.getElementById('diag-network');
       var elDiagCache = document.getElementById('diag-cache');
       var elDiagStorage = document.getElementById('diag-storage');
+      var elUpdateStatusMsg = document.getElementById('update-status-msg');
+      var btnCheckUpdate = document.getElementById('btn-check-update');
+      var elBtnCheckUpdateLabel = document.getElementById('btn-check-update-label');
+      var btnForceRefresh = document.getElementById('btn-force-refresh');
+
       var btnCopySw = document.getElementById('btn-copy-sw');
       var btnDlSw = document.getElementById('btn-dl-sw');
       var btnCopyManifest = document.getElementById('btn-copy-manifest');
       var btnDlManifest = document.getElementById('btn-dl-manifest');
-      var elUpdateToast = document.getElementById('update-toast');
+      var elInstallGuideTitle = document.getElementById('install-guide-title');
+      var elInstallGuideSteps = document.getElementById('install-guide-steps');
+
+      var elUpdateBanner = document.getElementById('update-banner');
+      var elUpdateBannerTitle = document.getElementById('update-banner-title');
+      var btnBannerUpdate = document.getElementById('btn-banner-update');
+      var btnBannerDismiss = document.getElementById('btn-banner-dismiss');
 
       // =========================================================================
       // 4. EXACT HHMM & DECIMAL-HOUR INTEGER-MINUTE ENGINE
@@ -1362,7 +1610,6 @@
         return String(str || '').indexOf('.') !== -1;
       }
 
-      // Parses either HHMM ("0305" -> 185) or decimal hours ("1.2" -> 72)
       function parseInputToMinutes(raw) {
         if (!raw) return 0;
         if (isDecimalInput(raw)) {
@@ -1380,7 +1627,6 @@
         return (hrs * 60) + mins;
       }
 
-      // Format integer minutes according to nextDayMode and compactMode
       function formatMinutes(totalMin, applyNextDay, compact) {
         var dayOffset = 0;
         var displayMin = totalMin;
@@ -1424,7 +1670,6 @@
         };
       }
 
-      // Format raw HHMM typing preview (e.g. "0305" -> "03:05" or "0305")
       function formatHHMMTyping(raw, compact) {
         var padded = raw.length < 4 ? ('0000' + raw).slice(-4) : raw;
         var hPart = padded.slice(0, -2);
@@ -1432,7 +1677,6 @@
         return compact ? (hPart + mPart) : (hPart + ':' + mPart);
       }
 
-      // Clean label for expression history (preserves "1.2 hr" when decimal was typed)
       function formatOperandLabel(raw, mins, compact) {
         if (raw && isDecimalInput(raw)) {
           var cleanNum = raw.endsWith('.') ? raw.slice(0, -1) : raw;
@@ -1466,9 +1710,7 @@
           state.lastExpression = '';
           state.justEvaluated = false;
         }
-
-        var next = (state.input + d).slice(0, MAX_INPUT_LEN);
-        state.input = next;
+        state.input = (state.input + d).slice(0, MAX_INPUT_LEN);
         render();
       }
 
@@ -1483,11 +1725,7 @@
           render();
           return;
         }
-
-        if (isDecimalInput(state.input)) {
-          return; // Ignore duplicate decimal point
-        }
-
+        if (isDecimalInput(state.input)) return;
         if (state.input.length === 0) {
           state.input = '0.';
         } else if (state.input.length < MAX_INPUT_LEN) {
@@ -1508,7 +1746,6 @@
           return;
         }
 
-        // Chained operation
         if (state.operator !== null && state.input.length > 0) {
           var rhs = parseInputToMinutes(state.input);
           var subtotal = compute(state.accumulator, state.operator, rhs);
@@ -1522,7 +1759,6 @@
           return;
         }
 
-        // First operator press
         if (state.input.length > 0) {
           var val = parseInputToMinutes(state.input);
           state.accumulator = val;
@@ -1539,7 +1775,6 @@
       }
 
       function handleEquals() {
-        // Case 1: Binary operation (e.g. "0305 + 0055 =", "1.2 + 0048 =")
         if (state.operator !== null) {
           var lhs = state.accumulator !== null ? state.accumulator : 0;
           var rhs = state.input.length > 0 ? parseInputToMinutes(state.input) : 0;
@@ -1564,7 +1799,6 @@
           return;
         }
 
-        // Case 2: Direct conversion / evaluation (e.g. "1.2" then "=" -> 01:12)
         if (state.input.length > 0) {
           var mins = parseInputToMinutes(state.input);
           var isDec = isDecimalInput(state.input);
@@ -1663,24 +1897,29 @@
             else if (ch === '=') handleEquals();
             else if (ch === '.') handleDot();
             else handleDigit(ch);
-          }, idx * 80);
+          }, idx * 75);
         });
       }
 
       // =========================================================================
       // 6. RENDER UI
       // =========================================================================
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
       function render() {
-        // iOS Toggle Switch
         btnToggleNextDay.classList.toggle('is-on', state.nextDayMode);
         btnToggleNextDay.setAttribute('aria-checked', String(state.nextDayMode));
 
-        // Sliding Segmented Control
         elSegmentedFmt.classList.toggle('is-compact', state.compactMode);
         btnFmtColon.classList.toggle('active', !state.compactMode);
         btnFmtCompact.classList.toggle('active', state.compactMode);
 
-        // Active operator glow
         var opBtns = elKeypad.querySelectorAll('[data-op]');
         for (var i = 0; i < opBtns.length; i++) {
           var active = state.operator === opBtns[i].getAttribute('data-op') && state.input.length === 0;
@@ -1691,7 +1930,6 @@
         var typingDecimal = typing && isDecimalInput(state.input);
         var activeMins = getActiveMinutes();
 
-        // Main Readout & Live Badge
         if (typingDecimal) {
           elDisplayReadout.innerHTML = escapeHtml(state.input) + '<span class="readout-unit">hr</span>';
           elDisplayReadout.className = 'display-readout is-decimal';
@@ -1716,7 +1954,6 @@
           }
         }
 
-        // Top Expression Line
         if (state.operator !== null && state.accumulator !== null) {
           var lhsTxt = state.accumulatorLabel || formatMinutes(state.accumulator, false, state.compactMode).text;
           var opSym = state.operator === '-' ? '\u2212' : '+';
@@ -1727,7 +1964,6 @@
           elDisplayExpr.textContent = 'Ready \u2022 HHMM or 1.2 hr';
         }
 
-        // Telemetry Strip
         elMetricDecimal.textContent = (activeMins / 60).toFixed(2) + ' hr';
         elMetricMinutes.textContent = activeMins + ' min';
 
@@ -1754,8 +1990,8 @@
               '<div class="empty-desc">Type HHMM digits or tap <strong>.</strong> for instant decimal-hour conversion.</div>' +
               '<div class="demo-group">' +
                 '<button type="button" class="btn-demo" data-demo="basic">Try 0305 + 0055</button>' +
-                '<button type="button" class="btn-demo btn-demo-cyan" data-demo="decimal">Try 1.2 hr</button>' +
                 '<button type="button" class="btn-demo btn-demo-amber" data-demo="nextday">Try 2200 + 0400</button>' +
+                '<button type="button" class="btn-demo btn-demo-cyan" data-demo="decimal">Try 1.2 hr</button>' +
               '</div>' +
             '</div>';
         } else {
@@ -1778,14 +2014,6 @@
 
         elHistDesktop.innerHTML = html;
         elHistMobile.innerHTML = html;
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
       }
 
       // =========================================================================
@@ -1840,7 +2068,7 @@
       }
 
       // =========================================================================
-      // 8. CORE EVENT LISTENERS
+      // 8. CORE CALCULATOR EVENT LISTENERS (INITIALIZED FIRST)
       // =========================================================================
       elKeypad.addEventListener('click', function (e) {
         var btn = e.target.closest('button');
@@ -1883,7 +2111,7 @@
         var out = fmt.badgeText ? (fmt.text + ' (' + fmt.badgeText + ')') : fmt.text;
         copyText(out, function () {
           btnCopy.classList.add('copied');
-          elCopyLabel.textContent = 'Copied';
+          elCopyLabel.textContent = 'Copied!';
           setTimeout(function () {
             btnCopy.classList.remove('copied');
             elCopyLabel.textContent = 'Copy';
@@ -1928,7 +2156,6 @@
         if (e.target === elHistoryOverlay) closeHistorySheet();
       });
 
-      // Full physical keyboard support
       document.addEventListener('keydown', function (e) {
         if (!elPwaOverlay.classList.contains('hidden') || !elHistoryOverlay.classList.contains('hidden')) {
           if (e.key === 'Escape') {
@@ -1965,19 +2192,191 @@
         }
       });
 
-      // Render immediately
       render();
 
       // =========================================================================
-      // 9. OFFLINE HOSTING PACK (v1.4)
+      // 9. RELIABLE REMOTE VERSION CHECKER & UPDATE ENGINE (v1.5)
+      // =========================================================================
+      function showUpdateBanner(versionLabel) {
+        state.remoteUpdateVersion = versionLabel || 'New';
+        elUpdateBannerTitle.textContent = versionLabel
+          ? ('Update Available (v' + versionLabel + ')')
+          : 'Update Available';
+
+        if (!state.updateDismissed) {
+          elUpdateBanner.classList.remove('hidden');
+        }
+
+        elUpdateStatusMsg.textContent = versionLabel
+          ? ('Version v' + versionLabel + ' is ready to install.')
+          : 'A newer version is ready to install.';
+        elUpdateStatusMsg.className = 'update-status-msg is-found';
+        elBtnCheckUpdateLabel.textContent = versionLabel
+          ? ('Install Update (v' + versionLabel + ')')
+          : 'Install Update';
+
+        updateStatusUI();
+      }
+
+      function checkForRemoteUpdate(isManual) {
+        if (!isHttpHosted()) {
+          if (isManual) {
+            elUpdateStatusMsg.textContent = 'Host this file on HTTPS (GitHub Pages or Netlify) to enable remote update checks.';
+            elUpdateStatusMsg.className = 'update-status-msg';
+          }
+          return Promise.resolve(false);
+        }
+
+        if (navigator.onLine === false) {
+          if (isManual) {
+            elUpdateStatusMsg.textContent = 'You are currently offline. Connect to the internet to check for updates.';
+            elUpdateStatusMsg.className = 'update-status-msg';
+          }
+          return Promise.resolve(false);
+        }
+
+        if (isManual) {
+          btnCheckUpdate.disabled = true;
+          elBtnCheckUpdateLabel.innerHTML = '<span class="spinner"></span> Checking...';
+        }
+
+        return fetch('./index.html?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+          })
+          .then(function (html) {
+            var match = html.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
+            var remoteVersion = match ? match[1].trim() : null;
+
+            if (remoteVersion && remoteVersion !== APP_VERSION) {
+              state.updateDismissed = false;
+              showUpdateBanner(remoteVersion);
+              return true;
+            }
+
+            if (isManual) {
+              elUpdateStatusMsg.textContent = "You're on the latest version (v" + APP_VERSION + ').';
+              elUpdateStatusMsg.className = 'update-status-msg is-ok';
+              elBtnCheckUpdateLabel.textContent = 'Check for Update';
+            }
+            return false;
+          })
+          .catch(function () {
+            if (isManual) {
+              elUpdateStatusMsg.textContent = 'Could not reach server. Try again when online.';
+              elUpdateStatusMsg.className = 'update-status-msg';
+              elBtnCheckUpdateLabel.textContent = 'Check for Update';
+            }
+            return false;
+          })
+          .finally(function () {
+            if (isManual) {
+              btnCheckUpdate.disabled = false;
+            }
+          });
+      }
+
+      function applyUpdateNow(triggerBtn) {
+        if (state.isUpdating) return;
+        state.isUpdating = true;
+
+        if (triggerBtn) {
+          triggerBtn.disabled = true;
+          triggerBtn.innerHTML = '<span class="spinner"></span> Updating...';
+        }
+        btnBannerUpdate.disabled = true;
+        btnBannerUpdate.textContent = 'Updating...';
+
+        var tasks = [];
+
+        // 1. Trigger SW update if registered
+        try {
+          if (state.swRegistration && typeof state.swRegistration.update === 'function') {
+            tasks.push(state.swRegistration.update().catch(function () {}));
+          }
+        } catch (e) {}
+
+        // 2. Fetch fresh index.html and overwrite every open cache under ./index.html and ./
+        if (isHttpHosted() && navigator.onLine !== false) {
+          var cacheTask = fetch('./index.html?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok || !('caches' in window)) return;
+              return caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (key) {
+                  return caches.open(key).then(function (cache) {
+                    return Promise.all([
+                      cache.put('./index.html', res.clone()),
+                      cache.put('./', res.clone())
+                    ]);
+                  });
+                }));
+              });
+            })
+            .catch(function () {});
+          tasks.push(cacheTask);
+        }
+
+        Promise.all(tasks).finally(function () {
+          try {
+            window.location.reload();
+          } catch (e) {
+            state.isUpdating = false;
+          }
+        });
+      }
+
+      // Wire Update buttons
+      btnCheckUpdate.addEventListener('click', function () {
+        if (state.remoteUpdateVersion) {
+          applyUpdateNow(btnCheckUpdate);
+        } else {
+          checkForRemoteUpdate(true);
+        }
+      });
+
+      btnForceRefresh.addEventListener('click', function () {
+        if (navigator.onLine === false) {
+          elUpdateStatusMsg.textContent = 'Cannot force refresh while offline.';
+          elUpdateStatusMsg.className = 'update-status-msg';
+          return;
+        }
+        applyUpdateNow(btnForceRefresh);
+      });
+
+      btnBannerUpdate.addEventListener('click', function () {
+        applyUpdateNow(btnBannerUpdate);
+      });
+
+      btnBannerDismiss.addEventListener('click', function () {
+        state.updateDismissed = true;
+        elUpdateBanner.classList.add('hidden');
+      });
+
+      // Automatic checks: on load, coming online, and returning to app from background
+      try {
+        window.addEventListener('online', function () {
+          updateStatusUI();
+          checkForRemoteUpdate(false);
+        });
+        window.addEventListener('offline', updateStatusUI);
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') {
+            checkForRemoteUpdate(false);
+          }
+        });
+      } catch (e) {}
+
+      // =========================================================================
+      // 10. OFFLINE HOSTING PACK (v1.5)
       // =========================================================================
       var SW_CODE = [
-        "const CACHE_NAME = 'time-calc-v1.4';",
-        "const ASSETS = ['./', './index.html', './manifest.json'];",
+        "const CACHE_NAME = 'time-calc-v1.5';",
+        "const CORE_ASSETS = ['./', './index.html', './manifest.json'];",
         "",
         "self.addEventListener('install', (event) => {",
         "  event.waitUntil(",
-        "    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))",
+        "    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))",
         "  );",
         "  self.skipWaiting();",
         "});",
@@ -1993,14 +2392,41 @@
         "",
         "self.addEventListener('fetch', (event) => {",
         "  if (event.request.method !== 'GET') return;",
+        "  const url = new URL(event.request.url);",
+        "  const isHtml = event.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html');",
+        "",
+        "  if (isHtml) {",
+        "    // Network-First for HTML/navigation; ignore query strings when updating cache",
+        "    event.respondWith(",
+        "      fetch(event.request)",
+        "        .then((res) => {",
+        "          if (res && res.ok) {",
+        "            const copy1 = res.clone();",
+        "            const copy2 = res.clone();",
+        "            caches.open(CACHE_NAME).then((cache) => {",
+        "              cache.put('./index.html', copy1);",
+        "              cache.put('./', copy2);",
+        "            });",
+        "          }",
+        "          return res;",
+        "        })",
+        "        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))",
+        "    );",
+        "    return;",
+        "  }",
+        "",
+        "  // Cache-First for other static assets",
         "  event.respondWith(",
-        "    fetch(event.request)",
-        "      .then((res) => {",
-        "        const copy = res.clone();",
-        "        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));",
+        "    caches.match(event.request).then((cached) => {",
+        "      if (cached) return cached;",
+        "      return fetch(event.request).then((res) => {",
+        "        if (res && res.ok) {",
+        "          const copy = res.clone();",
+        "          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));",
+        "        }",
         "        return res;",
-        "      })",
-        "      .catch(() => caches.match(event.request).then((r) => r || caches.match('./index.html')))",
+        "      });",
+        "    })",
         "  );",
         "});"
       ].join('\n');
@@ -2012,8 +2438,8 @@
         '  "start_url": "./",',
         '  "scope": "./",',
         '  "display": "standalone",',
-        '  "background_color": "#0a0c10",',
-        '  "theme_color": "#0a0c10",',
+        '  "background_color": "#0B0D11",',
+        '  "theme_color": "#0B0D11",',
         '  "description": "Offline HHMM & Decimal Hour Time Calculator"',
         '}'
       ].join('\n');
@@ -2041,36 +2467,48 @@
       });
 
       // =========================================================================
-      // 10. PWA DIAGNOSTICS, APPLE TOUCH ICON & SERVICE WORKER
+      // 11. PWA DIAGNOSTICS, STANDALONE DETECTION, ICON & SERVICE WORKER
       // =========================================================================
       function updateStatusUI() {
         var online = true;
         try { online = navigator.onLine !== false; } catch (e) {}
 
-        if (!online) {
+        btnStatusPill.classList.remove('is-update-ready');
+
+        if (state.remoteUpdateVersion) {
+          btnStatusPill.classList.add('is-update-ready');
+          elStatusDot.className = 'status-dot dot-cyan';
+          elStatusLabel.textContent = 'Update Ready';
+        } else if (!online) {
           elStatusDot.className = 'status-dot dot-amber';
           elStatusLabel.textContent = 'Offline Mode';
-          elDiagNetwork.textContent = 'Offline';
-          elDiagNetwork.className = 'diag-val warn';
         } else if (state.swActive) {
           elStatusDot.className = 'status-dot dot-green';
           elStatusLabel.textContent = 'Offline Ready';
-          elDiagNetwork.textContent = 'Online';
-          elDiagNetwork.className = 'diag-val';
         } else {
           elStatusDot.className = 'status-dot dot-cyan';
-          elStatusLabel.textContent = APP_VERSION + ' Ready';
-          elDiagNetwork.textContent = 'Online';
-          elDiagNetwork.className = 'diag-val';
+          elStatusLabel.textContent = 'v' + APP_VERSION + ' Ready';
         }
 
-        elDiagCache.textContent = state.swActive ? 'Cached (v1.4)' : 'Not hosted yet';
+        elDiagNetwork.textContent = online ? 'Online' : 'Offline';
+        elDiagNetwork.className = online ? 'diag-val' : 'diag-val warn';
+
+        elDiagCache.textContent = state.swActive ? 'Active' : 'Not Registered';
         elDiagCache.className = state.swActive ? 'diag-val' : 'diag-val info';
 
         var stOk = isStorageActive();
         elDiagStorage.textContent = stOk ? 'Active' : 'Unavailable';
         elDiagStorage.className = stOk ? 'diag-val' : 'diag-val warn';
       }
+
+      // Detect iPhone standalone Home Screen mode
+      try {
+        var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        if (isStandalone) {
+          elInstallGuideTitle.textContent = 'Installed on Home Screen';
+          elInstallGuideSteps.innerHTML = '<li>Running in full-screen standalone iPhone mode.</li>';
+        }
+      } catch (e) {}
 
       btnStatusPill.addEventListener('click', function () {
         updateStatusUI();
@@ -2085,33 +2523,26 @@
         if (e.target === elPwaOverlay) elPwaOverlay.classList.add('hidden');
       });
 
-      elUpdateToast.addEventListener('click', function () {
-        try { window.location.reload(); } catch (e) {}
-      });
-
-      try {
-        window.addEventListener('online', updateStatusUI);
-        window.addEventListener('offline', updateStatusUI);
-      } catch (e) {}
-
-      // Dynamic 180x180 PNG Apple Touch Icon
+      // Dynamic 180x180 PNG Apple Touch Icon (dark-hardware clock + plus)
       try {
         var canvas = document.createElement('canvas');
         canvas.width = 180;
         canvas.height = 180;
         var ctx = canvas.getContext('2d');
         if (ctx) {
-          ctx.fillStyle = '#0a0c10';
+          ctx.fillStyle = '#0B0D11';
           ctx.fillRect(0, 0, 180, 180);
-          var grad = ctx.createLinearGradient(24, 24, 156, 156);
-          grad.addColorStop(0, '#ffb340');
-          grad.addColorStop(0.55, '#ff9f0a');
-          grad.addColorStop(1, '#e07600');
+
+          var grad = ctx.createLinearGradient(26, 26, 154, 154);
+          grad.addColorStop(0, '#FB923C');
+          grad.addColorStop(0.55, '#F59E0B');
+          grad.addColorStop(1, '#D97706');
           ctx.fillStyle = grad;
           ctx.beginPath();
           ctx.arc(90, 90, 62, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = '#0a0c10';
+
+          ctx.strokeStyle = '#0B0D11';
           ctx.lineWidth = 10;
           ctx.lineCap = 'round';
           ctx.beginPath();
@@ -2127,11 +2558,12 @@
         }
       } catch (e) {}
 
-      // Safe relative Service Worker registration
+      // Safe Service Worker registration
       try {
-        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        if ('serviceWorker' in navigator && isHttpHosted()) {
           navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
             state.swActive = true;
+            state.swRegistration = reg;
             updateStatusUI();
 
             reg.addEventListener('updatefound', function () {
@@ -2139,7 +2571,8 @@
               if (!nw) return;
               nw.addEventListener('statechange', function () {
                 if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-                  elUpdateToast.classList.remove('hidden');
+                  state.updateDismissed = false;
+                  showUpdateBanner(state.remoteUpdateVersion || null);
                 }
               });
             });
@@ -2147,10 +2580,19 @@
             state.swActive = false;
             updateStatusUI();
           });
+
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (!state.isUpdating) {
+              state.updateDismissed = false;
+              showUpdateBanner(state.remoteUpdateVersion || null);
+            }
+          });
         }
       } catch (e) {}
 
       updateStatusUI();
+      // Run automatic remote version check shortly after startup
+      setTimeout(function () { checkForRemoteUpdate(false); }, 600);
     })();
   </script>
 </body>
