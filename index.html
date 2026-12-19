@@ -1,67 +1,148 @@
-<!-- ... existing code ... -->
-    @media (min-width: 820px) {
-      body {
-        height: auto;
-        min-height: 100vh;
-        overflow-y: auto;
-      }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Time Calc" />
+  <meta name="theme-color" content="#0b0f14" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Time Calc — Offline HHMM Calculator</title>
+  <style>
+    :root {
+      --bg-app: #0b0f14;
+      --bg-panel: #131922;
+      --bg-panel-elevated: #1b2432;
+      --bg-lcd: #070a0e;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.38);
+
+      --teal: #14b8a6;
+      --teal-bright: #2dd4bf;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --teal-border: rgba(20, 184, 166, 0.36);
+
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+
+      --rose: #f43f5e;
+      --rose-bright: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.35);
+
+      --blue: #60a5fa;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
     }
-<!-- ... existing code ... -->
-    /* Header: Two-Row Non-Overlapping Chrome */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    button:focus-visible {
+      box-shadow: 0 0 0 2px var(--amber);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Main App Shell with Safe Area Insets */
+    .app-shell {
+      width: 100%;
+      max-width: 1040px;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 0.55rem);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.55rem);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 0.75rem);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 0.75rem);
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       TWO-ROW NON-OVERLAPPING HEADER
+       ========================================================================= */
     .app-header {
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
-      padding-bottom: 0.6rem;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
     }
 
-    .top-row {
+    /* Row 1: App Bar */
+    .header-row-1 {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
       width: 100%;
-    }
-
-    .top-right {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
-
-    .controls-bar {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 0.5rem;
-      width: 100%;
+      min-height: 36px;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       min-width: 0;
+      flex-shrink: 1;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       flex-shrink: 0;
-      border-radius: 10px;
+      border-radius: 9px;
       background: linear-gradient(145deg, #f59e0b, #d97706);
       border: 1px solid rgba(251, 191, 36, 0.45);
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #0b0f14;
-    }
-
-    .brand-meta {
-      min-width: 0;
     }
 
     .brand-title {
@@ -70,29 +151,22 @@
       letter-spacing: -0.02em;
       color: var(--text-primary);
       white-space: nowrap;
-      line-height: 1.2;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .brand-sub {
-      display: none;
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      margin-top: 1px;
-      white-space: nowrap;
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
     }
 
-    @media (min-width: 640px) {
-      .brand-icon { width: 38px; height: 38px; }
-      .brand-title { font-size: 1.15rem; }
-      .brand-sub { display: block; }
-    }
-
-    /* Live Offline Status Pill */
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.34rem 0.62rem;
+      padding: 0.32rem 0.6rem;
       border-radius: 999px;
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
@@ -101,12 +175,12 @@
       color: var(--text-secondary);
       white-space: nowrap;
       flex-shrink: 0;
-      transition: border-color 140ms ease, background-color 140ms ease;
+      transition: background-color 130ms ease, border-color 130ms ease;
     }
 
     .status-pill:hover {
-      border-color: var(--border-strong);
       background: var(--bg-panel-elevated);
+      border-color: var(--border-strong);
       color: var(--text-primary);
     }
 
@@ -116,111 +190,24 @@
       border-radius: 50%;
       flex-shrink: 0;
     }
+
+    .dot-blue { background: var(--blue); box-shadow: 0 0 6px rgba(96, 165, 250, 0.6); }
     .dot-green { background: var(--emerald-bright); box-shadow: 0 0 6px rgba(52, 211, 153, 0.65); }
     .dot-amber { background: var(--amber); box-shadow: 0 0 6px rgba(245, 158, 11, 0.65); }
-    .dot-blue  { background: var(--blue); box-shadow: 0 0 6px rgba(96, 165, 250, 0.55); }
-
-    /* Controls Bar Pills */
-    .pill-toggle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.45rem;
-      width: 100%;
-      padding: 0.44rem 0.72rem;
-      border-radius: 12px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-panel);
-      color: var(--text-secondary);
-      transition: all 130ms ease;
-      white-space: nowrap;
-    }
-
-    .pill-toggle-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-    }
-
-    .pill-toggle-state {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.12rem 0.4rem;
-      border-radius: 6px;
-      background: rgba(148, 163, 184, 0.14);
-      color: var(--text-muted);
-    }
-
-    .pill-toggle.active-amber {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: var(--amber-text);
-    }
-
-    .pill-toggle.active-amber .pill-toggle-state {
-      background: rgba(245, 158, 11, 0.24);
-      color: var(--amber-text);
-    }
-
-    .pill-toggle .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .pill-toggle.active-amber .dot {
-      background: var(--amber);
-    }
-
-    .segmented {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 3px;
-      border-radius: 12px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    .seg-btn {
-      padding: 0.34rem 0.6rem;
-      border-radius: 9px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      border: 1px solid transparent;
-      white-space: nowrap;
-      transition: all 120ms ease;
-    }
-
-    .seg-btn.active {
-      background: var(--bg-panel-elevated);
-      color: var(--cyan);
-      border-color: rgba(34, 211, 238, 0.25);
-    }
 
     .icon-btn {
       position: relative;
       width: 34px;
       height: 34px;
       flex-shrink: 0;
-      border-radius: 11px;
+      border-radius: 10px;
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 120ms ease, color 120ms ease;
+      transition: background-color 130ms ease, color 130ms ease;
     }
 
     .icon-btn:hover {
@@ -228,131 +215,698 @@
       color: var(--text-primary);
     }
 
-    .mobile-only { display: inline-flex; }
-    @media (min-width: 820px) {
-      .mobile-only { display: none !important; }
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #0b0f14;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--bg-app);
     }
-<!-- ... existing code ... -->
-    /* Main Workspace Grid */
+
+    /* Row 2: Dedicated Controls Bar */
+    .header-row-2 {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .nextday-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 0.42rem 0.7rem;
+      border-radius: 11px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 130ms ease;
+    }
+
+    .nextday-toggle.is-on {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-bright);
+    }
+
+    .nextday-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nextday-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nextday-toggle.is-on .nextday-dot {
+      background: var(--amber);
+    }
+
+    .nextday-state {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.12rem 0.4rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-muted);
+    }
+
+    .nextday-toggle.is-on .nextday-state {
+      background: rgba(245, 158, 11, 0.24);
+      color: var(--amber-bright);
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      padding: 0.34rem 0.6rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 120ms ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-panel-elevated);
+      color: var(--teal-bright);
+      box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.25);
+    }
+
+    /* =========================================================================
+       WORKSPACE GRID (Mobile single column, Desktop 2 columns)
+       ========================================================================= */
     .workspace {
       flex: 1;
       min-height: 0;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.15rem;
+      gap: 1rem;
     }
 
-    @media (min-width: 820px) {
-      .workspace {
-        grid-template-columns: 7fr 5fr;
-        align-items: start;
-      }
-    }
-<!-- ... existing code ... -->
-    @media (min-width: 820px) {
-      .calc-unit { height: auto; }
+    .calc-unit {
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 0.7rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
 
-    /* LCD Screen */
-    .lcd-screen {
+    /* =========================================================================
+       HARDWARE LCD DISPLAY PANEL
+       ========================================================================= */
+    .lcd-panel {
       flex-shrink: 0;
       background: var(--bg-lcd);
       border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 18px;
-      padding: 0.75rem 0.95rem;
-      margin-bottom: 0.75rem;
-      min-height: 124px;
+      border-radius: 16px;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 0.65rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.05);
+      gap: 0.3rem;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.75);
     }
-<!-- ... existing code ... -->
-    @media (min-width: 820px) {
-      .calc-key { height: 64px; }
-      .calc-key.span-rows-2 { height: auto; }
-    }
-<!-- ... existing code ... -->
-    @media (min-width: 820px) {
-      .kbd-hint { display: flex; }
-    }
-<!-- ... existing code ... -->
-    @media (min-width: 820px) {
-      .history-panel { display: flex; }
-    }
-<!-- ... existing code ... -->
-    .demo-btn-group {
+
+    .lcd-top {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-height: 22px;
+    }
+
+    .lcd-expr {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .day-badge {
+      flex-shrink: 0;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .day-badge.next {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-bright);
+    }
+
+    .day-badge.prev {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: var(--rose-bright);
+    }
+
+    .lcd-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 0.45rem;
+      min-height: 48px;
+    }
+
+    .lcd-raw-hint {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .lcd-readout {
+      font-family: var(--font-mono);
+      font-size: clamp(2.15rem, 9.5vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--text-primary);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lcd-readout.is-typing {
+      color: var(--teal-bright);
+    }
+
+    .lcd-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.35rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .lcd-metrics {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .lcd-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.24rem 0.55rem;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      transition: all 120ms ease;
+    }
+
+    .lcd-copy-btn:hover {
+      background: rgba(148, 163, 184, 0.2);
+    }
+
+    .lcd-copy-btn.copied {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-bright);
+    }
+
+    /* =========================================================================
+       4x5 TACTILE KEYPAD
+       ========================================================================= */
+    .keypad {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(5, 1fr);
       gap: 0.5rem;
     }
 
-    .btn-demo {
-      display: inline-flex;
+    .key {
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      font-family: var(--font-mono);
+      font-size: clamp(1.15rem, 4.8vw, 1.45rem);
+      font-weight: 700;
+      display: flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.48rem 0.8rem;
-      border-radius: 11px;
-      background: var(--emerald-soft);
-      border: 1px solid var(--emerald-border);
-      color: var(--emerald-bright);
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 60ms ease, filter 100ms ease, background-color 100ms ease;
+    }
+
+    .key:active, .key.pressed {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+      filter: brightness(1.15);
+    }
+
+    .key-num {
+      background: #1e2736;
+      color: var(--text-primary);
+    }
+
+    .key-num:hover {
+      background: #253042;
+    }
+
+    .key-fn {
+      background: #17202d;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: clamp(0.92rem, 3.8vw, 1.05rem);
+    }
+
+    .key-fn:hover {
+      background: #1e2a3b;
+      color: var(--text-primary);
+    }
+
+    .key-ac {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose-bright);
+    }
+
+    .key-op {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-bright);
+      font-size: clamp(1.35rem, 5.5vw, 1.7rem);
+    }
+
+    .key-op.active-op {
+      background: var(--amber);
+      color: #0b0f14;
+      border-color: var(--amber-bright);
+    }
+
+    .key-eq {
+      background: linear-gradient(180deg, #14b8a6, #0d9488);
+      border-color: rgba(45, 212, 191, 0.5);
+      color: #041311;
+      font-size: clamp(1.45rem, 6vw, 1.8rem);
+      box-shadow: 0 3px 0 #074742, inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .span-rows-2 {
+      grid-row: span 2;
+    }
+
+    .span-cols-2 {
+      grid-column: span 2;
+    }
+
+    /* =========================================================================
+       DESKTOP HISTORY SIDEBAR & MOBILE BOTTOM SHEET
+       ========================================================================= */
+    .history-panel {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .btn-clear-hist {
+      padding: 0.26rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--rose-bright);
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+    }
+
+    .history-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .hist-item {
+      width: 100%;
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      border-radius: 13px;
+      background: var(--bg-panel-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+
+    .hist-item:hover {
+      border-color: var(--teal-border);
+      background: #212c3d;
+    }
+
+    .hist-expr {
       font-family: var(--font-mono);
       font-size: 0.74rem;
-      font-weight: 600;
+      color: var(--text-secondary);
     }
-    .btn-demo:hover { background: rgba(16, 185, 129, 0.24); }
+
+    .hist-res-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .hist-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      padding: 1.25rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .empty-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .empty-desc {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      max-width: 240px;
+    }
+
+    .demo-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn-demo {
+      padding: 0.46rem 0.75rem;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal-bright);
+    }
 
     .btn-demo-amber {
       background: var(--amber-soft);
       border-color: var(--amber-border);
-      color: var(--amber-text);
+      color: var(--amber-bright);
     }
-    .btn-demo-amber:hover { background: rgba(245, 158, 11, 0.24); }
-<!-- ... existing code ... -->
+
+    /* =========================================================================
+       MODALS & DRAWERS
+       ========================================================================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 10, 0.75);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 82dvh;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.9rem 1rem 1.2rem;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
     .diag-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.5rem;
-      margin-bottom: 1rem;
     }
 
-    .standalone-note {
+    .diag-card {
       padding: 0.6rem 0.75rem;
       border-radius: 12px;
-      background: var(--emerald-soft);
-      border: 1px solid var(--emerald-border);
-      color: var(--emerald-bright);
-      font-size: 0.76rem;
-      font-weight: 600;
-      margin-bottom: 0.85rem;
+      background: var(--bg-panel-elevated);
+      border: 1px solid var(--border-subtle);
     }
-<!-- ... existing code ... -->
+
+    .diag-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.15rem;
+    }
+
+    .diag-val {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--emerald-bright);
+    }
+
+    .diag-val.info { color: var(--blue); }
+    .diag-val.warn { color: var(--amber-bright); }
+
+    .pack-section {
+      padding: 0.75rem;
+      border-radius: 14px;
+      background: var(--bg-panel-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .pack-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .pack-desc {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .pack-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 10px;
+      background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pack-file {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--teal-bright);
+    }
+
+    .pack-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-sm {
+      padding: 0.3rem 0.58rem;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--bg-panel-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-sm:hover {
+      background: #273449;
+    }
+
+    .btn-sm-primary {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal-bright);
+    }
+
+    /* Update Toast */
+    .update-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+      transform: translateX(-50%);
+      z-index: 60;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #0b0f14;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+    }
+
+    /* Desktop Breakpoint */
+    @media (min-width: 820px) {
+      .app-shell {
+        padding: 1.25rem;
+      }
+      .mobile-only {
+        display: none !important;
+      }
+      .workspace {
+        grid-template-columns: 7fr 5fr;
+      }
+      .history-panel {
+        display: flex;
+      }
+      .overlay {
+        align-items: center;
+        padding: 1rem;
+      }
+      .sheet {
+        border-radius: 22px;
+        max-height: 85vh;
+      }
+    }
+  </style>
+</head>
+<body>
   <div class="app-shell">
-    <!-- Top Header: Two Clean Non-Overlapping Rows -->
+    <!-- TWO-ROW NON-OVERLAPPING HEADER -->
     <header class="app-header">
-      <!-- Row 1: App Bar (Brand Left, Status Pill + Mobile History Right) -->
-      <div class="top-row">
+      <!-- Row 1: App Bar -->
+      <div class="header-row-1">
         <div class="brand-group">
           <div class="brand-icon" aria-hidden="true">
-            <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="9"></circle>
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
             </svg>
           </div>
-          <div class="brand-meta">
-            <h1 class="brand-title">Time Calc</h1>
-            <p class="brand-sub">Offline HHMM entry &bull; Last 2 digits are minutes</p>
-          </div>
+          <h1 class="brand-title">Time Calc</h1>
         </div>
 
-        <div class="top-right">
-          <button id="btn-status-pill" type="button" class="status-pill" title="Offline diagnostics &amp; iPhone install guide">
+        <div class="header-right">
+          <button id="btn-status-pill" type="button" class="status-pill" title="Offline diagnostics and hosting pack">
             <span id="status-dot" class="status-dot dot-blue"></span>
-            <span id="status-label">v1.2 Ready</span>
+            <span id="status-label">v1.3 Ready</span>
           </button>
 
-          <button id="btn-open-history" type="button" class="icon-btn mobile-only" aria-label="Open calculation history">
+          <button id="btn-open-history" type="button" class="icon-btn mobile-only" aria-label="Open history">
             <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
@@ -361,176 +915,1044 @@
         </div>
       </div>
 
-      <!-- Row 2: Controls Bar (24h Next Day Left, HH:MM / HHMM Format Right) -->
-      <div class="controls-bar">
-        <button id="btn-mode-nextday" type="button" aria-pressed="true" class="pill-toggle active-amber" title="Wrap times past 24:00 and show Next day badge">
-          <span class="pill-toggle-left">
-            <span class="dot"></span>
+      <!-- Row 2: Controls Bar -->
+      <div class="header-row-2">
+        <button id="btn-toggle-nextday" type="button" class="nextday-toggle is-on" aria-pressed="true">
+          <span class="nextday-left">
+            <span class="nextday-dot"></span>
             <span>24h Next Day</span>
           </span>
-          <span id="nextday-state-label" class="pill-toggle-state">ON</span>
+          <span id="nextday-state" class="nextday-state">ON</span>
         </button>
 
         <div class="segmented" role="group" aria-label="Display format">
-          <button id="btn-mode-colon" type="button" class="seg-btn active">HH:MM</button>
-          <button id="btn-mode-compact" type="button" class="seg-btn">HHMM</button>
+          <button id="btn-fmt-colon" type="button" class="seg-btn active">HH:MM</button>
+          <button id="btn-fmt-compact" type="button" class="seg-btn">HHMM</button>
         </div>
       </div>
     </header>
-<!-- ... existing code ... -->
-      <!-- Live Offline Diagnostics -->
-      <div class="diag-grid">
-        <div class="diag-card">
-          <div class="diag-label">Network</div>
-          <div id="diag-network" class="diag-val">Online</div>
-        </div>
-        <div class="diag-card">
-          <div class="diag-label">Offline Cache</div>
-          <div id="diag-sw" class="diag-val info">Not Hosted Yet</div>
-        </div>
-        <div class="diag-card">
-          <div class="diag-label">Local Storage</div>
-          <div id="diag-storage" class="diag-val">Active</div>
-        </div>
-        <div class="diag-card">
-          <div class="diag-label">App Version</div>
-          <div class="diag-val">v1.2</div>
-        </div>
-      </div>
 
-      <div id="standalone-note" class="standalone-note hidden">
-        Running as an installed iPhone Home Screen app.
-      </div>
-<!-- ... existing code ... -->
-      // =========================================================================
-      // 1. CONSTANTS, STORAGE KEYS & STATE
-      // =========================================================================
-      const APP_VERSION = 'v1.2';
-      const MAX_DIGITS = 8;
-      const MINUTES_PER_DAY = 1440;
-<!-- ... existing code ... -->
-      const btnModeColon = document.getElementById('btn-mode-colon');
-      const btnModeCompact = document.getElementById('btn-mode-compact');
-      const btnModeNextDay = document.getElementById('btn-mode-nextday');
-      const elNextDayStateLabel = document.getElementById('nextday-state-label');
-      const elStandaloneNote = document.getElementById('standalone-note');
-<!-- ... existing code ... -->
-      function runDemoCalculation() {
-        closeMobileHistory();
-        handleAllClear();
-        const steps = [
-          () => handleDigit('0'),
-          () => handleDigit('3'),
-          () => handleDigit('0'),
-          () => handleDigit('5'),
-          () => handleOperator('+'),
-          () => handleDigit('0'),
-          () => handleDigit('0'),
-          () => handleDigit('5'),
-          () => handleDigit('5'),
-          () => handleEquals(),
-        ];
-        steps.forEach((fn, idx) => setTimeout(fn, idx * 80));
-      }
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <!-- Calculator Hardware Unit -->
+      <section class="calc-unit" aria-label="Time Calculator">
+        <!-- Display Panel -->
+        <div class="lcd-panel">
+          <div class="lcd-top">
+            <div id="lcd-expr" class="lcd-expr">Ready &bull; Type HHMM</div>
+            <span id="day-badge" class="day-badge next hidden">Next day</span>
+          </div>
 
-      function runDemoNextDay() {
-        closeMobileHistory();
-        state.nextDayMode = true;
-        savePreferences();
-        handleAllClear();
-        const steps = [
-          () => handleDigit('2'),
-          () => handleDigit('2'),
-          () => handleDigit('0'),
-          () => handleDigit('0'),
-          () => handleOperator('+'),
-          () => handleDigit('0'),
-          () => handleDigit('4'),
-          () => handleDigit('0'),
-          () => handleDigit('0'),
-          () => handleEquals(),
-        ];
-        steps.forEach((fn, idx) => setTimeout(fn, idx * 80));
-      }
-<!-- ... existing code ... -->
-        // Update toggle buttons
-        btnModeNextDay.setAttribute('aria-pressed', String(state.nextDayMode));
-        btnModeNextDay.classList.toggle('active-amber', state.nextDayMode);
-        elNextDayStateLabel.textContent = state.nextDayMode ? 'ON' : 'OFF';
-        btnModeColon.classList.toggle('active', !state.compactMode);
-        btnModeCompact.classList.toggle('active', state.compactMode);
-      }
+          <div class="lcd-main-row">
+            <span id="lcd-raw-hint" class="lcd-raw-hint hidden"></span>
+            <div id="lcd-readout" class="lcd-readout" aria-live="polite">00:00</div>
+          </div>
 
-      function buildHistoryMarkup() {
-        if (state.history.length === 0) {
-          return `
-            <div class="empty-state">
-              <div class="empty-icon" aria-hidden="true">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-              <p class="empty-title">No calculations yet</p>
-              <p class="empty-desc">Type raw digits without colons. The last two digits are automatically treated as minutes.</p>
-              <div class="demo-btn-group">
-                <button data-try-demo="basic" type="button" class="btn-demo">
-                  <span>Try 0305 + 0055</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </button>
-                <button data-try-demo="nextday" type="button" class="btn-demo btn-demo-amber">
-                  <span>Try 2200 + 0400</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </button>
-              </div>
+          <div class="lcd-bottom">
+            <div class="lcd-metrics">
+              <span id="metric-decimal">0.00 h</span>
+              <span>&bull;</span>
+              <span id="metric-minutes">0 min</span>
             </div>
-          `;
-        }
-<!-- ... existing code ... -->
-      // =========================================================================
-      // 10. OFFLINE HOSTING PACK (sw.js & manifest.json GENERATOR)
-      // =========================================================================
-      const SW_SOURCE = `const CACHE_NAME = 'time-calc-v1.2';
-const ASSETS = ['./', './index.html', './manifest.json'];
-<!-- ... existing code ... -->
-        if (state.swActive) {
-          elDiagSw.textContent = 'Active';
-          elDiagSw.className = 'diag-val';
-        } else {
-          elDiagSw.textContent = 'Not Hosted Yet';
-          elDiagSw.className = 'diag-val info';
-        }
+            <button id="btn-copy" type="button" class="lcd-copy-btn">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+              <span id="copy-label">Copy</span>
+            </button>
+          </div>
+        </div>
 
-        const storageOk = isStorageAvailable();
-        elDiagStorage.textContent = storageOk ? 'Active' : 'Disabled';
-        elDiagStorage.className = storageOk ? 'diag-val' : 'diag-val warn';
+        <!-- 4x5 Tactile Keypad -->
+        <div id="keypad" class="keypad">
+          <!-- Row 1 -->
+          <button type="button" class="key key-fn key-ac" data-action="ac">AC</button>
+          <button type="button" class="key key-fn" data-action="ce">CE</button>
+          <button type="button" class="key key-fn" data-action="back" aria-label="Backspace">&#9003;</button>
+          <button type="button" class="key key-op" data-op="-" aria-label="Subtract">&minus;</button>
 
-        if (isRunningStandalone()) {
-          elStandaloneNote.classList.remove('hidden');
-        } else {
-          elStandaloneNote.classList.add('hidden');
+          <!-- Row 2 -->
+          <button type="button" class="key key-num" data-digit="7">7</button>
+          <button type="button" class="key key-num" data-digit="8">8</button>
+          <button type="button" class="key key-num" data-digit="9">9</button>
+          <button type="button" class="key key-op span-rows-2" data-op="+" aria-label="Add">+</button>
+
+          <!-- Row 3 -->
+          <button type="button" class="key key-num" data-digit="4">4</button>
+          <button type="button" class="key key-num" data-digit="5">5</button>
+          <button type="button" class="key key-num" data-digit="6">6</button>
+
+          <!-- Row 4 -->
+          <button type="button" class="key key-num" data-digit="1">1</button>
+          <button type="button" class="key key-num" data-digit="2">2</button>
+          <button type="button" class="key key-num" data-digit="3">3</button>
+          <button type="button" class="key key-eq span-rows-2" data-action="eq" aria-label="Equals">=</button>
+
+          <!-- Row 5 -->
+          <button type="button" class="key key-num span-cols-2" data-digit="0">0</button>
+          <button type="button" class="key key-num" data-digit="00">00</button>
+        </div>
+      </section>
+
+      <!-- Desktop History Sidebar -->
+      <aside class="history-panel" aria-label="Calculation History">
+        <div class="panel-head">
+          <span class="panel-title">History Tape</span>
+          <button id="btn-clear-hist-desktop" type="button" class="btn-clear-hist hidden">Clear</button>
+        </div>
+        <div id="history-list-desktop" class="history-list"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MOBILE HISTORY BOTTOM SHEET -->
+  <div id="history-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Calculation History">
+    <div class="sheet">
+      <div class="panel-head">
+        <span class="panel-title">History Tape</span>
+        <div style="display:flex; align-items:center; gap:0.45rem;">
+          <button id="btn-clear-hist-mobile" type="button" class="btn-clear-hist hidden">Clear</button>
+          <button id="btn-close-history" type="button" class="btn-sm">Done</button>
+        </div>
+      </div>
+      <div id="history-list-mobile" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- OFFLINE PWA & HOSTING PACK MODAL -->
+  <div id="pwa-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Offline Status and Setup">
+    <div class="sheet">
+      <div class="panel-head">
+        <span class="panel-title">Offline Status &amp; iPhone Pack</span>
+        <button id="btn-close-pwa" type="button" class="btn-sm">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="diag-grid">
+          <div class="diag-card">
+            <div class="diag-label">App Version</div>
+            <div class="diag-val">v1.3</div>
+          </div>
+          <div class="diag-card">
+            <div class="diag-label">Network</div>
+            <div id="diag-network" class="diag-val">Online</div>
+          </div>
+          <div class="diag-card">
+            <div class="diag-label">Offline Cache</div>
+            <div id="diag-cache" class="diag-val info">Not hosted yet</div>
+          </div>
+          <div class="diag-card">
+            <div class="diag-label">Local Storage</div>
+            <div id="diag-storage" class="diag-val">Active</div>
+          </div>
+        </div>
+
+        <div class="pack-section">
+          <div class="pack-title">Offline Hosting Pack (Relative Paths)</div>
+          <p class="pack-desc">
+            Host this file (renamed to <strong>index.html</strong>) together with <strong>sw.js</strong> and <strong>manifest.json</strong> on Netlify Drop or GitHub Pages, open in iPhone Safari, then tap <strong>Share &rarr; Add to Home Screen</strong>.
+          </p>
+
+          <div class="pack-row">
+            <span class="pack-file">sw.js</span>
+            <div class="pack-actions">
+              <button id="btn-copy-sw" type="button" class="btn-sm">Copy</button>
+              <button id="btn-dl-sw" type="button" class="btn-sm btn-sm-primary">Download</button>
+            </div>
+          </div>
+
+          <div class="pack-row">
+            <span class="pack-file">manifest.json</span>
+            <div class="pack-actions">
+              <button id="btn-copy-manifest" type="button" class="btn-sm">Copy</button>
+              <button id="btn-dl-manifest" type="button" class="btn-sm btn-sm-primary">Download</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPDATE AVAILABLE TOAST -->
+  <button id="update-toast" type="button" class="update-toast hidden">
+    Update available &mdash; Tap to refresh
+  </button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS & SAFE STORAGE HELPERS
+      // =========================================================================
+      var APP_VERSION = 'v1.3';
+      var MAX_DIGITS = 6;
+      var MINUTES_PER_DAY = 1440;
+      var MAX_HISTORY = 50;
+
+      var KEY_PREFS = 'timecalc_v13_prefs';
+      var KEY_HIST = 'timecalc_v13_history';
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return null;
         }
       }
-<!-- ... existing code ... -->
-      function handleHistoryClick(e) {
-        const demoBtn = e.target.closest('[data-try-demo]');
-        if (demoBtn) {
-          if (demoBtn.dataset.tryDemo === 'nextday') runDemoNextDay();
-          else runDemoCalculation();
+
+      function safeSetStorage(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function isStorageWorking() {
+        try {
+          var t = '__tc_test__';
+          window.localStorage.setItem(t, '1');
+          window.localStorage.removeItem(t);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // =========================================================================
+      // 2. APPLICATION STATE
+      // =========================================================================
+      var state = {
+        digits: '',             // Raw typed digits (max 6)
+        accumulator: null,      // Stored integer minutes before operator
+        operator: null,         // '+' | '-' | null
+        resultMinutes: 0,       // Current displayed result in integer minutes
+        justEvaluated: false,   // True immediately after '='
+        lastExpression: '',     // Expression string shown in LCD top line
+        nextDayMode: true,      // 24h Next Day rollover ON by default
+        compactMode: false,     // false = HH:MM, true = HHMM
+        history: [],            // Array of { expr, totalMinutes, ts }
+        swActive: false
+      };
+
+      // Load saved preferences and history safely
+      (function loadSaved() {
+        try {
+          var rawPrefs = safeGetStorage(KEY_PREFS);
+          if (rawPrefs) {
+            var p = JSON.parse(rawPrefs);
+            if (typeof p.nextDayMode === 'boolean') state.nextDayMode = p.nextDayMode;
+            if (typeof p.compactMode === 'boolean') state.compactMode = p.compactMode;
+          }
+        } catch (e) {}
+
+        try {
+          var rawHist = safeGetStorage(KEY_HIST);
+          if (rawHist) {
+            var h = JSON.parse(rawHist);
+            if (Array.isArray(h)) state.history = h.slice(0, MAX_HISTORY);
+          }
+        } catch (e) {}
+      })();
+
+      function savePrefs() {
+        try {
+          safeSetStorage(KEY_PREFS, JSON.stringify({
+            nextDayMode: state.nextDayMode,
+            compactMode: state.compactMode
+          }));
+        } catch (e) {}
+      }
+
+      function saveHistory() {
+        try {
+          safeSetStorage(KEY_HIST, JSON.stringify(state.history.slice(0, MAX_HISTORY)));
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // 3. DOM REFERENCES (Verified to exist)
+      // =========================================================================
+      var elStatusDot = document.getElementById('status-dot');
+      var elStatusLabel = document.getElementById('status-label');
+      var btnStatusPill = document.getElementById('btn-status-pill');
+
+      var btnToggleNextDay = document.getElementById('btn-toggle-nextday');
+      var elNextDayState = document.getElementById('nextday-state');
+      var btnFmtColon = document.getElementById('btn-fmt-colon');
+      var btnFmtCompact = document.getElementById('btn-fmt-compact');
+
+      var elLcdExpr = document.getElementById('lcd-expr');
+      var elDayBadge = document.getElementById('day-badge');
+      var elLcdRawHint = document.getElementById('lcd-raw-hint');
+      var elLcdReadout = document.getElementById('lcd-readout');
+      var elMetricDecimal = document.getElementById('metric-decimal');
+      var elMetricMinutes = document.getElementById('metric-minutes');
+      var btnCopy = document.getElementById('btn-copy');
+      var elCopyLabel = document.getElementById('copy-label');
+
+      var elKeypad = document.getElementById('keypad');
+
+      var elHistDesktop = document.getElementById('history-list-desktop');
+      var elHistMobile = document.getElementById('history-list-mobile');
+      var btnClearDesktop = document.getElementById('btn-clear-hist-desktop');
+      var btnClearMobile = document.getElementById('btn-clear-hist-mobile');
+      var btnOpenHistory = document.getElementById('btn-open-history');
+      var btnCloseHistory = document.getElementById('btn-close-history');
+      var elHistoryOverlay = document.getElementById('history-overlay');
+      var elMobileHistBadge = document.getElementById('mobile-history-badge');
+
+      var elPwaOverlay = document.getElementById('pwa-overlay');
+      var btnClosePwa = document.getElementById('btn-close-pwa');
+      var elDiagNetwork = document.getElementById('diag-network');
+      var elDiagCache = document.getElementById('diag-cache');
+      var elDiagStorage = document.getElementById('diag-storage');
+      var btnCopySw = document.getElementById('btn-copy-sw');
+      var btnDlSw = document.getElementById('btn-dl-sw');
+      var btnCopyManifest = document.getElementById('btn-copy-manifest');
+      var btnDlManifest = document.getElementById('btn-dl-manifest');
+      var elUpdateToast = document.getElementById('update-toast');
+
+      // =========================================================================
+      // 4. EXACT HHMM INTEGER-MINUTE ENGINE
+      // =========================================================================
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      // Parse raw digits: last 2 digits = minutes, preceding = hours
+      function parseDigitsToMinutes(raw) {
+        var clean = String(raw || '').replace(/\D/g, '').slice(0, MAX_DIGITS);
+        if (!clean) return 0;
+        if (clean.length <= 2) {
+          return parseInt(clean, 10) || 0;
+        }
+        var mins = parseInt(clean.slice(-2), 10) || 0;
+        var hrs = parseInt(clean.slice(0, -2), 10) || 0;
+        return (hrs * 60) + mins;
+      }
+
+      // Format integer minutes according to nextDayMode and compactMode
+      function formatMinutes(totalMin, applyNextDay, compact) {
+        var dayOffset = 0;
+        var displayMin = totalMin;
+
+        if (applyNextDay) {
+          dayOffset = Math.floor(totalMin / MINUTES_PER_DAY);
+          displayMin = ((totalMin % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY;
+        }
+
+        var isNeg = displayMin < 0;
+        var absMin = Math.abs(displayMin);
+        var h = Math.floor(absMin / 60);
+        var m = absMin % 60;
+        var sign = isNeg ? '-' : '';
+        var sep = compact ? '' : ':';
+        var text = sign + pad2(h) + sep + pad2(m);
+
+        var badgeText = '';
+        var badgeType = '';
+        if (applyNextDay && dayOffset !== 0) {
+          if (dayOffset === 1) {
+            badgeText = 'Next day';
+            badgeType = 'next';
+          } else if (dayOffset > 1) {
+            badgeText = '+' + dayOffset + ' days';
+            badgeType = 'next';
+          } else if (dayOffset === -1) {
+            badgeText = 'Prev day';
+            badgeType = 'prev';
+          } else {
+            badgeText = dayOffset + ' days';
+            badgeType = 'prev';
+          }
+        }
+
+        return {
+          text: text,
+          dayOffset: dayOffset,
+          badgeText: badgeText,
+          badgeType: badgeType
+        };
+      }
+
+      // Format raw typing preview cleanly (e.g. "0305" -> "03:05" or "0305")
+      function formatTypingPreview(raw, compact) {
+        var padded = raw.length < 4 ? ('0000' + raw).slice(-4) : raw;
+        var hPart = padded.slice(0, -2);
+        var mPart = padded.slice(-2);
+        return compact ? (hPart + mPart) : (hPart + ':' + mPart);
+      }
+
+      function compute(a, op, b) {
+        if (op === '+') return a + b;
+        if (op === '-') return a - b;
+        return b;
+      }
+
+      function getCurrentDisplayMinutes() {
+        if (state.digits.length > 0) {
+          return parseDigitsToMinutes(state.digits);
+        }
+        return state.resultMinutes;
+      }
+
+      // =========================================================================
+      // 5. CALCULATOR ACTIONS
+      // =========================================================================
+      function handleDigit(d) {
+        if (state.justEvaluated) {
+          state.digits = '';
+          state.accumulator = null;
+          state.operator = null;
+          state.lastExpression = '';
+          state.justEvaluated = false;
+        }
+
+        var next = (state.digits + d).slice(0, MAX_DIGITS);
+        state.digits = next;
+        render();
+      }
+
+      function handleOperator(op) {
+        // If user just pressed '=', continue from resultMinutes
+        if (state.justEvaluated) {
+          state.accumulator = state.resultMinutes;
+          state.operator = op;
+          state.digits = '';
+          state.justEvaluated = false;
+          state.lastExpression = '';
+          render();
           return;
         }
-        const item = e.target.closest('[data-reuse-minutes]');
-        if (!item) return;
-        const mins = parseInt(item.dataset.reuseMinutes, 10);
-        if (!Number.isNaN(mins)) {
-          reuseHistoryValue(mins);
-          closeMobileHistory();
+
+        // If user already has an accumulator and typed a second operand, chain it
+        if (state.operator !== null && state.digits.length > 0) {
+          var rhs = parseDigitsToMinutes(state.digits);
+          var subtotal = compute(state.accumulator, state.operator, rhs);
+          state.accumulator = subtotal;
+          state.resultMinutes = subtotal;
+          state.operator = op;
+          state.digits = '';
+          render();
+          return;
+        }
+
+        // First operator press
+        if (state.digits.length > 0) {
+          state.accumulator = parseDigitsToMinutes(state.digits);
+          state.resultMinutes = state.accumulator;
+          state.digits = '';
+        } else if (state.accumulator === null) {
+          state.accumulator = state.resultMinutes;
+        }
+
+        state.operator = op;
+        render();
+      }
+
+      function handleEquals() {
+        if (state.operator !== null) {
+          var lhs = state.accumulator !== null ? state.accumulator : 0;
+          var rhs = state.digits.length > 0 ? parseDigitsToMinutes(state.digits) : 0;
+          var total = compute(lhs, state.operator, rhs);
+
+          var lhsStr = formatMinutes(lhs, false, state.compactMode).text;
+          var rhsStr = formatMinutes(rhs, false, state.compactMode).text;
+          var opSym = state.operator === '-' ? '\u2212' : '+';
+          var exprStr = lhsStr + ' ' + opSym + ' ' + rhsStr + ' =';
+
+          state.resultMinutes = total;
+          state.accumulator = null;
+          state.operator = null;
+          state.digits = '';
+          state.justEvaluated = true;
+          state.lastExpression = exprStr;
+
+          addHistoryEntry(exprStr, total);
+          render();
+          return;
+        }
+
+        // If user typed digits and pressed '=' directly, normalize it
+        if (state.digits.length > 0) {
+          var val = parseDigitsToMinutes(state.digits);
+          state.resultMinutes = val;
+          state.digits = '';
+          state.justEvaluated = true;
+          state.lastExpression = formatMinutes(val, false, state.compactMode).text + ' =';
+          render();
         }
       }
-<!-- ... existing code ... -->
-        } else if (key === 'c' || key === 'C' || key === 'Delete') {
-          e.preventDefault();
+
+      function handleAllClear() {
+        state.digits = '';
+        state.accumulator = null;
+        state.operator = null;
+        state.resultMinutes = 0;
+        state.justEvaluated = false;
+        state.lastExpression = '';
+        render();
+      }
+
+      function handleClearEntry() {
+        if (state.digits.length > 0) {
+          state.digits = '';
+        } else {
+          state.resultMinutes = 0;
+          if (state.justEvaluated) {
+            state.lastExpression = '';
+            state.justEvaluated = false;
+          }
+        }
+        render();
+      }
+
+      function handleBackspace() {
+        if (state.digits.length > 0) {
+          state.digits = state.digits.slice(0, -1);
+          render();
+        }
+      }
+
+      function addHistoryEntry(expr, totalMinutes) {
+        state.history.unshift({
+          expr: expr,
+          totalMinutes: totalMinutes,
+          ts: Date.now()
+        });
+        if (state.history.length > MAX_HISTORY) {
+          state.history = state.history.slice(0, MAX_HISTORY);
+        }
+        saveHistory();
+      }
+
+      function reuseHistory(totalMinutes) {
+        state.digits = '';
+        state.accumulator = null;
+        state.operator = null;
+        state.resultMinutes = totalMinutes;
+        state.justEvaluated = true;
+        state.lastExpression = 'Loaded from history';
+        render();
+      }
+
+      function runDemo(type) {
+        closeHistorySheet();
+        handleAllClear();
+        var seq;
+        if (type === 'nextday') {
+          state.nextDayMode = true;
+          savePrefs();
+          seq = ['2', '2', '0', '0', '+', '0', '4', '0', '0', '='];
+        } else {
+          seq = ['0', '3', '0', '5', '+', '0', '0', '5', '5', '='];
+        }
+        seq.forEach(function (step, idx) {
+          setTimeout(function () {
+            if (step === '+') handleOperator('+');
+            else if (step === '=') handleEquals();
+            else handleDigit(step);
+          }, idx * 70);
+        });
+      }
+
+      // =========================================================================
+      // 6. RENDER UI
+      // =========================================================================
+      function render() {
+        // Controls bar
+        btnToggleNextDay.classList.toggle('is-on', state.nextDayMode);
+        btnToggleNextDay.setAttribute('aria-pressed', String(state.nextDayMode));
+        elNextDayState.textContent = state.nextDayMode ? 'ON' : 'OFF';
+
+        btnFmtColon.classList.toggle('active', !state.compactMode);
+        btnFmtCompact.classList.toggle('active', state.compactMode);
+
+        // Operator highlight
+        var opBtns = elKeypad.querySelectorAll('[data-op]');
+        for (var i = 0; i < opBtns.length; i++) {
+          var isOpActive = state.operator === opBtns[i].getAttribute('data-op') && state.digits.length === 0;
+          opBtns[i].classList.toggle('active-op', isOpActive);
+        }
+
+        // Main LCD display
+        var isTyping = state.digits.length > 0;
+        var currentMins = getCurrentDisplayMinutes();
+
+        if (isTyping) {
+          elLcdReadout.textContent = formatTypingPreview(state.digits, state.compactMode);
+          elLcdReadout.classList.add('is-typing');
+          elLcdRawHint.textContent = 'in: ' + state.digits;
+          elLcdRawHint.classList.remove('hidden');
+          elDayBadge.classList.add('hidden');
+        } else {
+          var fmt = formatMinutes(currentMins, state.nextDayMode, state.compactMode);
+          elLcdReadout.textContent = fmt.text;
+          elLcdReadout.classList.remove('is-typing');
+          elLcdRawHint.classList.add('hidden');
+
+          if (fmt.badgeText) {
+            elDayBadge.textContent = fmt.badgeText;
+            elDayBadge.className = 'day-badge ' + fmt.badgeType;
+          } else {
+            elDayBadge.classList.add('hidden');
+          }
+        }
+
+        // Expression top line
+        if (state.operator !== null && state.accumulator !== null) {
+          var accStr = formatMinutes(state.accumulator, false, state.compactMode).text;
+          var opSym = state.operator === '-' ? '\u2212' : '+';
+          elLcdExpr.textContent = accStr + ' ' + opSym;
+        } else if (state.lastExpression) {
+          elLcdExpr.textContent = state.lastExpression;
+        } else {
+          elLcdExpr.textContent = 'Ready \u2022 Type HHMM';
+        }
+
+        // Metrics
+        var decHours = (currentMins / 60).toFixed(2);
+        elMetricDecimal.textContent = decHours + ' h';
+        elMetricMinutes.textContent = currentMins + ' min';
+
+        renderHistory();
+      }
+
+      function renderHistory() {
+        var count = state.history.length;
+        btnClearDesktop.classList.toggle('hidden', count === 0);
+        btnClearMobile.classList.toggle('hidden', count === 0);
+
+        if (count > 0) {
+          elMobileHistBadge.textContent = count > 99 ? '99+' : String(count);
+          elMobileHistBadge.classList.remove('hidden');
+        } else {
+          elMobileHistBadge.classList.add('hidden');
+        }
+
+        var html = '';
+        if (count === 0) {
+          html =
+            '<div class="empty-state">' +
+              '<div class="empty-title">No calculations yet</div>' +
+              '<div class="empty-desc">Type raw digits without colons. The last 2 digits are always minutes.</div>' +
+              '<div class="demo-group">' +
+                '<button type="button" class="btn-demo" data-demo="basic">Try 0305 + 0055</button>' +
+                '<button type="button" class="btn-demo btn-demo-amber" data-demo="nextday">Try 2200 + 0400</button>' +
+              '</div>' +
+            '</div>';
+        } else {
+          for (var i = 0; i < count; i++) {
+            var item = state.history[i];
+            var fmt = formatMinutes(item.totalMinutes, state.nextDayMode, state.compactMode);
+            var badgeHtml = fmt.badgeText
+              ? '<span class="day-badge ' + fmt.badgeType + '">' + fmt.badgeText + '</span>'
+              : '';
+            html +=
+              '<button type="button" class="hist-item" data-reuse="' + item.totalMinutes + '">' +
+                '<span class="hist-expr">' + escapeHtml(item.expr) + '</span>' +
+                '<span class="hist-res-row">' +
+                  '<span class="hist-val">' + escapeHtml(fmt.text) + '</span>' +
+                  badgeHtml +
+                '</span>' +
+              '</button>';
+          }
+        }
+
+        elHistDesktop.innerHTML = html;
+        elHistMobile.innerHTML = html;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // =========================================================================
+      // 7. SAFE CLIPBOARD & FILE DOWNLOAD HELPERS
+      // =========================================================================
+      function copyText(text, onDone) {
+        var succeeded = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              if (onDone) onDone(true);
+            }, function () {
+              fallbackCopy(text, onDone);
+            });
+            return;
+          }
+        } catch (e) {}
+        succeeded = fallbackCopy(text, onDone);
+        return succeeded;
+      }
+
+      function fallbackCopy(text, onDone) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (onDone) onDone(ok);
+          return ok;
+        } catch (e) {
+          if (onDone) onDone(false);
+          return false;
+        }
+      }
+
+      function downloadFile(filename, content, mimeType) {
+        try {
+          var blob = new Blob([content], { type: mimeType });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            try { URL.revokeObjectURL(url); } catch (e) {}
+          }, 1500);
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // 8. INITIALIZE ALL CORE EVENT LISTENERS FIRST
+      // =========================================================================
+      elKeypad.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+
+        var digit = btn.getAttribute('data-digit');
+        var op = btn.getAttribute('data-op');
+        var action = btn.getAttribute('data-action');
+
+        if (digit !== null) {
+          handleDigit(digit);
+        } else if (op !== null) {
+          handleOperator(op);
+        } else if (action === 'eq') {
+          handleEquals();
+        } else if (action === 'ac') {
+          handleAllClear();
+        } else if (action === 'ce') {
           handleClearEntry();
-          flashKey('c');
+        } else if (action === 'back') {
+          handleBackspace();
         }
       });
-<!-- ... existing code ... -->
+
+      btnToggleNextDay.addEventListener('click', function () {
+        state.nextDayMode = !state.nextDayMode;
+        savePrefs();
+        render();
+      });
+
+      btnFmtColon.addEventListener('click', function () {
+        state.compactMode = false;
+        savePrefs();
+        render();
+      });
+
+      btnFmtCompact.addEventListener('click', function () {
+        state.compactMode = true;
+        savePrefs();
+        render();
+      });
+
+      btnCopy.addEventListener('click', function () {
+        var mins = getCurrentDisplayMinutes();
+        var fmt = formatMinutes(mins, state.nextDayMode, state.compactMode);
+        var out = fmt.badgeText ? (fmt.text + ' (' + fmt.badgeText + ')') : fmt.text;
+        copyText(out, function () {
+          btnCopy.classList.add('copied');
+          elCopyLabel.textContent = 'Copied!';
+          setTimeout(function () {
+            btnCopy.classList.remove('copied');
+            elCopyLabel.textContent = 'Copy';
+          }, 1400);
+        });
+      });
+
+      function onHistoryClick(e) {
+        var demoBtn = e.target.closest('[data-demo]');
+        if (demoBtn) {
+          runDemo(demoBtn.getAttribute('data-demo'));
+          return;
+        }
+        var reuseBtn = e.target.closest('[data-reuse]');
+        if (reuseBtn) {
+          var mins = parseInt(reuseBtn.getAttribute('data-reuse'), 10);
+          if (!isNaN(mins)) {
+            reuseHistory(mins);
+            closeHistorySheet();
+          }
+        }
+      }
+
+      elHistDesktop.addEventListener('click', onHistoryClick);
+      elHistMobile.addEventListener('click', onHistoryClick);
+
+      function clearAllHistory() {
+        state.history = [];
+        saveHistory();
+        renderHistory();
+      }
+
+      btnClearDesktop.addEventListener('click', clearAllHistory);
+      btnClearMobile.addEventListener('click', clearAllHistory);
+
+      function openHistorySheet() {
+        elHistoryOverlay.classList.remove('hidden');
+      }
+      function closeHistorySheet() {
+        elHistoryOverlay.classList.add('hidden');
+      }
+
+      btnOpenHistory.addEventListener('click', openHistorySheet);
+      btnCloseHistory.addEventListener('click', closeHistorySheet);
+      elHistoryOverlay.addEventListener('click', function (e) {
+        if (e.target === elHistoryOverlay) closeHistorySheet();
+      });
+
+      // Physical keyboard support
+      document.addEventListener('keydown', function (e) {
+        if (!elPwaOverlay.classList.contains('hidden') || !elHistoryOverlay.classList.contains('hidden')) {
+          if (e.key === 'Escape') {
+            elPwaOverlay.classList.add('hidden');
+            elHistoryOverlay.classList.add('hidden');
+          }
+          return;
+        }
+
+        if (e.key >= '0' && e.key <= '9') {
+          e.preventDefault();
+          handleDigit(e.key);
+        } else if (e.key === '+') {
+          e.preventDefault();
+          handleOperator('+');
+        } else if (e.key === '-') {
+          e.preventDefault();
+          handleOperator('-');
+        } else if (e.key === 'Enter' || e.key === '=') {
+          e.preventDefault();
+          handleEquals();
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+          handleBackspace();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          handleAllClear();
+        } else if (e.key === 'Delete') {
+          e.preventDefault();
+          handleClearEntry();
+        }
+      });
+
+      // Render calculator immediately before optional PWA logic
+      render();
+
+      // =========================================================================
+      // 9. OFFLINE HOSTING PACK (Built safely via arrays joined by "\n")
+      // =========================================================================
+      var SW_CODE = [
+        "const CACHE_NAME = 'time-calc-v1.3';",
+        "const ASSETS = ['./', './index.html', './manifest.json'];",
+        "",
+        "self.addEventListener('install', (event) => {",
+        "  event.waitUntil(",
+        "    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))",
+        "  );",
+        "  self.skipWaiting();",
+        "});",
+        "",
+        "self.addEventListener('activate', (event) => {",
+        "  event.waitUntil(",
+        "    caches.keys().then((keys) =>",
+        "      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))",
+        "    )",
+        "  );",
+        "  self.clients.claim();",
+        "});",
+        "",
+        "self.addEventListener('fetch', (event) => {",
+        "  if (event.request.method !== 'GET') return;",
+        "  event.respondWith(",
+        "    fetch(event.request)",
+        "      .then((res) => {",
+        "        const copy = res.clone();",
+        "        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));",
+        "        return res;",
+        "      })",
+        "      .catch(() => caches.match(event.request).then((r) => r || caches.match('./index.html')))",
+        "  );",
+        "});"
+      ].join('\n');
+
+      var MANIFEST_CODE = [
+        '{',
+        '  "name": "Time Calc",',
+        '  "short_name": "Time Calc",',
+        '  "start_url": "./",',
+        '  "scope": "./",',
+        '  "display": "standalone",',
+        '  "background_color": "#0b0f14",',
+        '  "theme_color": "#0b0f14",',
+        '  "description": "Offline HHMM Time Adding Calculator"',
+        '}'
+      ].join('\n');
+
+      function flashButton(btn, msg) {
+        var orig = btn.textContent;
+        btn.textContent = msg;
+        setTimeout(function () { btn.textContent = orig; }, 1200);
+      }
+
+      btnCopySw.addEventListener('click', function () {
+        copyText(SW_CODE, function () { flashButton(btnCopySw, 'Copied!'); });
+      });
+
+      btnDlSw.addEventListener('click', function () {
+        downloadFile('sw.js', SW_CODE, 'application/javascript');
+      });
+
+      btnCopyManifest.addEventListener('click', function () {
+        copyText(MANIFEST_CODE, function () { flashButton(btnCopyManifest, 'Copied!'); });
+      });
+
+      btnDlManifest.addEventListener('click', function () {
+        downloadFile('manifest.json', MANIFEST_CODE, 'application/json');
+      });
+
+      // =========================================================================
+      // 10. PWA DIAGNOSTICS, MODAL, ICON & SAFE SERVICE WORKER REGISTRATION
+      // =========================================================================
+      function updateStatusUI() {
+        var online = true;
+        try { online = navigator.onLine !== false; } catch (e) {}
+
+        if (!online) {
+          elStatusDot.className = 'status-dot dot-amber';
+          elStatusLabel.textContent = 'Offline Mode';
+          elDiagNetwork.textContent = 'Offline';
+          elDiagNetwork.className = 'diag-val warn';
+        } else if (state.swActive) {
+          elStatusDot.className = 'status-dot dot-green';
+          elStatusLabel.textContent = 'Offline Ready';
+          elDiagNetwork.textContent = 'Online';
+          elDiagNetwork.className = 'diag-val';
+        } else {
+          elStatusDot.className = 'status-dot dot-blue';
+          elStatusLabel.textContent = APP_VERSION + ' Ready';
+          elDiagNetwork.textContent = 'Online';
+          elDiagNetwork.className = 'diag-val';
+        }
+
+        if (state.swActive) {
+          elDiagCache.textContent = 'Cached';
+          elDiagCache.className = 'diag-val';
+        } else {
+          elDiagCache.textContent = 'Not hosted yet';
+          elDiagCache.className = 'diag-val info';
+        }
+
+        var stOk = isStorageWorking();
+        elDiagStorage.textContent = stOk ? 'Active' : 'Unavailable';
+        elDiagStorage.className = stOk ? 'diag-val' : 'diag-val warn';
+      }
+
+      btnStatusPill.addEventListener('click', function () {
+        updateStatusUI();
+        elPwaOverlay.classList.remove('hidden');
+      });
+
+      btnClosePwa.addEventListener('click', function () {
+        elPwaOverlay.classList.add('hidden');
+      });
+
+      elPwaOverlay.addEventListener('click', function (e) {
+        if (e.target === elPwaOverlay) elPwaOverlay.classList.add('hidden');
+      });
+
+      elUpdateToast.addEventListener('click', function () {
+        try { window.location.reload(); } catch (e) {}
+      });
+
+      try {
+        window.addEventListener('online', updateStatusUI);
+        window.addEventListener('offline', updateStatusUI);
+      } catch (e) {}
+
+      // Safe offscreen Canvas Apple Touch Icon (180x180 PNG)
+      try {
+        var canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        var ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#0b0f14';
+          ctx.fillRect(0, 0, 180, 180);
+          var grad = ctx.createLinearGradient(20, 20, 160, 160);
+          grad.addColorStop(0, '#f59e0b');
+          grad.addColorStop(1, '#d97706');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(90, 90, 62, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#0b0f14';
+          ctx.lineWidth = 10;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(90, 52);
+          ctx.lineTo(90, 90);
+          ctx.lineTo(118, 108);
+          ctx.stroke();
+
+          var link = document.createElement('link');
+          link.rel = 'apple-touch-icon';
+          link.href = canvas.toDataURL('image/png');
+          document.head.appendChild(link);
+        }
+      } catch (e) {}
+
+      // Safe relative Service Worker registration
+      try {
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
+            state.swActive = true;
+            updateStatusUI();
+
+            reg.addEventListener('updatefound', function () {
+              var newWorker = reg.installing;
+              if (!newWorker) return;
+              newWorker.addEventListener('statechange', function () {
+                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                  elUpdateToast.classList.remove('hidden');
+                }
+              });
+            });
+          }).catch(function () {
+            state.swActive = false;
+            updateStatusUI();
+          });
+        }
+      } catch (e) {}
+
+      updateStatusUI();
+    })();
+  </script>
+</body>
+</html>
