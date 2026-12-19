@@ -6,45 +6,48 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Time Calc" />
-  <meta name="theme-color" content="#0b0f14" />
+  <meta name="theme-color" content="#0a0c10" />
   <link rel="manifest" href="./manifest.json" />
-  <title>Time Calc — Offline HHMM Calculator</title>
+  <title>Time Calc — Precision HHMM &amp; Decimal Hour Calculator</title>
   <style>
     :root {
-      --bg-app: #0b0f14;
-      --bg-panel: #131922;
-      --bg-panel-elevated: #1b2432;
-      --bg-lcd: #070a0e;
-      --border-subtle: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.28);
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
+      /* Deep Obsidian-Graphite Hardware Palette */
+      --bg-base: #0a0c10;
+      --bg-elevated: #11151d;
+      --bg-glass: rgba(22, 27, 37, 0.72);
+      --bg-glass-strong: rgba(28, 35, 48, 0.88);
+      --bg-lcd: #06080c;
 
-      --amber: #f59e0b;
-      --amber-bright: #fbbf24;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --amber-border: rgba(245, 158, 11, 0.38);
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hairline-strong: rgba(255, 255, 255, 0.14);
+      --specular: rgba(255, 255, 255, 0.12);
 
-      --teal: #14b8a6;
-      --teal-bright: #2dd4bf;
-      --teal-soft: rgba(20, 184, 166, 0.14);
-      --teal-border: rgba(20, 184, 166, 0.36);
+      --text-primary: #f5f7fa;
+      --text-secondary: #98a2b3;
+      --text-muted: #667085;
 
-      --emerald: #10b981;
-      --emerald-bright: #34d399;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --emerald-border: rgba(16, 185, 129, 0.35);
+      /* Accents */
+      --amber: #ff9f0a;
+      --amber-deep: #ff8c00;
+      --amber-soft: rgba(255, 159, 10, 0.15);
+      --amber-border: rgba(255, 159, 10, 0.42);
+      --amber-glow: rgba(255, 159, 10, 0.32);
 
-      --rose: #f43f5e;
-      --rose-bright: #fb7185;
-      --rose-soft: rgba(244, 63, 94, 0.14);
-      --rose-border: rgba(244, 63, 94, 0.35);
+      --emerald: #30d158;
+      --emerald-soft: rgba(48, 209, 88, 0.14);
+      --emerald-border: rgba(48, 209, 88, 0.36);
 
-      --blue: #60a5fa;
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --cyan-border: rgba(56, 189, 248, 0.38);
 
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --rose: #ff453a;
+      --rose-soft: rgba(255, 69, 58, 0.14);
+      --rose-border: rgba(255, 69, 58, 0.35);
+
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     *, *::before, *::after {
@@ -58,9 +61,10 @@
       height: 100dvh;
       max-height: 100dvh;
       overflow: hidden;
-      background-color: var(--bg-app);
+      background:
+        radial-gradient(110% 70% at 50% -10%, #161d2b 0%, #0d1118 48%, #0a0c10 100%);
       color: var(--text-primary);
-      font-family: var(--font-sans);
+      font-family: var(--font-display);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       user-select: none;
@@ -86,10 +90,12 @@
       display: none !important;
     }
 
-    /* Main App Shell with Safe Area Insets */
+    /* =========================================================================
+       APP SHELL (100dvh, Safe-Area Aware, Zero Page Scroll)
+       ========================================================================= */
     .app-shell {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1060px;
       height: 100dvh;
       max-height: 100dvh;
       margin: 0 auto;
@@ -97,20 +103,20 @@
       flex-direction: column;
       padding-top: calc(env(safe-area-inset-top, 0px) + 0.55rem);
       padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.55rem);
-      padding-left: calc(env(safe-area-inset-left, 0px) + 0.75rem);
-      padding-right: calc(env(safe-area-inset-right, 0px) + 0.75rem);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 0.8rem);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 0.8rem);
       overflow: hidden;
     }
 
     /* =========================================================================
-       TWO-ROW NON-OVERLAPPING HEADER
+       TWO-ROW NON-OVERLAPPING iOS HEADER
        ========================================================================= */
     .app-header {
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      margin-bottom: 0.55rem;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
     }
 
     /* Row 1: App Bar */
@@ -118,69 +124,69 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      width: 100%;
+      gap: 0.6rem;
       min-height: 36px;
     }
 
-    .brand-group {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       min-width: 0;
-      flex-shrink: 1;
     }
 
-    .brand-icon {
+    .brand-emblem {
       width: 32px;
       height: 32px;
       flex-shrink: 0;
-      border-radius: 9px;
-      background: linear-gradient(145deg, #f59e0b, #d97706);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.25);
+      border-radius: 10px;
+      background: linear-gradient(155deg, #ffb340 0%, #ff9f0a 52%, #e07600 100%);
+      border: 1px solid rgba(255, 224, 166, 0.45);
+      box-shadow: 0 4px 14px rgba(255, 159, 10, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #0b0f14;
+      color: #0b0d11;
     }
 
     .brand-title {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .header-right {
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
       flex-shrink: 0;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.32rem 0.6rem;
+      gap: 0.4rem;
+      height: 32px;
+      padding: 0 0.7rem;
       border-radius: 999px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-glass);
+      border: 1px solid var(--hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-secondary);
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 130ms ease, border-color 130ms ease;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
 
     .status-pill:hover {
-      background: var(--bg-panel-elevated);
-      border-color: var(--border-strong);
+      background: var(--bg-glass-strong);
+      border-color: var(--hairline-strong);
       color: var(--text-primary);
     }
 
@@ -189,145 +195,195 @@
       height: 7px;
       border-radius: 50%;
       flex-shrink: 0;
+      position: relative;
     }
 
-    .dot-blue { background: var(--blue); box-shadow: 0 0 6px rgba(96, 165, 250, 0.6); }
-    .dot-green { background: var(--emerald-bright); box-shadow: 0 0 6px rgba(52, 211, 153, 0.65); }
-    .dot-amber { background: var(--amber); box-shadow: 0 0 6px rgba(245, 158, 11, 0.65); }
+    .status-dot.dot-green {
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(48, 209, 88, 0.75);
+      animation: pulse-dot 2.4s infinite ease-in-out;
+    }
 
-    .icon-btn {
+    .status-dot.dot-amber {
+      background: var(--amber);
+      box-shadow: 0 0 8px rgba(255, 159, 10, 0.75);
+    }
+
+    .status-dot.dot-cyan {
+      background: var(--cyan);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(0.88); }
+    }
+
+    .circle-btn {
       position: relative;
       width: 34px;
       height: 34px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
+      border-radius: 50%;
+      background: var(--bg-glass);
+      border: 1px solid var(--hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--text-secondary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 130ms ease, color 130ms ease;
+      transition: background-color 140ms ease, color 140ms ease, transform 100ms ease;
     }
 
-    .icon-btn:hover {
-      background: var(--bg-panel-elevated);
+    .circle-btn:hover {
+      background: var(--bg-glass-strong);
       color: var(--text-primary);
+    }
+
+    .circle-btn:active {
+      transform: scale(0.94);
     }
 
     .badge-count {
       position: absolute;
-      top: -4px;
-      right: -4px;
+      top: -3px;
+      right: -3px;
       min-width: 17px;
       height: 17px;
       padding: 0 4px;
       border-radius: 999px;
       background: var(--amber);
-      color: #0b0f14;
-      font-size: 0.65rem;
+      color: #0a0c10;
+      font-size: 0.64rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid var(--bg-app);
+      border: 1.5px solid var(--bg-base);
     }
 
-    /* Row 2: Dedicated Controls Bar */
-    .header-row-2 {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 0.5rem;
-      width: 100%;
-    }
-
-    .nextday-toggle {
-      display: inline-flex;
+    /* Row 2: Dedicated Glass Controls Bar (Zero Overlap) */
+    .controls-bar {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4rem;
+      gap: 0.6rem;
       width: 100%;
-      padding: 0.42rem 0.7rem;
-      border-radius: 11px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
+      padding: 0.36rem 0.45rem 0.36rem 0.7rem;
+      border-radius: 14px;
+      background: var(--bg-glass);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 18px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Tactile iOS Animated Toggle Switch */
+    .ios-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.15rem 0;
+      min-width: 0;
+    }
+
+    .ios-switch-label {
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--text-secondary);
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
       white-space: nowrap;
-      transition: all 130ms ease;
     }
 
-    .nextday-toggle.is-on {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: var(--amber-bright);
+    .ios-track {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      background: #232a36;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+      transition: background-color 260ms var(--spring), border-color 260ms var(--spring), box-shadow 260ms var(--spring);
     }
 
-    .nextday-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .nextday-dot {
-      width: 7px;
-      height: 7px;
+    .ios-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: var(--text-muted);
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 1px rgba(0, 0, 0, 0.2);
+      transform: translateX(0);
+      transition: transform 280ms var(--spring);
+    }
+
+    .ios-switch-btn.is-on .ios-track {
+      background: var(--emerald);
+      border-color: rgba(48, 209, 88, 0.55);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15), 0 0 12px rgba(48, 209, 88, 0.32);
+    }
+
+    .ios-switch-btn.is-on .ios-thumb {
+      transform: translateX(18px);
+    }
+
+    /* iOS Sliding Segmented Control */
+    .ios-segmented {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 124px;
+      height: 30px;
+      padding: 2px;
+      border-radius: 10px;
+      background: rgba(8, 10, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
       flex-shrink: 0;
     }
 
-    .nextday-toggle.is-on .nextday-dot {
-      background: var(--amber);
-    }
-
-    .nextday-state {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 0.12rem 0.4rem;
-      border-radius: 6px;
-      background: rgba(148, 163, 184, 0.14);
-      color: var(--text-muted);
-    }
-
-    .nextday-toggle.is-on .nextday-state {
-      background: rgba(245, 158, 11, 0.24);
-      color: var(--amber-bright);
-    }
-
-    .segmented {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 3px;
-      border-radius: 11px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      flex-shrink: 0;
-    }
-
-    .seg-btn {
-      padding: 0.34rem 0.6rem;
+    .seg-slider {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: calc(50% - 2px);
+      height: calc(100% - 4px);
       border-radius: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      transition: all 120ms ease;
+      background: linear-gradient(180deg, #2b3446 0%, #202736 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transform: translateX(0);
+      transition: transform 260ms var(--spring);
+      pointer-events: none;
     }
 
-    .seg-btn.active {
-      background: var(--bg-panel-elevated);
-      color: var(--teal-bright);
-      box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.25);
+    .ios-segmented.is-compact .seg-slider {
+      transform: translateX(100%);
+    }
+
+    .seg-option {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 200ms ease;
+    }
+
+    .seg-option.active {
+      color: var(--text-primary);
     }
 
     /* =========================================================================
-       WORKSPACE GRID (Mobile single column, Desktop 2 columns)
+       MAIN WORKSPACE
        ========================================================================= */
     .workspace {
       flex: 1;
@@ -337,36 +393,53 @@
       gap: 1rem;
     }
 
-    .calc-unit {
+    .calc-chassis {
       height: 100%;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(20, 25, 35, 0.9) 0%, rgba(13, 17, 24, 0.96) 100%);
+      border: 1px solid var(--hairline);
+      border-radius: 26px;
       padding: 0.7rem;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     /* =========================================================================
-       HARDWARE LCD DISPLAY PANEL
+       RECESSED GLOSSY DISPLAY READOUT CARD
        ========================================================================= */
-    .lcd-panel {
+    .display-card {
+      position: relative;
       flex-shrink: 0;
-      background: var(--bg-lcd);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 16px;
-      padding: 0.7rem 0.9rem;
+      background: linear-gradient(180deg, #0b0e14 0%, #06080c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 0.72rem 0.95rem 0.65rem;
       margin-bottom: 0.65rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 0.3rem;
-      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.75);
+      gap: 0.28rem;
+      box-shadow:
+        inset 0 4px 16px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      overflow: hidden;
     }
 
-    .lcd-top {
+    /* Subtle top glass specular reflection */
+    .display-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      pointer-events: none;
+    }
+
+    .display-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -374,9 +447,9 @@
       min-height: 22px;
     }
 
-    .lcd-expr {
+    .display-expr {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
@@ -384,49 +457,55 @@
       min-width: 0;
     }
 
-    .day-badge {
+    .pill-badge {
       flex-shrink: 0;
-      padding: 0.14rem 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.14rem 0.52rem;
       border-radius: 999px;
+      font-family: var(--font-mono);
       font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       white-space: nowrap;
     }
 
-    .day-badge.next {
+    .pill-next {
       background: var(--amber-soft);
       border: 1px solid var(--amber-border);
-      color: var(--amber-bright);
+      color: #ffb340;
+      box-shadow: 0 0 12px rgba(255, 159, 10, 0.2);
     }
 
-    .day-badge.prev {
+    .pill-prev {
       background: var(--rose-soft);
       border: 1px solid var(--rose-border);
-      color: var(--rose-bright);
+      color: #ff6961;
     }
 
-    .lcd-main-row {
+    .pill-decimal-conv {
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
+    }
+
+    .display-main-row {
       display: flex;
       align-items: baseline;
       justify-content: flex-end;
-      gap: 0.45rem;
-      min-height: 48px;
+      gap: 0.5rem;
+      min-height: 52px;
     }
 
-    .lcd-raw-hint {
+    .display-readout {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .lcd-readout {
-      font-family: var(--font-mono);
-      font-size: clamp(2.15rem, 9.5vw, 3.1rem);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(2.15rem, 9.6vw, 3.15rem);
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
+      letter-spacing: -0.025em;
+      line-height: 1.04;
       color: var(--text-primary);
       text-align: right;
       white-space: nowrap;
@@ -434,56 +513,74 @@
       text-overflow: ellipsis;
     }
 
-    .lcd-readout.is-typing {
-      color: var(--teal-bright);
+    .display-readout.is-typing {
+      color: #ffffff;
     }
 
-    .lcd-bottom {
+    .display-readout.is-decimal {
+      color: var(--cyan);
+    }
+
+    .readout-unit {
+      font-size: 0.44em;
+      font-weight: 600;
+      color: rgba(56, 189, 248, 0.8);
+      margin-left: 0.18em;
+      letter-spacing: 0;
+    }
+
+    .display-telemetry {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding-top: 0.35rem;
-      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      padding-top: 0.4rem;
+      margin-top: 0.1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
     }
 
-    .lcd-metrics {
+    .telemetry-metrics {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.55rem;
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 0.74rem;
       color: var(--text-secondary);
       white-space: nowrap;
     }
 
-    .lcd-copy-btn {
+    .telemetry-dot {
+      color: var(--text-muted);
+    }
+
+    .copy-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      padding: 0.24rem 0.55rem;
-      border-radius: 8px;
-      background: rgba(148, 163, 184, 0.12);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       font-size: 0.7rem;
       font-weight: 600;
       color: var(--text-primary);
       white-space: nowrap;
-      transition: all 120ms ease;
+      transition: all 140ms ease;
     }
 
-    .lcd-copy-btn:hover {
-      background: rgba(148, 163, 184, 0.2);
+    .copy-pill:hover {
+      background: rgba(255, 255, 255, 0.12);
     }
 
-    .lcd-copy-btn.copied {
+    .copy-pill.copied {
       background: var(--emerald-soft);
       border-color: var(--emerald-border);
-      color: var(--emerald-bright);
+      color: var(--emerald);
     }
 
     /* =========================================================================
-       4x5 TACTILE KEYPAD
+       SCULPTED 4x5 TACTILE KEYPAD
        ========================================================================= */
     .keypad {
       flex: 1;
@@ -491,98 +588,126 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(5, 1fr);
-      gap: 0.5rem;
+      gap: 0.52rem;
     }
 
     .key {
+      position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 15px;
-      font-family: var(--font-mono);
-      font-size: clamp(1.15rem, 4.8vw, 1.45rem);
-      font-weight: 700;
+      border-radius: 16px;
+      font-family: var(--font-display);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.22rem, 5vw, 1.52rem);
+      font-weight: 600;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: transform 60ms ease, filter 100ms ease, background-color 100ms ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 3px 0 rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 70ms ease, filter 110ms ease, background-color 120ms ease, box-shadow 120ms ease;
     }
 
     .key:active, .key.pressed {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
-      filter: brightness(1.15);
+      transform: translateY(2px) scale(0.985);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(0, 0, 0, 0.35);
+      filter: brightness(1.16);
     }
 
     .key-num {
-      background: #1e2736;
+      background: linear-gradient(180deg, #222937 0%, #1a202c 100%);
       color: var(--text-primary);
     }
 
     .key-num:hover {
-      background: #253042;
+      background: linear-gradient(180deg, #293142 0%, #202736 100%);
     }
 
     .key-fn {
-      background: #17202d;
+      background: linear-gradient(180deg, #1b2230 0%, #151a25 100%);
       color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: clamp(0.92rem, 3.8vw, 1.05rem);
+      font-size: clamp(0.95rem, 3.8vw, 1.08rem);
+      font-weight: 600;
     }
 
     .key-fn:hover {
-      background: #1e2a3b;
       color: var(--text-primary);
+      background: linear-gradient(180deg, #222b3d 0%, #1a2130 100%);
     }
 
     .key-ac {
-      background: var(--rose-soft);
+      background: linear-gradient(180deg, rgba(255, 69, 58, 0.2) 0%, rgba(255, 69, 58, 0.11) 100%);
       border-color: var(--rose-border);
-      color: var(--rose-bright);
+      color: #ff6961;
     }
 
     .key-op {
-      background: var(--amber-soft);
+      background: linear-gradient(180deg, rgba(255, 159, 10, 0.22) 0%, rgba(255, 140, 0, 0.13) 100%);
       border-color: var(--amber-border);
-      color: var(--amber-bright);
-      font-size: clamp(1.35rem, 5.5vw, 1.7rem);
+      color: #ffb340;
+      font-size: clamp(1.42rem, 5.8vw, 1.78rem);
+      font-weight: 600;
     }
 
     .key-op.active-op {
-      background: var(--amber);
-      color: #0b0f14;
-      border-color: var(--amber-bright);
+      background: linear-gradient(180deg, #ffb340 0%, #ff9f0a 100%);
+      color: #0a0c10;
+      border-color: rgba(255, 224, 166, 0.7);
+      box-shadow: 0 0 18px var(--amber-glow), 0 3px 0 #a35b00, inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
 
     .key-eq {
-      background: linear-gradient(180deg, #14b8a6, #0d9488);
-      border-color: rgba(45, 212, 191, 0.5);
-      color: #041311;
-      font-size: clamp(1.45rem, 6vw, 1.8rem);
-      box-shadow: 0 3px 0 #074742, inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      background: linear-gradient(180deg, #ffb340 0%, #ff9f0a 52%, #ff8c00 100%);
+      border-color: rgba(255, 224, 166, 0.55);
+      color: #0a0c10;
+      font-size: clamp(1.52rem, 6.2vw, 1.88rem);
+      font-weight: 700;
+      box-shadow:
+        0 4px 16px rgba(255, 159, 10, 0.26),
+        0 3px 0 #995400,
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+
+    .key-dot {
+      gap: 0.05rem;
+    }
+
+    .key-dot-symbol {
+      font-size: 1.45em;
+      line-height: 0.72;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .key-dot-caption {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: rgba(56, 189, 248, 0.78);
+      text-transform: uppercase;
     }
 
     .span-rows-2 {
       grid-row: span 2;
     }
 
-    .span-cols-2 {
-      grid-column: span 2;
-    }
-
     /* =========================================================================
-       DESKTOP HISTORY SIDEBAR & MOBILE BOTTOM SHEET
+       HISTORY TAPE (Desktop Sidebar + Mobile Slide-Up Sheet)
        ========================================================================= */
     .history-panel {
       display: none;
       flex-direction: column;
       height: 100%;
       min-height: 0;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(20, 25, 35, 0.88) 0%, rgba(13, 17, 24, 0.94) 100%);
+      border: 1px solid var(--hairline);
+      border-radius: 26px;
       overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
 
     .panel-head {
@@ -591,21 +716,22 @@
       align-items: center;
       justify-content: space-between;
       padding: 0.85rem 1rem;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--hairline);
     }
 
     .panel-title {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--text-primary);
     }
 
     .btn-clear-hist {
-      padding: 0.26rem 0.6rem;
-      border-radius: 8px;
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 600;
-      color: var(--rose-bright);
+      color: #ff6961;
       background: var(--rose-soft);
       border: 1px solid var(--rose-border);
     }
@@ -624,19 +750,19 @@
     .hist-item {
       width: 100%;
       text-align: left;
-      padding: 0.65rem 0.8rem;
-      border-radius: 13px;
-      background: var(--bg-panel-elevated);
-      border: 1px solid var(--border-subtle);
+      padding: 0.68rem 0.85rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--hairline);
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
-      transition: border-color 120ms ease, background-color 120ms ease;
+      gap: 0.22rem;
+      transition: border-color 140ms ease, background-color 140ms ease;
     }
 
     .hist-item:hover {
-      border-color: var(--teal-border);
-      background: #212c3d;
+      background: rgba(255, 255, 255, 0.075);
+      border-color: var(--amber-border);
     }
 
     .hist-expr {
@@ -654,7 +780,8 @@
 
     .hist-val {
       font-family: var(--font-mono);
-      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -662,15 +789,15 @@
     .empty-state {
       margin: auto;
       text-align: center;
-      padding: 1.25rem 0.75rem;
+      padding: 1.2rem 0.75rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     .empty-title {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -679,7 +806,7 @@
       font-size: 0.76rem;
       color: var(--text-secondary);
       line-height: 1.45;
-      max-width: 240px;
+      max-width: 250px;
     }
 
     .demo-group {
@@ -691,31 +818,30 @@
     }
 
     .btn-demo {
-      padding: 0.46rem 0.75rem;
-      border-radius: 10px;
+      padding: 0.44rem 0.76rem;
+      border-radius: 999px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      background: var(--teal-soft);
-      border: 1px solid var(--teal-border);
-      color: var(--teal-bright);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text-primary);
+      transition: transform 100ms ease, background-color 130ms ease;
     }
 
-    .btn-demo-amber {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: var(--amber-bright);
-    }
+    .btn-demo:active { transform: scale(0.96); }
+    .btn-demo-cyan { background: var(--cyan-soft); border-color: var(--cyan-border); color: var(--cyan); }
+    .btn-demo-amber { background: var(--amber-soft); border-color: var(--amber-border); color: #ffb340; }
 
     /* =========================================================================
-       MODALS & DRAWERS
+       MODALS & BOTTOM SHEETS
        ========================================================================= */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 10, 0.75);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(3, 5, 9, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 50;
       display: flex;
       align-items: flex-end;
@@ -726,19 +852,29 @@
       width: 100%;
       max-width: 520px;
       max-height: 82dvh;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px 22px 0 0;
+      background: #131822;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 26px 26px 0 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
       padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .sheet-drag-bar {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0.55rem auto 0.1rem;
+      flex-shrink: 0;
     }
 
     .modal-body {
       flex: 1;
       overflow-y: auto;
-      padding: 0.9rem 1rem 1.2rem;
+      padding: 0.85rem 1rem 1.25rem;
       -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
@@ -752,17 +888,17 @@
     }
 
     .diag-card {
-      padding: 0.6rem 0.75rem;
-      border-radius: 12px;
-      background: var(--bg-panel-elevated);
-      border: 1px solid var(--border-subtle);
+      padding: 0.62rem 0.78rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--hairline);
     }
 
     .diag-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       margin-bottom: 0.15rem;
     }
 
@@ -770,24 +906,24 @@
       font-family: var(--font-mono);
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--emerald-bright);
+      color: var(--emerald);
     }
 
-    .diag-val.info { color: var(--blue); }
-    .diag-val.warn { color: var(--amber-bright); }
+    .diag-val.info { color: var(--cyan); }
+    .diag-val.warn { color: var(--amber); }
 
     .pack-section {
-      padding: 0.75rem;
-      border-radius: 14px;
-      background: var(--bg-panel-elevated);
-      border: 1px solid var(--border-subtle);
+      padding: 0.8rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--hairline);
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
     }
 
     .pack-title {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -795,7 +931,7 @@
     .pack-desc {
       font-size: 0.74rem;
       color: var(--text-secondary);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .pack-row {
@@ -803,17 +939,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.5rem 0.65rem;
-      border-radius: 10px;
-      background: var(--bg-app);
-      border: 1px solid var(--border-subtle);
+      padding: 0.52rem 0.68rem;
+      border-radius: 12px;
+      background: rgba(8, 10, 14, 0.75);
+      border: 1px solid var(--hairline);
     }
 
     .pack-file {
       font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--teal-bright);
+      color: var(--cyan);
     }
 
     .pack-actions {
@@ -823,39 +959,34 @@
     }
 
     .btn-sm {
-      padding: 0.3rem 0.58rem;
-      border-radius: 8px;
+      padding: 0.32rem 0.64rem;
+      border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 600;
-      background: var(--bg-panel-elevated);
-      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--hairline-strong);
       color: var(--text-primary);
     }
 
-    .btn-sm:hover {
-      background: #273449;
-    }
-
     .btn-sm-primary {
-      background: var(--teal-soft);
-      border-color: var(--teal-border);
-      color: var(--teal-bright);
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #ffb340;
     }
 
-    /* Update Toast */
     .update-toast {
       position: fixed;
       left: 50%;
       bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
       transform: translateX(-50%);
       z-index: 60;
-      padding: 0.6rem 1rem;
+      padding: 0.62rem 1.05rem;
       border-radius: 999px;
       background: var(--amber);
-      color: #0b0f14;
+      color: #0a0c10;
       font-size: 0.8rem;
       font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       white-space: nowrap;
     }
 
@@ -878,8 +1009,11 @@
         padding: 1rem;
       }
       .sheet {
-        border-radius: 22px;
+        border-radius: 24px;
         max-height: 85vh;
+      }
+      .sheet-drag-bar {
+        display: none;
       }
     }
   </style>
@@ -890,24 +1024,24 @@
     <header class="app-header">
       <!-- Row 1: App Bar -->
       <div class="header-row-1">
-        <div class="brand-group">
-          <div class="brand-icon" aria-hidden="true">
+        <div class="brand">
+          <div class="brand-emblem" aria-hidden="true">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="9"></circle>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3.2 2"></path>
             </svg>
           </div>
           <h1 class="brand-title">Time Calc</h1>
         </div>
 
-        <div class="header-right">
+        <div class="header-actions">
           <button id="btn-status-pill" type="button" class="status-pill" title="Offline diagnostics and hosting pack">
-            <span id="status-dot" class="status-dot dot-blue"></span>
-            <span id="status-label">v1.3 Ready</span>
+            <span id="status-dot" class="status-dot dot-cyan"></span>
+            <span id="status-label">v1.4 Ready</span>
           </button>
 
-          <button id="btn-open-history" type="button" class="icon-btn mobile-only" aria-label="Open history">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button id="btn-open-history" type="button" class="circle-btn mobile-only" aria-label="Open history">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
             <span id="mobile-history-badge" class="badge-count hidden">0</span>
@@ -915,47 +1049,48 @@
         </div>
       </div>
 
-      <!-- Row 2: Controls Bar -->
-      <div class="header-row-2">
-        <button id="btn-toggle-nextday" type="button" class="nextday-toggle is-on" aria-pressed="true">
-          <span class="nextday-left">
-            <span class="nextday-dot"></span>
-            <span>24h Next Day</span>
+      <!-- Row 2: Dedicated Full-Width Glass Controls Bar -->
+      <div class="controls-bar">
+        <!-- Tactile iOS Animated Toggle Switch -->
+        <button id="btn-toggle-nextday" type="button" class="ios-switch-btn is-on" role="switch" aria-checked="true">
+          <span class="ios-switch-label">24h Next Day</span>
+          <span class="ios-track" aria-hidden="true">
+            <span class="ios-thumb"></span>
           </span>
-          <span id="nextday-state" class="nextday-state">ON</span>
         </button>
 
-        <div class="segmented" role="group" aria-label="Display format">
-          <button id="btn-fmt-colon" type="button" class="seg-btn active">HH:MM</button>
-          <button id="btn-fmt-compact" type="button" class="seg-btn">HHMM</button>
+        <!-- Sliding iOS Segmented Control -->
+        <div id="segmented-fmt" class="ios-segmented" role="group" aria-label="Time display format">
+          <span class="seg-slider" aria-hidden="true"></span>
+          <button id="btn-fmt-colon" type="button" class="seg-option active">HH:MM</button>
+          <button id="btn-fmt-compact" type="button" class="seg-option">HHMM</button>
         </div>
       </div>
     </header>
 
     <!-- MAIN WORKSPACE -->
     <main class="workspace">
-      <!-- Calculator Hardware Unit -->
-      <section class="calc-unit" aria-label="Time Calculator">
-        <!-- Display Panel -->
-        <div class="lcd-panel">
-          <div class="lcd-top">
-            <div id="lcd-expr" class="lcd-expr">Ready &bull; Type HHMM</div>
-            <span id="day-badge" class="day-badge next hidden">Next day</span>
+      <!-- Precision Hardware Calculator -->
+      <section class="calc-chassis" aria-label="Time Calculator">
+        <!-- Glossy Recessed Display Card -->
+        <div class="display-card">
+          <div class="display-top">
+            <div id="display-expr" class="display-expr">Ready &bull; HHMM or 1.2 hr</div>
+            <span id="display-badge" class="pill-badge pill-next hidden">Next day</span>
           </div>
 
-          <div class="lcd-main-row">
-            <span id="lcd-raw-hint" class="lcd-raw-hint hidden"></span>
-            <div id="lcd-readout" class="lcd-readout" aria-live="polite">00:00</div>
+          <div class="display-main-row">
+            <div id="display-readout" class="display-readout" aria-live="polite">00:00</div>
           </div>
 
-          <div class="lcd-bottom">
-            <div class="lcd-metrics">
-              <span id="metric-decimal">0.00 h</span>
-              <span>&bull;</span>
+          <div class="display-telemetry">
+            <div class="telemetry-metrics">
+              <span id="metric-decimal">0.00 hr</span>
+              <span class="telemetry-dot">&bull;</span>
               <span id="metric-minutes">0 min</span>
             </div>
-            <button id="btn-copy" type="button" class="lcd-copy-btn">
-              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <button id="btn-copy" type="button" class="copy-pill">
+              <svg id="copy-icon" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                 <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
               </svg>
@@ -964,7 +1099,7 @@
           </div>
         </div>
 
-        <!-- 4x5 Tactile Keypad -->
+        <!-- 4x5 Sculpted Tactile Keypad -->
         <div id="keypad" class="keypad">
           <!-- Row 1 -->
           <button type="button" class="key key-fn key-ac" data-action="ac">AC</button>
@@ -990,12 +1125,16 @@
           <button type="button" class="key key-eq span-rows-2" data-action="eq" aria-label="Equals">=</button>
 
           <!-- Row 5 -->
-          <button type="button" class="key key-num span-cols-2" data-digit="0">0</button>
           <button type="button" class="key key-num" data-digit="00">00</button>
+          <button type="button" class="key key-num" data-digit="0">0</button>
+          <button type="button" class="key key-num key-dot" data-action="dot" aria-label="Decimal hour point">
+            <span class="key-dot-symbol">.</span>
+            <span class="key-dot-caption">HR</span>
+          </button>
         </div>
       </section>
 
-      <!-- Desktop History Sidebar -->
+      <!-- Desktop History Tape -->
       <aside class="history-panel" aria-label="Calculation History">
         <div class="panel-head">
           <span class="panel-title">History Tape</span>
@@ -1006,9 +1145,10 @@
     </main>
   </div>
 
-  <!-- MOBILE HISTORY BOTTOM SHEET -->
+  <!-- MOBILE HISTORY SLIDE-UP SHEET -->
   <div id="history-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Calculation History">
     <div class="sheet">
+      <div class="sheet-drag-bar"></div>
       <div class="panel-head">
         <span class="panel-title">History Tape</span>
         <div style="display:flex; align-items:center; gap:0.45rem;">
@@ -1020,9 +1160,10 @@
     </div>
   </div>
 
-  <!-- OFFLINE PWA & HOSTING PACK MODAL -->
+  <!-- OFFLINE DIAGNOSTICS & HOSTING PACK MODAL -->
   <div id="pwa-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Offline Status and Setup">
     <div class="sheet">
+      <div class="sheet-drag-bar"></div>
       <div class="panel-head">
         <span class="panel-title">Offline Status &amp; iPhone Pack</span>
         <button id="btn-close-pwa" type="button" class="btn-sm">Close</button>
@@ -1031,7 +1172,7 @@
         <div class="diag-grid">
           <div class="diag-card">
             <div class="diag-label">App Version</div>
-            <div class="diag-val">v1.3</div>
+            <div class="diag-val">v1.4</div>
           </div>
           <div class="diag-card">
             <div class="diag-label">Network</div>
@@ -1048,9 +1189,9 @@
         </div>
 
         <div class="pack-section">
-          <div class="pack-title">Offline Hosting Pack (Relative Paths)</div>
+          <div class="pack-title">Offline Hosting Pack (v1.4)</div>
           <p class="pack-desc">
-            Host this file (renamed to <strong>index.html</strong>) together with <strong>sw.js</strong> and <strong>manifest.json</strong> on Netlify Drop or GitHub Pages, open in iPhone Safari, then tap <strong>Share &rarr; Add to Home Screen</strong>.
+            Host this file (renamed to <strong>index.html</strong>) with <strong>sw.js</strong> and <strong>manifest.json</strong> on Netlify Drop or GitHub Pages, open in iPhone Safari, then tap <strong>Share &rarr; Add to Home Screen</strong>.
           </p>
 
           <div class="pack-row">
@@ -1083,38 +1224,29 @@
       'use strict';
 
       // =========================================================================
-      // 1. CONSTANTS & SAFE STORAGE HELPERS
+      // 1. CONSTANTS & SAFE STORAGE
       // =========================================================================
-      var APP_VERSION = 'v1.3';
-      var MAX_DIGITS = 6;
+      var APP_VERSION = 'v1.4';
+      var MAX_INPUT_LEN = 7;
       var MINUTES_PER_DAY = 1440;
       var MAX_HISTORY = 50;
 
-      var KEY_PREFS = 'timecalc_v13_prefs';
-      var KEY_HIST = 'timecalc_v13_history';
+      var KEY_STATE = 'timecalc_v14_state';
+      var KEY_HIST = 'timecalc_v14_history';
 
-      function safeGetStorage(key) {
-        try {
-          return window.localStorage.getItem(key);
-        } catch (e) {
-          return null;
-        }
+      function safeGet(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
       }
 
-      function safeSetStorage(key, val) {
-        try {
-          window.localStorage.setItem(key, val);
-          return true;
-        } catch (e) {
-          return false;
-        }
+      function safeSet(key, val) {
+        try { window.localStorage.setItem(key, val); return true; } catch (e) { return false; }
       }
 
-      function isStorageWorking() {
+      function isStorageActive() {
         try {
-          var t = '__tc_test__';
-          window.localStorage.setItem(t, '1');
-          window.localStorage.removeItem(t);
+          var k = '__tc_v14__';
+          window.localStorage.setItem(k, '1');
+          window.localStorage.removeItem(k);
           return true;
         } catch (e) {
           return false;
@@ -1125,69 +1257,73 @@
       // 2. APPLICATION STATE
       // =========================================================================
       var state = {
-        digits: '',             // Raw typed digits (max 6)
-        accumulator: null,      // Stored integer minutes before operator
+        input: '',              // Raw typed string (e.g. "0305" or "1.2")
+        accumulator: null,      // Stored integer minutes
+        accumulatorLabel: '',   // Formatted label of accumulator for expression display
         operator: null,         // '+' | '-' | null
-        resultMinutes: 0,       // Current displayed result in integer minutes
-        justEvaluated: false,   // True immediately after '='
-        lastExpression: '',     // Expression string shown in LCD top line
+        resultMinutes: 0,       // Current result in integer minutes
+        justEvaluated: false,   // True right after '='
+        lastExpression: '',     // Expression shown on top line
         nextDayMode: true,      // 24h Next Day rollover ON by default
         compactMode: false,     // false = HH:MM, true = HHMM
-        history: [],            // Array of { expr, totalMinutes, ts }
+        history: [],            // [{ expr, totalMinutes, ts }]
         swActive: false
       };
 
-      // Load saved preferences and history safely
-      (function loadSaved() {
+      // Restore persisted state & history
+      (function restore() {
         try {
-          var rawPrefs = safeGetStorage(KEY_PREFS);
-          if (rawPrefs) {
-            var p = JSON.parse(rawPrefs);
-            if (typeof p.nextDayMode === 'boolean') state.nextDayMode = p.nextDayMode;
-            if (typeof p.compactMode === 'boolean') state.compactMode = p.compactMode;
+          var raw = safeGet(KEY_STATE);
+          if (raw) {
+            var s = JSON.parse(raw);
+            if (typeof s.nextDayMode === 'boolean') state.nextDayMode = s.nextDayMode;
+            if (typeof s.compactMode === 'boolean') state.compactMode = s.compactMode;
+            if (typeof s.resultMinutes === 'number' && !isNaN(s.resultMinutes)) state.resultMinutes = s.resultMinutes;
+            if (typeof s.lastExpression === 'string') state.lastExpression = s.lastExpression;
           }
         } catch (e) {}
 
         try {
-          var rawHist = safeGetStorage(KEY_HIST);
-          if (rawHist) {
-            var h = JSON.parse(rawHist);
+          var rawH = safeGet(KEY_HIST);
+          if (rawH) {
+            var h = JSON.parse(rawH);
             if (Array.isArray(h)) state.history = h.slice(0, MAX_HISTORY);
           }
         } catch (e) {}
       })();
 
-      function savePrefs() {
+      function persistState() {
         try {
-          safeSetStorage(KEY_PREFS, JSON.stringify({
+          safeSet(KEY_STATE, JSON.stringify({
             nextDayMode: state.nextDayMode,
-            compactMode: state.compactMode
+            compactMode: state.compactMode,
+            resultMinutes: state.resultMinutes,
+            lastExpression: state.lastExpression
           }));
         } catch (e) {}
       }
 
-      function saveHistory() {
+      function persistHistory() {
         try {
-          safeSetStorage(KEY_HIST, JSON.stringify(state.history.slice(0, MAX_HISTORY)));
+          safeSet(KEY_HIST, JSON.stringify(state.history.slice(0, MAX_HISTORY)));
         } catch (e) {}
       }
 
       // =========================================================================
-      // 3. DOM REFERENCES (Verified to exist)
+      // 3. DOM ELEMENTS
       // =========================================================================
       var elStatusDot = document.getElementById('status-dot');
       var elStatusLabel = document.getElementById('status-label');
       var btnStatusPill = document.getElementById('btn-status-pill');
 
       var btnToggleNextDay = document.getElementById('btn-toggle-nextday');
-      var elNextDayState = document.getElementById('nextday-state');
+      var elSegmentedFmt = document.getElementById('segmented-fmt');
       var btnFmtColon = document.getElementById('btn-fmt-colon');
       var btnFmtCompact = document.getElementById('btn-fmt-compact');
 
-      var elLcdExpr = document.getElementById('lcd-expr');
-      var elDayBadge = document.getElementById('day-badge');
-      var elLcdRawHint = document.getElementById('lcd-raw-hint');
-      var elLcdReadout = document.getElementById('lcd-readout');
+      var elDisplayExpr = document.getElementById('display-expr');
+      var elDisplayBadge = document.getElementById('display-badge');
+      var elDisplayReadout = document.getElementById('display-readout');
       var elMetricDecimal = document.getElementById('metric-decimal');
       var elMetricMinutes = document.getElementById('metric-minutes');
       var btnCopy = document.getElementById('btn-copy');
@@ -1216,15 +1352,25 @@
       var elUpdateToast = document.getElementById('update-toast');
 
       // =========================================================================
-      // 4. EXACT HHMM INTEGER-MINUTE ENGINE
+      // 4. EXACT HHMM & DECIMAL-HOUR INTEGER-MINUTE ENGINE
       // =========================================================================
       function pad2(n) {
         return n < 10 ? '0' + n : String(n);
       }
 
-      // Parse raw digits: last 2 digits = minutes, preceding = hours
-      function parseDigitsToMinutes(raw) {
-        var clean = String(raw || '').replace(/\D/g, '').slice(0, MAX_DIGITS);
+      function isDecimalInput(str) {
+        return String(str || '').indexOf('.') !== -1;
+      }
+
+      // Parses either HHMM ("0305" -> 185) or decimal hours ("1.2" -> 72)
+      function parseInputToMinutes(raw) {
+        if (!raw) return 0;
+        if (isDecimalInput(raw)) {
+          var hrsFloat = parseFloat(raw);
+          if (isNaN(hrsFloat)) return 0;
+          return Math.round(hrsFloat * 60);
+        }
+        var clean = raw.replace(/\D/g, '');
         if (!clean) return 0;
         if (clean.length <= 2) {
           return parseInt(clean, 10) || 0;
@@ -1253,20 +1399,20 @@
         var text = sign + pad2(h) + sep + pad2(m);
 
         var badgeText = '';
-        var badgeType = '';
+        var badgeClass = '';
         if (applyNextDay && dayOffset !== 0) {
           if (dayOffset === 1) {
             badgeText = 'Next day';
-            badgeType = 'next';
+            badgeClass = 'pill-next';
           } else if (dayOffset > 1) {
             badgeText = '+' + dayOffset + ' days';
-            badgeType = 'next';
+            badgeClass = 'pill-next';
           } else if (dayOffset === -1) {
             badgeText = 'Prev day';
-            badgeType = 'prev';
+            badgeClass = 'pill-prev';
           } else {
             badgeText = dayOffset + ' days';
-            badgeType = 'prev';
+            badgeClass = 'pill-prev';
           }
         }
 
@@ -1274,16 +1420,25 @@
           text: text,
           dayOffset: dayOffset,
           badgeText: badgeText,
-          badgeType: badgeType
+          badgeClass: badgeClass
         };
       }
 
-      // Format raw typing preview cleanly (e.g. "0305" -> "03:05" or "0305")
-      function formatTypingPreview(raw, compact) {
+      // Format raw HHMM typing preview (e.g. "0305" -> "03:05" or "0305")
+      function formatHHMMTyping(raw, compact) {
         var padded = raw.length < 4 ? ('0000' + raw).slice(-4) : raw;
         var hPart = padded.slice(0, -2);
         var mPart = padded.slice(-2);
         return compact ? (hPart + mPart) : (hPart + ':' + mPart);
+      }
+
+      // Clean label for expression history (preserves "1.2 hr" when decimal was typed)
+      function formatOperandLabel(raw, mins, compact) {
+        if (raw && isDecimalInput(raw)) {
+          var cleanNum = raw.endsWith('.') ? raw.slice(0, -1) : raw;
+          return (cleanNum || '0') + ' hr';
+        }
+        return formatMinutes(mins, false, compact).text;
       }
 
       function compute(a, op, b) {
@@ -1292,9 +1447,9 @@
         return b;
       }
 
-      function getCurrentDisplayMinutes() {
-        if (state.digits.length > 0) {
-          return parseDigitsToMinutes(state.digits);
+      function getActiveMinutes() {
+        if (state.input.length > 0) {
+          return parseInputToMinutes(state.input);
         }
         return state.resultMinutes;
       }
@@ -1304,49 +1459,79 @@
       // =========================================================================
       function handleDigit(d) {
         if (state.justEvaluated) {
-          state.digits = '';
+          state.input = '';
           state.accumulator = null;
+          state.accumulatorLabel = '';
           state.operator = null;
           state.lastExpression = '';
           state.justEvaluated = false;
         }
 
-        var next = (state.digits + d).slice(0, MAX_DIGITS);
-        state.digits = next;
+        var next = (state.input + d).slice(0, MAX_INPUT_LEN);
+        state.input = next;
+        render();
+      }
+
+      function handleDot() {
+        if (state.justEvaluated) {
+          state.input = '0.';
+          state.accumulator = null;
+          state.accumulatorLabel = '';
+          state.operator = null;
+          state.lastExpression = '';
+          state.justEvaluated = false;
+          render();
+          return;
+        }
+
+        if (isDecimalInput(state.input)) {
+          return; // Ignore duplicate decimal point
+        }
+
+        if (state.input.length === 0) {
+          state.input = '0.';
+        } else if (state.input.length < MAX_INPUT_LEN) {
+          state.input = state.input + '.';
+        }
         render();
       }
 
       function handleOperator(op) {
-        // If user just pressed '=', continue from resultMinutes
         if (state.justEvaluated) {
           state.accumulator = state.resultMinutes;
+          state.accumulatorLabel = formatMinutes(state.resultMinutes, false, state.compactMode).text;
           state.operator = op;
-          state.digits = '';
+          state.input = '';
           state.justEvaluated = false;
           state.lastExpression = '';
           render();
           return;
         }
 
-        // If user already has an accumulator and typed a second operand, chain it
-        if (state.operator !== null && state.digits.length > 0) {
-          var rhs = parseDigitsToMinutes(state.digits);
+        // Chained operation
+        if (state.operator !== null && state.input.length > 0) {
+          var rhs = parseInputToMinutes(state.input);
           var subtotal = compute(state.accumulator, state.operator, rhs);
           state.accumulator = subtotal;
+          state.accumulatorLabel = formatMinutes(subtotal, false, state.compactMode).text;
           state.resultMinutes = subtotal;
           state.operator = op;
-          state.digits = '';
+          state.input = '';
+          persistState();
           render();
           return;
         }
 
         // First operator press
-        if (state.digits.length > 0) {
-          state.accumulator = parseDigitsToMinutes(state.digits);
-          state.resultMinutes = state.accumulator;
-          state.digits = '';
+        if (state.input.length > 0) {
+          var val = parseInputToMinutes(state.input);
+          state.accumulator = val;
+          state.accumulatorLabel = formatOperandLabel(state.input, val, state.compactMode);
+          state.resultMinutes = val;
+          state.input = '';
         } else if (state.accumulator === null) {
           state.accumulator = state.resultMinutes;
+          state.accumulatorLabel = formatMinutes(state.resultMinutes, false, state.compactMode).text;
         }
 
         state.operator = op;
@@ -1354,52 +1539,68 @@
       }
 
       function handleEquals() {
+        // Case 1: Binary operation (e.g. "0305 + 0055 =", "1.2 + 0048 =")
         if (state.operator !== null) {
           var lhs = state.accumulator !== null ? state.accumulator : 0;
-          var rhs = state.digits.length > 0 ? parseDigitsToMinutes(state.digits) : 0;
+          var rhs = state.input.length > 0 ? parseInputToMinutes(state.input) : 0;
           var total = compute(lhs, state.operator, rhs);
 
-          var lhsStr = formatMinutes(lhs, false, state.compactMode).text;
-          var rhsStr = formatMinutes(rhs, false, state.compactMode).text;
+          var lhsLabel = state.accumulatorLabel || formatMinutes(lhs, false, state.compactMode).text;
+          var rhsLabel = formatOperandLabel(state.input, rhs, state.compactMode);
           var opSym = state.operator === '-' ? '\u2212' : '+';
-          var exprStr = lhsStr + ' ' + opSym + ' ' + rhsStr + ' =';
+          var exprStr = lhsLabel + ' ' + opSym + ' ' + rhsLabel + ' =';
 
           state.resultMinutes = total;
           state.accumulator = null;
+          state.accumulatorLabel = '';
           state.operator = null;
-          state.digits = '';
+          state.input = '';
           state.justEvaluated = true;
           state.lastExpression = exprStr;
 
-          addHistoryEntry(exprStr, total);
+          addHistory(exprStr, total);
+          persistState();
           render();
           return;
         }
 
-        // If user typed digits and pressed '=' directly, normalize it
-        if (state.digits.length > 0) {
-          var val = parseDigitsToMinutes(state.digits);
-          state.resultMinutes = val;
-          state.digits = '';
+        // Case 2: Direct conversion / evaluation (e.g. "1.2" then "=" -> 01:12)
+        if (state.input.length > 0) {
+          var mins = parseInputToMinutes(state.input);
+          var isDec = isDecimalInput(state.input);
+          var fmtOut = formatMinutes(mins, state.nextDayMode, state.compactMode).text;
+          var label = isDec
+            ? (formatOperandLabel(state.input, mins, state.compactMode) + ' \u2192 ' + fmtOut)
+            : (formatMinutes(mins, false, state.compactMode).text + ' =');
+
+          state.resultMinutes = mins;
+          state.input = '';
           state.justEvaluated = true;
-          state.lastExpression = formatMinutes(val, false, state.compactMode).text + ' =';
+          state.lastExpression = label;
+
+          if (isDec) {
+            addHistory(label, mins);
+          }
+          persistState();
           render();
         }
       }
 
       function handleAllClear() {
-        state.digits = '';
+        state.input = '';
         state.accumulator = null;
+        state.accumulatorLabel = '';
         state.operator = null;
         state.resultMinutes = 0;
         state.justEvaluated = false;
         state.lastExpression = '';
+        persistState();
         render();
       }
 
       function handleClearEntry() {
-        if (state.digits.length > 0) {
-          state.digits = '';
+        if (state.input.length > 0) {
+          state.input = '';
         } else {
           state.resultMinutes = 0;
           if (state.justEvaluated) {
@@ -1407,17 +1608,18 @@
             state.justEvaluated = false;
           }
         }
+        persistState();
         render();
       }
 
       function handleBackspace() {
-        if (state.digits.length > 0) {
-          state.digits = state.digits.slice(0, -1);
+        if (state.input.length > 0) {
+          state.input = state.input.slice(0, -1);
           render();
         }
       }
 
-      function addHistoryEntry(expr, totalMinutes) {
+      function addHistory(expr, totalMinutes) {
         state.history.unshift({
           expr: expr,
           totalMinutes: totalMinutes,
@@ -1426,36 +1628,42 @@
         if (state.history.length > MAX_HISTORY) {
           state.history = state.history.slice(0, MAX_HISTORY);
         }
-        saveHistory();
+        persistHistory();
       }
 
       function reuseHistory(totalMinutes) {
-        state.digits = '';
+        state.input = '';
         state.accumulator = null;
+        state.accumulatorLabel = '';
         state.operator = null;
         state.resultMinutes = totalMinutes;
         state.justEvaluated = true;
         state.lastExpression = 'Loaded from history';
+        persistState();
         render();
       }
 
-      function runDemo(type) {
+      function runDemo(kind) {
         closeHistorySheet();
         handleAllClear();
         var seq;
-        if (type === 'nextday') {
+        if (kind === 'decimal') {
+          seq = ['1', '.', '2', '='];
+        } else if (kind === 'nextday') {
           state.nextDayMode = true;
-          savePrefs();
+          persistState();
           seq = ['2', '2', '0', '0', '+', '0', '4', '0', '0', '='];
         } else {
           seq = ['0', '3', '0', '5', '+', '0', '0', '5', '5', '='];
         }
-        seq.forEach(function (step, idx) {
+
+        seq.forEach(function (ch, idx) {
           setTimeout(function () {
-            if (step === '+') handleOperator('+');
-            else if (step === '=') handleEquals();
-            else handleDigit(step);
-          }, idx * 70);
+            if (ch === '+') handleOperator('+');
+            else if (ch === '=') handleEquals();
+            else if (ch === '.') handleDot();
+            else handleDigit(ch);
+          }, idx * 80);
         });
       }
 
@@ -1463,60 +1671,65 @@
       // 6. RENDER UI
       // =========================================================================
       function render() {
-        // Controls bar
+        // iOS Toggle Switch
         btnToggleNextDay.classList.toggle('is-on', state.nextDayMode);
-        btnToggleNextDay.setAttribute('aria-pressed', String(state.nextDayMode));
-        elNextDayState.textContent = state.nextDayMode ? 'ON' : 'OFF';
+        btnToggleNextDay.setAttribute('aria-checked', String(state.nextDayMode));
 
+        // Sliding Segmented Control
+        elSegmentedFmt.classList.toggle('is-compact', state.compactMode);
         btnFmtColon.classList.toggle('active', !state.compactMode);
         btnFmtCompact.classList.toggle('active', state.compactMode);
 
-        // Operator highlight
+        // Active operator glow
         var opBtns = elKeypad.querySelectorAll('[data-op]');
         for (var i = 0; i < opBtns.length; i++) {
-          var isOpActive = state.operator === opBtns[i].getAttribute('data-op') && state.digits.length === 0;
-          opBtns[i].classList.toggle('active-op', isOpActive);
+          var active = state.operator === opBtns[i].getAttribute('data-op') && state.input.length === 0;
+          opBtns[i].classList.toggle('active-op', active);
         }
 
-        // Main LCD display
-        var isTyping = state.digits.length > 0;
-        var currentMins = getCurrentDisplayMinutes();
+        var typing = state.input.length > 0;
+        var typingDecimal = typing && isDecimalInput(state.input);
+        var activeMins = getActiveMinutes();
 
-        if (isTyping) {
-          elLcdReadout.textContent = formatTypingPreview(state.digits, state.compactMode);
-          elLcdReadout.classList.add('is-typing');
-          elLcdRawHint.textContent = 'in: ' + state.digits;
-          elLcdRawHint.classList.remove('hidden');
-          elDayBadge.classList.add('hidden');
+        // Main Readout & Live Badge
+        if (typingDecimal) {
+          elDisplayReadout.innerHTML = escapeHtml(state.input) + '<span class="readout-unit">hr</span>';
+          elDisplayReadout.className = 'display-readout is-decimal';
+
+          var convText = formatMinutes(activeMins, false, state.compactMode).text;
+          elDisplayBadge.textContent = '= ' + convText;
+          elDisplayBadge.className = 'pill-badge pill-decimal-conv';
+        } else if (typing) {
+          elDisplayReadout.textContent = formatHHMMTyping(state.input, state.compactMode);
+          elDisplayReadout.className = 'display-readout is-typing';
+          elDisplayBadge.classList.add('hidden');
         } else {
-          var fmt = formatMinutes(currentMins, state.nextDayMode, state.compactMode);
-          elLcdReadout.textContent = fmt.text;
-          elLcdReadout.classList.remove('is-typing');
-          elLcdRawHint.classList.add('hidden');
+          var fmt = formatMinutes(activeMins, state.nextDayMode, state.compactMode);
+          elDisplayReadout.textContent = fmt.text;
+          elDisplayReadout.className = 'display-readout';
 
           if (fmt.badgeText) {
-            elDayBadge.textContent = fmt.badgeText;
-            elDayBadge.className = 'day-badge ' + fmt.badgeType;
+            elDisplayBadge.textContent = fmt.badgeText;
+            elDisplayBadge.className = 'pill-badge ' + fmt.badgeClass;
           } else {
-            elDayBadge.classList.add('hidden');
+            elDisplayBadge.classList.add('hidden');
           }
         }
 
-        // Expression top line
+        // Top Expression Line
         if (state.operator !== null && state.accumulator !== null) {
-          var accStr = formatMinutes(state.accumulator, false, state.compactMode).text;
+          var lhsTxt = state.accumulatorLabel || formatMinutes(state.accumulator, false, state.compactMode).text;
           var opSym = state.operator === '-' ? '\u2212' : '+';
-          elLcdExpr.textContent = accStr + ' ' + opSym;
+          elDisplayExpr.textContent = lhsTxt + ' ' + opSym;
         } else if (state.lastExpression) {
-          elLcdExpr.textContent = state.lastExpression;
+          elDisplayExpr.textContent = state.lastExpression;
         } else {
-          elLcdExpr.textContent = 'Ready \u2022 Type HHMM';
+          elDisplayExpr.textContent = 'Ready \u2022 HHMM or 1.2 hr';
         }
 
-        // Metrics
-        var decHours = (currentMins / 60).toFixed(2);
-        elMetricDecimal.textContent = decHours + ' h';
-        elMetricMinutes.textContent = currentMins + ' min';
+        // Telemetry Strip
+        elMetricDecimal.textContent = (activeMins / 60).toFixed(2) + ' hr';
+        elMetricMinutes.textContent = activeMins + ' min';
 
         renderHistory();
       }
@@ -1538,9 +1751,10 @@
           html =
             '<div class="empty-state">' +
               '<div class="empty-title">No calculations yet</div>' +
-              '<div class="empty-desc">Type raw digits without colons. The last 2 digits are always minutes.</div>' +
+              '<div class="empty-desc">Type HHMM digits or tap <strong>.</strong> for instant decimal-hour conversion.</div>' +
               '<div class="demo-group">' +
                 '<button type="button" class="btn-demo" data-demo="basic">Try 0305 + 0055</button>' +
+                '<button type="button" class="btn-demo btn-demo-cyan" data-demo="decimal">Try 1.2 hr</button>' +
                 '<button type="button" class="btn-demo btn-demo-amber" data-demo="nextday">Try 2200 + 0400</button>' +
               '</div>' +
             '</div>';
@@ -1549,7 +1763,7 @@
             var item = state.history[i];
             var fmt = formatMinutes(item.totalMinutes, state.nextDayMode, state.compactMode);
             var badgeHtml = fmt.badgeText
-              ? '<span class="day-badge ' + fmt.badgeType + '">' + fmt.badgeText + '</span>'
+              ? '<span class="pill-badge ' + fmt.badgeClass + '">' + escapeHtml(fmt.badgeText) + '</span>'
               : '';
             html +=
               '<button type="button" class="hist-item" data-reuse="' + item.totalMinutes + '">' +
@@ -1575,10 +1789,9 @@
       }
 
       // =========================================================================
-      // 7. SAFE CLIPBOARD & FILE DOWNLOAD HELPERS
+      // 7. SAFE CLIPBOARD & DOWNLOAD HELPERS
       // =========================================================================
       function copyText(text, onDone) {
-        var succeeded = false;
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(function () {
@@ -1589,8 +1802,7 @@
             return;
           }
         } catch (e) {}
-        succeeded = fallbackCopy(text, onDone);
-        return succeeded;
+        fallbackCopy(text, onDone);
       }
 
       function fallbackCopy(text, onDone) {
@@ -1606,10 +1818,8 @@
           var ok = document.execCommand('copy');
           document.body.removeChild(ta);
           if (onDone) onDone(ok);
-          return ok;
         } catch (e) {
           if (onDone) onDone(false);
-          return false;
         }
       }
 
@@ -1630,7 +1840,7 @@
       }
 
       // =========================================================================
-      // 8. INITIALIZE ALL CORE EVENT LISTENERS FIRST
+      // 8. CORE EVENT LISTENERS
       // =========================================================================
       elKeypad.addEventListener('click', function (e) {
         var btn = e.target.closest('button');
@@ -1640,46 +1850,40 @@
         var op = btn.getAttribute('data-op');
         var action = btn.getAttribute('data-action');
 
-        if (digit !== null) {
-          handleDigit(digit);
-        } else if (op !== null) {
-          handleOperator(op);
-        } else if (action === 'eq') {
-          handleEquals();
-        } else if (action === 'ac') {
-          handleAllClear();
-        } else if (action === 'ce') {
-          handleClearEntry();
-        } else if (action === 'back') {
-          handleBackspace();
-        }
+        if (digit !== null) handleDigit(digit);
+        else if (op !== null) handleOperator(op);
+        else if (action === 'dot') handleDot();
+        else if (action === 'eq') handleEquals();
+        else if (action === 'ac') handleAllClear();
+        else if (action === 'ce') handleClearEntry();
+        else if (action === 'back') handleBackspace();
       });
 
       btnToggleNextDay.addEventListener('click', function () {
         state.nextDayMode = !state.nextDayMode;
-        savePrefs();
+        persistState();
         render();
       });
 
       btnFmtColon.addEventListener('click', function () {
         state.compactMode = false;
-        savePrefs();
+        persistState();
         render();
       });
 
       btnFmtCompact.addEventListener('click', function () {
         state.compactMode = true;
-        savePrefs();
+        persistState();
         render();
       });
 
       btnCopy.addEventListener('click', function () {
-        var mins = getCurrentDisplayMinutes();
+        var mins = getActiveMinutes();
         var fmt = formatMinutes(mins, state.nextDayMode, state.compactMode);
         var out = fmt.badgeText ? (fmt.text + ' (' + fmt.badgeText + ')') : fmt.text;
         copyText(out, function () {
           btnCopy.classList.add('copied');
-          elCopyLabel.textContent = 'Copied!';
+          elCopyLabel.textContent = 'Copied';
           setTimeout(function () {
             btnCopy.classList.remove('copied');
             elCopyLabel.textContent = 'Copy';
@@ -1706,21 +1910,17 @@
       elHistDesktop.addEventListener('click', onHistoryClick);
       elHistMobile.addEventListener('click', onHistoryClick);
 
-      function clearAllHistory() {
+      function clearHistory() {
         state.history = [];
-        saveHistory();
+        persistHistory();
         renderHistory();
       }
 
-      btnClearDesktop.addEventListener('click', clearAllHistory);
-      btnClearMobile.addEventListener('click', clearAllHistory);
+      btnClearDesktop.addEventListener('click', clearHistory);
+      btnClearMobile.addEventListener('click', clearHistory);
 
-      function openHistorySheet() {
-        elHistoryOverlay.classList.remove('hidden');
-      }
-      function closeHistorySheet() {
-        elHistoryOverlay.classList.add('hidden');
-      }
+      function openHistorySheet() { elHistoryOverlay.classList.remove('hidden'); }
+      function closeHistorySheet() { elHistoryOverlay.classList.add('hidden'); }
 
       btnOpenHistory.addEventListener('click', openHistorySheet);
       btnCloseHistory.addEventListener('click', closeHistorySheet);
@@ -1728,7 +1928,7 @@
         if (e.target === elHistoryOverlay) closeHistorySheet();
       });
 
-      // Physical keyboard support
+      // Full physical keyboard support
       document.addEventListener('keydown', function (e) {
         if (!elPwaOverlay.classList.contains('hidden') || !elHistoryOverlay.classList.contains('hidden')) {
           if (e.key === 'Escape') {
@@ -1741,6 +1941,9 @@
         if (e.key >= '0' && e.key <= '9') {
           e.preventDefault();
           handleDigit(e.key);
+        } else if (e.key === '.') {
+          e.preventDefault();
+          handleDot();
         } else if (e.key === '+') {
           e.preventDefault();
           handleOperator('+');
@@ -1756,20 +1959,20 @@
         } else if (e.key === 'Escape') {
           e.preventDefault();
           handleAllClear();
-        } else if (e.key === 'Delete') {
+        } else if (e.key === 'c' || e.key === 'C' || e.key === 'Delete') {
           e.preventDefault();
           handleClearEntry();
         }
       });
 
-      // Render calculator immediately before optional PWA logic
+      // Render immediately
       render();
 
       // =========================================================================
-      // 9. OFFLINE HOSTING PACK (Built safely via arrays joined by "\n")
+      // 9. OFFLINE HOSTING PACK (v1.4)
       // =========================================================================
       var SW_CODE = [
-        "const CACHE_NAME = 'time-calc-v1.3';",
+        "const CACHE_NAME = 'time-calc-v1.4';",
         "const ASSETS = ['./', './index.html', './manifest.json'];",
         "",
         "self.addEventListener('install', (event) => {",
@@ -1809,20 +2012,20 @@
         '  "start_url": "./",',
         '  "scope": "./",',
         '  "display": "standalone",',
-        '  "background_color": "#0b0f14",',
-        '  "theme_color": "#0b0f14",',
-        '  "description": "Offline HHMM Time Adding Calculator"',
+        '  "background_color": "#0a0c10",',
+        '  "theme_color": "#0a0c10",',
+        '  "description": "Offline HHMM & Decimal Hour Time Calculator"',
         '}'
       ].join('\n');
 
-      function flashButton(btn, msg) {
+      function flashBtn(btn, text) {
         var orig = btn.textContent;
-        btn.textContent = msg;
+        btn.textContent = text;
         setTimeout(function () { btn.textContent = orig; }, 1200);
       }
 
       btnCopySw.addEventListener('click', function () {
-        copyText(SW_CODE, function () { flashButton(btnCopySw, 'Copied!'); });
+        copyText(SW_CODE, function () { flashBtn(btnCopySw, 'Copied'); });
       });
 
       btnDlSw.addEventListener('click', function () {
@@ -1830,7 +2033,7 @@
       });
 
       btnCopyManifest.addEventListener('click', function () {
-        copyText(MANIFEST_CODE, function () { flashButton(btnCopyManifest, 'Copied!'); });
+        copyText(MANIFEST_CODE, function () { flashBtn(btnCopyManifest, 'Copied'); });
       });
 
       btnDlManifest.addEventListener('click', function () {
@@ -1838,7 +2041,7 @@
       });
 
       // =========================================================================
-      // 10. PWA DIAGNOSTICS, MODAL, ICON & SAFE SERVICE WORKER REGISTRATION
+      // 10. PWA DIAGNOSTICS, APPLE TOUCH ICON & SERVICE WORKER
       // =========================================================================
       function updateStatusUI() {
         var online = true;
@@ -1855,21 +2058,16 @@
           elDiagNetwork.textContent = 'Online';
           elDiagNetwork.className = 'diag-val';
         } else {
-          elStatusDot.className = 'status-dot dot-blue';
+          elStatusDot.className = 'status-dot dot-cyan';
           elStatusLabel.textContent = APP_VERSION + ' Ready';
           elDiagNetwork.textContent = 'Online';
           elDiagNetwork.className = 'diag-val';
         }
 
-        if (state.swActive) {
-          elDiagCache.textContent = 'Cached';
-          elDiagCache.className = 'diag-val';
-        } else {
-          elDiagCache.textContent = 'Not hosted yet';
-          elDiagCache.className = 'diag-val info';
-        }
+        elDiagCache.textContent = state.swActive ? 'Cached (v1.4)' : 'Not hosted yet';
+        elDiagCache.className = state.swActive ? 'diag-val' : 'diag-val info';
 
-        var stOk = isStorageWorking();
+        var stOk = isStorageActive();
         elDiagStorage.textContent = stOk ? 'Active' : 'Unavailable';
         elDiagStorage.className = stOk ? 'diag-val' : 'diag-val warn';
       }
@@ -1896,23 +2094,24 @@
         window.addEventListener('offline', updateStatusUI);
       } catch (e) {}
 
-      // Safe offscreen Canvas Apple Touch Icon (180x180 PNG)
+      // Dynamic 180x180 PNG Apple Touch Icon
       try {
         var canvas = document.createElement('canvas');
         canvas.width = 180;
         canvas.height = 180;
         var ctx = canvas.getContext('2d');
         if (ctx) {
-          ctx.fillStyle = '#0b0f14';
+          ctx.fillStyle = '#0a0c10';
           ctx.fillRect(0, 0, 180, 180);
-          var grad = ctx.createLinearGradient(20, 20, 160, 160);
-          grad.addColorStop(0, '#f59e0b');
-          grad.addColorStop(1, '#d97706');
+          var grad = ctx.createLinearGradient(24, 24, 156, 156);
+          grad.addColorStop(0, '#ffb340');
+          grad.addColorStop(0.55, '#ff9f0a');
+          grad.addColorStop(1, '#e07600');
           ctx.fillStyle = grad;
           ctx.beginPath();
           ctx.arc(90, 90, 62, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = '#0b0f14';
+          ctx.strokeStyle = '#0a0c10';
           ctx.lineWidth = 10;
           ctx.lineCap = 'round';
           ctx.beginPath();
@@ -1936,10 +2135,10 @@
             updateStatusUI();
 
             reg.addEventListener('updatefound', function () {
-              var newWorker = reg.installing;
-              if (!newWorker) return;
-              newWorker.addEventListener('statechange', function () {
-                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              var nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', function () {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
                   elUpdateToast.classList.remove('hidden');
                 }
               });
