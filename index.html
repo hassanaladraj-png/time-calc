@@ -2,63 +2,81 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="1.9" />
+  <meta name="app-version" content="2.1" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090a0f" />
   <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#090a0f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Time Calc" />
   <link rel="manifest" href="./manifest.json" />
+  <link id="apple-icon" rel="apple-touch-icon" href="" />
   <title>Time Calc</title>
   <style>
     :root {
       --bg: #090a0f;
-      --card: #13161f;
-      --card-hi: #181c28;
-      --key: #1c202d;
-      --key-hi: #252b3b;
-      --glass: rgba(255, 255, 255, 0.05);
+      --surface: #12151f;
+      --surface-2: #181c28;
+      --key-hi: #272d40;
       --line: rgba(255, 255, 255, 0.08);
       --line-hi: rgba(255, 255, 255, 0.16);
-      --text: #f5f7fa;
-      --muted: #94a3b8;
-      --dim: #64748b;
+      --text: #f4f6fb;
+      --muted: #9aa3b8;
+      --dim: #636c82;
       --amber: #ff9f0a;
-      --amber-lt: #ffb340;
-      --amber-bg: rgba(255, 159, 10, 0.15);
+      --amber-lt: #ffc46b;
+      --amber-bg: rgba(255, 159, 10, 0.16);
       --amber-bd: rgba(255, 159, 10, 0.36);
-      --cyan: #38bdf8;
-      --cyan-bg: rgba(56, 189, 248, 0.14);
-      --cyan-bd: rgba(56, 189, 248, 0.36);
       --emerald: #34d399;
-      --emerald-bg: rgba(52, 211, 153, 0.14);
+      --emerald-bg: rgba(52, 211, 153, 0.16);
       --emerald-bd: rgba(52, 211, 153, 0.36);
+      --cyan: #38bdf8;
+      --cyan-bg: rgba(56, 189, 248, 0.16);
+      --cyan-bd: rgba(56, 189, 248, 0.38);
       --rose: #fb7185;
-      --rose-bg: rgba(251, 113, 133, 0.14);
-      --rose-bd: rgba(251, 113, 133, 0.34);
+      --rose-bg: rgba(251, 113, 133, 0.16);
+      --rose-bd: rgba(251, 113, 133, 0.36);
       --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
-      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
-    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
-      background: #090a0f;
-      color: #f5f7fa;
-      color-scheme: dark;
-      overscroll-behavior: none;
-      min-height: 100dvh;
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: #090a0f;
+      color: var(--text);
+      font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
+      overscroll-behavior-x: none;
+    }
+
+    /* Full-bleed dark backdrop prevents any white bars on iPhone notch / rubber-band scroll */
+    .bg-backdrop {
+      position: fixed;
+      inset: -120px;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(255, 159, 10, 0.07) 0%, transparent 45%),
+        #090a0f;
     }
 
     button {
-      font: inherit;
+      font-family: inherit;
       color: inherit;
       background: none;
-      border: 0;
+      border: none;
       padding: 0;
       cursor: pointer;
       touch-action: manipulation;
@@ -66,39 +84,29 @@
 
     .hidden { display: none !important; }
 
-    /* Full-bleed dark backdrop prevents white bars on iOS rubber-band / Dynamic Island / Home Indicator */
-    .bg-backdrop {
-      position: fixed;
-      inset: -120px;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 18% 8%, rgba(255, 159, 10, 0.09), transparent 46%),
-        radial-gradient(circle at 85% 92%, rgba(56, 189, 248, 0.08), transparent 48%),
-        #090a0f;
-    }
-
+    /* MAIN SHELL */
     .app-shell {
       width: 100%;
-      max-width: 980px;
-      min-height: 100dvh;
+      max-width: 960px;
       margin: 0 auto;
+      min-height: 100dvh;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding:
-        max(10px, env(safe-area-inset-top))
-        max(12px, env(safe-area-inset-right))
-        max(14px, env(safe-area-inset-bottom))
-        max(12px, env(safe-area-inset-left));
+      overflow-x: hidden;
     }
 
-    /* HEADER (2 non-overlapping rows) */
+    /* TOP HEADER */
     .app-header {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
+      min-width: 0;
     }
 
     .header-row-1 {
@@ -106,7 +114,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      min-height: 40px;
+      min-height: 44px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .brand {
@@ -114,15 +124,16 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex: 1;
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       flex-shrink: 0;
-      border-radius: 12px;
-      background: var(--glass);
-      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--text);
       display: inline-flex;
       align-items: center;
@@ -130,12 +141,12 @@
       position: relative;
       transition: background 140ms ease, border-color 140ms ease, transform 90ms ease;
     }
-    .icon-btn:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--line-hi); }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.11); border-color: var(--line-hi); }
     .icon-btn:active { transform: scale(0.94); }
 
     .brand-title {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.16rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -151,54 +162,55 @@
     }
 
     .status-pill {
-      height: 34px;
-      padding: 0 11px;
+      height: 40px;
+      padding: 0 13px;
       border-radius: 999px;
-      background: var(--glass);
-      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.74rem;
+      gap: 8px;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
       transition: all 150ms ease;
     }
-    .status-pill:hover { border-color: var(--line-hi); background: rgba(255, 255, 255, 0.08); }
-    .status-pill.is-update {
+    .status-pill:active { transform: scale(0.95); }
+    .status-pill.has-update {
       background: var(--cyan-bg);
       border-color: var(--cyan-bd);
-      color: var(--cyan);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+      color: #e0f2fe;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
     }
 
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
     }
-    .dot-cyan { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
-    .dot-emerald { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-    .dot-amber { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .dot-cyan { background: var(--cyan); box-shadow: 0 0 8px rgba(56, 189, 248, 0.7); }
+    .dot-emerald { background: var(--emerald); box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); }
+    .dot-amber { background: var(--amber); box-shadow: 0 0 8px rgba(255, 159, 10, 0.7); }
 
-    .hist-count-badge {
+    .badge-count {
       position: absolute;
       top: -4px;
       right: -4px;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 4px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
       border-radius: 999px;
       background: var(--amber);
       color: #090a0f;
       font-family: var(--mono);
-      font-size: 0.62rem;
+      font-size: 0.66rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      border: 2px solid #090a0f;
     }
 
     /* Row 2 Controls Bar */
@@ -207,54 +219,66 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 7px 10px;
-      border-radius: 16px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      flex-wrap: wrap;
+      min-height: 52px;
+      padding: 8px 12px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #171b27 0%, #12151f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .ios-switch {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      font-size: 0.8rem;
+      gap: 10px;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text);
+      min-width: 0;
+      min-height: 36px;
+      white-space: nowrap;
     }
 
     .switch-track {
-      width: 44px;
-      height: 26px;
+      width: 52px;
+      height: 30px;
+      flex-shrink: 0;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
       padding: 2px;
       display: flex;
       align-items: center;
-      transition: background 220ms var(--spring);
+      transition: background 220ms var(--spring), box-shadow 220ms ease;
     }
-    .ios-switch.is-on .switch-track { background: var(--emerald); }
+    .ios-switch.is-on .switch-track {
+      background: var(--emerald);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.35);
+    }
 
     .switch-thumb {
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
       transform: translateX(0);
       transition: transform 240ms var(--spring);
     }
-    .ios-switch.is-on .switch-thumb { transform: translateX(18px); }
+    .ios-switch.is-on .switch-thumb { transform: translateX(22px); }
 
     .seg-control {
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       padding: 3px;
-      border-radius: 11px;
+      border-radius: 12px;
       background: #0b0d14;
       border: 1px solid var(--line);
-      min-width: 132px;
+      min-width: 144px;
+      flex-shrink: 0;
     }
 
     .seg-slider {
@@ -263,7 +287,7 @@
       bottom: 3px;
       left: 3px;
       width: calc(50% - 3px);
-      border-radius: 8px;
+      border-radius: 9px;
       background: var(--key-hi);
       border: 1px solid var(--line-hi);
       transition: transform 240ms var(--spring);
@@ -274,44 +298,71 @@
     .seg-btn {
       position: relative;
       z-index: 1;
-      height: 26px;
-      padding: 0 10px;
+      height: 34px;
+      padding: 0 11px;
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--muted);
       transition: color 160ms ease;
     }
     .seg-btn.is-active { color: var(--text); }
 
-    /* WORKSPACE */
+    /* WORKSPACE LAYOUT */
     .workspace {
-      flex: 1;
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
+      flex: 1;
+      width: 100%;
+      min-width: 0;
       align-items: start;
     }
 
     .main-col {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .hist-panel-desktop {
+      display: none;
+      flex-direction: column;
+      background: linear-gradient(180deg, #161a26 0%, #10131c 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 16px;
+      min-height: 520px;
+      max-height: 680px;
+      min-width: 0;
+    }
+
+    @media (min-width: 820px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 18px;
+      }
+      .hist-panel-desktop { display: flex; }
+      #btn-hist-mobile { display: none; }
     }
 
     /* DISPLAY CARD */
     .display-card {
-      background: linear-gradient(180deg, #161a26 0%, #10131c 100%);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 14px 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      background: radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
+                  linear-gradient(180deg, #171c29 0%, #10131d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 15px 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .display-top {
@@ -319,7 +370,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      min-height: 22px;
+      min-height: 24px;
+      min-width: 0;
     }
 
     .display-expr {
@@ -329,16 +381,20 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
     }
 
     .pill-badge {
-      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
       padding: 3px 9px;
       border-radius: 999px;
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .pill-emerald { background: var(--emerald-bg); border: 1px solid var(--emerald-bd); color: var(--emerald); }
     .pill-cyan { background: var(--cyan-bg); border: 1px solid var(--cyan-bd); color: var(--cyan); }
@@ -348,15 +404,38 @@
     .display-readout {
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
-      font-size: clamp(2.3rem, 9.5vw, 3.1rem);
+      font-size: clamp(2.15rem, 9vw, 3.1rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       text-align: right;
-      line-height: 1.1;
+      line-height: 1.08;
       color: var(--text);
       padding: 2px 0;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .display-readout.is-long { font-size: clamp(1.7rem, 7vw, 2.55rem); }
+
+    .year-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16) 0%, rgba(52, 211, 153, 0.12) 100%);
+      border: 1px solid var(--cyan-bd);
+      color: #e0f2fe;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+    .year-banner-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--cyan);
     }
 
     .display-footer {
@@ -364,11 +443,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--muted);
+      min-width: 0;
       flex-wrap: wrap;
     }
 
@@ -377,43 +457,52 @@
       align-items: center;
       gap: 7px;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
     .chip-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       font-family: inherit;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text);
+      white-space: nowrap;
       transition: all 130ms ease;
     }
-    .chip-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .chip-btn:hover { background: rgba(255, 255, 255, 0.14); }
     .chip-btn:active { transform: scale(0.95); }
-    .chip-btn.ok { background: var(--emerald-bg); border-color: var(--emerald-bd); color: var(--emerald); }
     .chip-btn.amber { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-lt); }
     .chip-btn.amber:hover { background: rgba(255, 159, 10, 0.25); }
 
-    /* KEYPAD (5x4 tactile grid) */
+    /* HARDWARE 4x5 KEYPAD GRID */
     .keypad {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(5, clamp(60px, 8.6dvh, 70px));
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .key {
-      height: clamp(56px, 8.2dvh, 68px);
-      border-radius: 17px;
-      background: linear-gradient(180deg, #222737 0%, #1a1e2b 100%);
-      border: 1px solid var(--line);
-      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #252b3d 0%, #1a1f2d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.09);
       font-family: var(--mono);
-      font-size: 1.32rem;
+      font-size: 1.48rem;
       font-weight: 700;
       color: var(--text);
       display: flex;
@@ -424,63 +513,92 @@
       user-select: none;
       transition: transform 80ms ease, filter 120ms ease;
     }
-    .key:active { transform: scale(0.95); filter: brightness(1.15); }
+    .key:active { transform: scale(0.94); filter: brightness(1.16); }
 
     .key-fn {
-      background: linear-gradient(180deg, #272d3f 0%, #1e2332 100%);
-      font-size: 1.05rem;
+      background: linear-gradient(180deg, #2a3146 0%, #1e2435 100%);
+      font-size: 1.12rem;
       color: #cbd5e1;
     }
     .key-ac {
-      background: linear-gradient(180deg, rgba(251, 113, 133, 0.22) 0%, rgba(251, 113, 133, 0.12) 100%);
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.24) 0%, rgba(251, 113, 133, 0.13) 100%);
       border-color: var(--rose-bd);
       color: #fda4af;
     }
     .key-op {
-      background: linear-gradient(180deg, rgba(255, 159, 10, 0.24) 0%, rgba(255, 159, 10, 0.14) 100%);
+      background: linear-gradient(180deg, rgba(255, 159, 10, 0.26) 0%, rgba(255, 159, 10, 0.14) 100%);
       border-color: var(--amber-bd);
       color: var(--amber-lt);
-      font-size: 1.5rem;
+      font-size: 1.7rem;
     }
     .key-dec {
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.2) 0%, rgba(56, 189, 248, 0.1) 100%);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0.11) 100%);
       border-color: var(--cyan-bd);
       color: var(--cyan);
       gap: 2px;
     }
-    .key-dec small { font-size: 0.58rem; letter-spacing: 0.08em; opacity: 0.9; }
+    .key-dec small { font-size: 0.62rem; letter-spacing: 0.08em; opacity: 0.94; }
     .key-eq {
-      background: linear-gradient(180deg, #ffab24 0%, #f08a00 100%);
-      border-color: rgba(255, 200, 110, 0.45);
+      background: linear-gradient(180deg, #ffb02e 0%, #f08a00 100%);
+      border-color: rgba(255, 205, 120, 0.5);
       color: #090a0f;
-      font-size: 1.6rem;
-      box-shadow: 0 6px 20px rgba(255, 159, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      font-size: 1.8rem;
+      box-shadow: 0 7px 22px rgba(255, 159, 10, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.38);
     }
-    .span-2 { grid-column: span 2; }
+    .row-span-2 { grid-row: span 2; }
 
     /* TIME BETWEEN VIEW */
     .between-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      min-width: 0;
+      width: 100%;
     }
-    .between-actions .push-right { margin-left: auto; }
+    .action-btn {
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 90ms ease, background 130ms ease;
+    }
+    .action-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .action-btn:active { transform: scale(0.95); }
+    .action-btn.amber {
+      background: linear-gradient(180deg, rgba(255, 159, 10, 0.28) 0%, rgba(255, 159, 10, 0.16) 100%);
+      border-color: var(--amber-bd);
+      color: var(--amber-lt);
+    }
 
     .dt-stack {
       position: relative;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .dt-card {
-      background: linear-gradient(180deg, var(--card-hi) 0%, var(--card) 100%);
-      border: 1px solid var(--line);
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      background: linear-gradient(180deg, #191e2c 0%, #131620 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
       border-radius: 20px;
-      padding: 13px 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -491,7 +609,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .dt-label {
@@ -499,60 +618,165 @@
       align-items: center;
       gap: 7px;
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--muted);
+      flex-shrink: 0;
     }
 
-    .quick-pills { display: flex; gap: 5px; }
+    .quick-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
     .q-pill {
-      padding: 4px 8px;
-      border-radius: 999px;
+      min-height: 36px;
+      padding: 0 6px;
+      border-radius: 11px;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       font-family: var(--mono);
-      font-size: 0.68rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 120ms ease, color 120ms ease, transform 80ms ease;
     }
     .q-pill:hover { background: rgba(255, 255, 255, 0.12); color: var(--text); }
     .q-pill:active { transform: scale(0.94); }
+    .q-pill.yr-jump { color: var(--cyan); border-color: rgba(56, 189, 248, 0.25); background: rgba(56, 189, 248, 0.09); }
 
+    /* LOCKED 2-COLUMN DATE + TIME ROW (NEVER EXPANDS ON iOS) */
     .dt-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 8px;
-    }
-
-    .dark-input {
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 9px;
       width: 100%;
-      height: 44px;
-      padding: 0 10px;
-      border-radius: 13px;
-      background: #0b0d14;
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 16px;
-      font-weight: 600;
-      color-scheme: dark;
-      outline: none;
+      min-width: 0;
+      max-width: 100%;
     }
-    .dark-input:focus { border-color: var(--cyan-bd); }
-    .dark-input.invalid { border-color: var(--rose-bd); }
 
-    .time-wrap { position: relative; display: flex; align-items: center; }
-    .time-wrap .dark-input { padding-right: 38px; }
+    .date-picker-box {
+      position: relative;
+      height: 54px;
+      min-width: 0;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #0b0d14;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      transition: border-color 140ms ease;
+    }
+    .date-picker-box:focus-within { border-color: var(--cyan-bd); }
+    .date-picker-box svg { flex-shrink: 0; color: var(--muted); }
+
+    .date-text-stack {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+      gap: 1px;
+    }
+
+    .date-main-line {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.15;
+    }
+    .date-main-line.is-empty { color: var(--dim); }
+
+    .date-year-tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.15;
+      transition: all 150ms ease;
+    }
+    .date-year-tag.is-diff-year {
+      color: var(--cyan);
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-bd);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .native-date-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      z-index: 2;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .time-picker-box {
+      display: flex;
+      align-items: center;
+      height: 54px;
+      min-width: 0;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #0b0d14;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding-left: 12px;
+      padding-right: 5px;
+      transition: border-color 140ms ease;
+    }
+    .time-picker-box:focus-within { border-color: var(--cyan-bd); }
+    .time-picker-box.invalid { border-color: var(--rose-bd); }
+
+    .time-text-input {
+      font-family: var(--mono);
+      font-size: 19px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+      min-width: 0;
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: #f4f6fb;
+      padding: 0;
+      margin: 0;
+    }
+    .time-text-input::placeholder { color: var(--dim); font-size: 16px; }
 
     .clock-trigger {
-      position: absolute;
-      right: 5px;
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--muted);
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -561,10 +785,13 @@
     .clock-trigger input[type="time"] {
       position: absolute;
       inset: 0;
-      opacity: 0;
       width: 100%;
       height: 100%;
+      opacity: 0;
+      z-index: 2;
       font-size: 16px;
+      margin: 0;
+      border: 0;
       cursor: pointer;
     }
 
@@ -572,100 +799,72 @@
       display: flex;
       justify-content: center;
       margin: -18px 0;
-      z-index: 2;
+      z-index: 3;
+      pointer-events: none;
     }
     .swap-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #1e2436;
-      border: 1px solid var(--line-hi);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #20273b;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.84rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 7px;
       transition: transform 120ms ease, border-color 140ms ease;
     }
     .swap-btn:hover { border-color: var(--cyan-bd); }
-    .swap-btn:active { transform: scale(0.92); }
+    .swap-btn:active { transform: scale(0.94); }
 
     .overnight-bar {
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: 14px;
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-bd);
-      color: var(--amber-lt);
-      font-size: 0.78rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
-    }
-    .overnight-btn {
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--amber);
-      color: #090a0f;
-      font-size: 0.72rem;
-      font-weight: 800;
-      white-space: nowrap;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      font-size: 0.8rem;
+      color: var(--amber-lt);
     }
 
-    /* HISTORY PANEL (Desktop sidebar + Mobile sheet) */
-    .history-panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 14px;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 620px;
-    }
-    .history-panel.pulse { border-color: var(--cyan-bd); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22); }
-
+    /* HISTORY TAPE */
     .panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
     }
-    .panel-title { font-size: 0.9rem; font-weight: 700; margin: 0; }
-
-    .btn-sm {
-      padding: 5px 10px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--line);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .btn-sm:hover { color: var(--text); background: rgba(255, 255, 255, 0.12); }
+    .panel-title { font-size: 0.96rem; font-weight: 700; }
 
     .hist-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       overflow-y: auto;
+      flex: 1;
       padding-right: 2px;
     }
 
     .hist-item {
       width: 100%;
       text-align: left;
-      padding: 10px 12px;
-      border-radius: 14px;
+      padding: 12px 13px;
+      border-radius: 15px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       transition: background 120ms ease, border-color 120ms ease;
     }
     .hist-item:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--line-hi); }
@@ -679,188 +878,203 @@
       font-size: 0.72rem;
       color: var(--muted);
     }
-    .hist-tag {
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-size: 0.6rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    .tag-calc { background: rgba(255, 255, 255, 0.09); color: var(--muted); }
-    .tag-span { background: var(--cyan-bg); border: 1px solid var(--cyan-bd); color: var(--cyan); }
-
     .hist-val-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       font-family: var(--mono);
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--text);
     }
+    .hist-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+    .tag-calc { background: var(--amber-bg); color: var(--amber-lt); }
+    .tag-span { background: var(--cyan-bg); color: var(--cyan); }
 
     .empty-hist {
-      padding: 18px 8px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 28px 12px;
+      color: var(--muted);
+      font-size: 0.84rem;
     }
-    .demo-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .demo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
 
-    /* OVERLAYS, DRAWER & MODALS */
+    /* COMMON BUTTONS */
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-sm:hover { color: var(--text); background: rgba(255, 255, 255, 0.13); }
+    .btn-close-lg {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
+      font-size: 1.35rem;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-cyan {
+      padding: 10px 16px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 100%);
+      color: #06131c;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-cyan:active { transform: scale(0.96); }
+
+    /* OVERLAYS, DRAWER, SHEETS, MODALS */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(5, 7, 11, 0.74);
+      z-index: 60;
+      background: rgba(3, 5, 10, 0.74);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      z-index: 60;
       display: flex;
+    }
+    .overlay-center {
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay-bottom {
       align-items: flex-end;
       justify-content: center;
     }
 
-    .sheet {
-      width: 100%;
-      max-width: 500px;
-      max-height: 84dvh;
-      background: linear-gradient(180deg, #161a26 0%, #0f121a 100%);
-      border: 1px solid var(--line-hi);
-      border-bottom: 0;
-      border-radius: 24px 24px 0 0;
-      padding: 16px 16px max(18px, env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-    }
-
-    .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 7, 11, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 70;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 220ms ease;
-    }
-    .drawer-overlay.open { opacity: 1; pointer-events: auto; }
-
+    /* MENU DRAWER */
     .drawer {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
       width: min(300px, 84vw);
-      background: linear-gradient(180deg, #151925 0%, #0d1018 100%);
+      height: 100%;
+      background: linear-gradient(180deg, #161a26 0%, #0e1119 100%);
       border-right: 1px solid var(--line-hi);
-      padding: max(16px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      padding-top: max(18px, env(safe-area-inset-top));
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: 16px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      transform: translateX(-104%);
-      transition: transform 280ms var(--spring);
+      gap: 10px;
+      box-shadow: 16px 0 40px rgba(0, 0, 0, 0.6);
     }
-    .drawer-overlay.open .drawer { transform: translateX(0); }
-
     .drawer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-bottom: 12px;
-      margin-bottom: 6px;
       border-bottom: 1px solid var(--line);
     }
-
     .nav-item {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 14px;
+      min-height: 56px;
+      padding: 12px 14px;
+      border-radius: 16px;
       border: 1px solid transparent;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       text-align: left;
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--text);
     }
     .nav-item:hover { background: rgba(255, 255, 255, 0.06); }
     .nav-item.active { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-lt); }
-    .nav-sub { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .nav-sub { display: block; font-size: 0.74rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
     .nav-div { height: 1px; background: var(--line); margin: 8px 2px; }
-
-    /* UPDATE BANNER & TOAST */
-    .update-banner {
-      position: fixed;
-      left: 50%;
-      bottom: max(14px, env(safe-area-inset-bottom));
-      transform: translateX(-50%);
-      width: min(440px, calc(100vw - 24px));
-      padding: 11px 13px;
-      border-radius: 16px;
-      background: #141c2b;
-      border: 1px solid var(--cyan-bd);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    .drawer-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      z-index: 80;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--dim);
     }
 
-    .btn-cyan {
-      padding: 8px 13px;
-      border-radius: 11px;
-      background: var(--cyan);
-      color: #06131c;
-      font-size: 0.78rem;
-      font-weight: 800;
-      white-space: nowrap;
+    /* SHEET & MODAL */
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 82dvh;
+      background: #131722;
+      border-top: 1px solid var(--line-hi);
+      border-radius: 24px 24px 0 0;
+      padding: 16px 16px max(20px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
     }
 
-    .toast {
-      position: fixed;
-      left: 50%;
-      top: max(14px, env(safe-area-inset-top));
-      transform: translateX(-50%);
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: #172030;
-      border: 1px solid var(--emerald-bd);
-      color: var(--emerald);
-      font-size: 0.78rem;
-      font-weight: 700;
-      z-index: 90;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: #141824;
+      border: 1px solid var(--line-hi);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
 
-    /* DIAGNOSTICS & HOSTING PACK */
     .diag-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
     .diag-box {
-      padding: 10px;
-      border-radius: 13px;
+      padding: 10px 12px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--line);
     }
-    .diag-lbl { font-size: 0.68rem; color: var(--muted); }
-    .diag-val { font-family: var(--mono); font-size: 0.82rem; font-weight: 700; margin-top: 3px; }
+    .diag-lbl { font-size: 0.7rem; color: var(--muted); margin-bottom: 3px; }
+    .diag-val { font-family: var(--mono); font-size: 0.84rem; font-weight: 700; }
 
     .pack-box {
-      padding: 11px;
-      border-radius: 14px;
+      padding: 12px;
+      border-radius: 16px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--line);
       display: flex;
@@ -872,17 +1086,45 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
     }
     .pack-btns { display: flex; gap: 6px; }
 
-    @media (min-width: 860px) {
-      .workspace { grid-template-columns: minmax(0, 480px) minmax(260px, 1fr); }
-      .main-col { max-width: none; margin: 0; }
-      .history-panel { display: flex; }
-      .overlay { align-items: center; padding: 16px; }
-      .sheet { border-radius: 22px; border-bottom: 1px solid var(--line-hi); }
+    /* FLOATING UPDATE BANNER & TOAST */
+    .update-banner {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 50;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #162636 0%, #101b27 100%);
+      border: 1px solid var(--cyan-bd);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #1f273a;
+      border: 1px solid var(--line-hi);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -890,7 +1132,7 @@
   <div class="bg-backdrop" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- HEADER -->
+    <!-- TOP HEADER (2 NON-OVERLAPPING ROWS) -->
     <header class="app-header">
       <div class="header-row-1">
         <div class="brand">
@@ -899,57 +1141,50 @@
               <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
             </svg>
           </button>
-          <h1 id="app-title" class="brand-title">Time Calc</h1>
+          <h1 id="brand-title" class="brand-title">Time Calc</h1>
         </div>
 
         <div class="header-actions">
           <button id="btn-status" type="button" class="status-pill">
             <span id="status-dot" class="dot dot-cyan"></span>
-            <span id="status-text">v1.9 Ready</span>
+            <span id="status-text">v2.1 Ready</span>
           </button>
-          <button id="btn-history" type="button" class="icon-btn" aria-label="History">
-            <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button id="btn-hist-mobile" type="button" class="icon-btn" aria-label="History">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="9"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
+              <path stroke-linecap="round" d="M12 7v5l3 2"/>
             </svg>
-            <span id="hist-badge" class="hist-count-badge hidden">0</span>
+            <span id="hist-badge" class="badge-count hidden">0</span>
           </button>
         </div>
       </div>
 
-      <!-- Row 2: Calculator Controls -->
-      <div id="bar-calc" class="controls-bar">
+      <!-- ROW 2: DEDICATED CONTROLS BAR -->
+      <div class="controls-bar">
         <button id="btn-24h" type="button" class="ios-switch is-on" role="switch" aria-checked="true">
           <span class="switch-track"><span class="switch-thumb"></span></span>
           <span>24h Next Day</span>
         </button>
-        <div id="seg-calc" class="seg-control">
-          <span class="seg-slider"></span>
-          <button type="button" class="seg-btn is-active" data-fmt="colon">HH:MM</button>
-          <button type="button" class="seg-btn" data-fmt="compact">HHMM</button>
-        </div>
-      </div>
 
-      <!-- Row 2: Time Between Controls -->
-      <div id="bar-between" class="controls-bar hidden">
-        <div id="seg-between" class="seg-control">
-          <span class="seg-slider"></span>
-          <button type="button" class="seg-btn is-active" data-fmt="colon">HH:MM</button>
-          <button type="button" class="seg-btn" data-fmt="compact">HHMM</button>
+        <button id="btn-reset-today" type="button" class="chip-btn hidden">Reset Today</button>
+
+        <div id="seg-fmt" class="seg-control" role="group" aria-label="Time format">
+          <div class="seg-slider"></div>
+          <button id="btn-fmt-colon" type="button" class="seg-btn is-active">HH:MM</button>
+          <button id="btn-fmt-compact" type="button" class="seg-btn">HHMM</button>
         </div>
-        <button id="btn-reset-today" type="button" class="btn-sm">Reset Today</button>
       </div>
     </header>
 
-    <!-- WORKSPACE -->
+    <!-- MAIN WORKSPACE -->
     <main class="workspace">
       <div class="main-col">
         <!-- VIEW 1: TIME CALCULATOR -->
         <section id="view-calc" aria-label="Time Calculator">
-          <div class="display-card" style="margin-bottom: 12px;">
+          <div class="display-card" style="margin-bottom: 10px;">
             <div class="display-top">
-              <div id="calc-expr" class="display-expr">Enter HHMM or decimal HR</div>
-              <div id="calc-badge" class="pill-badge hidden"></div>
+              <div id="calc-expr" class="display-expr">Enter HHMM or 1.2 hr</div>
+              <div id="calc-badge" class="pill-badge pill-emerald hidden">Next day</div>
             </div>
             <div id="calc-readout" class="display-readout" aria-live="polite">00:00</div>
             <div class="display-footer">
@@ -962,43 +1197,49 @@
             </div>
           </div>
 
-          <div id="keypad" class="keypad">
+          <div id="keypad" class="keypad" role="group" aria-label="Calculator Keypad">
             <!-- Row 1 -->
             <button type="button" class="key key-fn key-ac" data-act="ac">AC</button>
             <button type="button" class="key key-fn" data-act="ce">CE</button>
-            <button type="button" class="key key-fn" data-act="bs" aria-label="Backspace">&#9003;</button>
+            <button type="button" class="key key-fn" data-act="bk" aria-label="Backspace">&#9003;</button>
             <button type="button" class="key key-op" data-op="-">&minus;</button>
             <!-- Row 2 -->
             <button type="button" class="key" data-d="7">7</button>
             <button type="button" class="key" data-d="8">8</button>
             <button type="button" class="key" data-d="9">9</button>
-            <button type="button" class="key key-op" data-op="+">+</button>
+            <button type="button" class="key key-op row-span-2" data-op="+">+</button>
             <!-- Row 3 -->
             <button type="button" class="key" data-d="4">4</button>
             <button type="button" class="key" data-d="5">5</button>
             <button type="button" class="key" data-d="6">6</button>
-            <button type="button" class="key key-fn" data-d="00">00</button>
             <!-- Row 4 -->
             <button type="button" class="key" data-d="1">1</button>
             <button type="button" class="key" data-d="2">2</button>
             <button type="button" class="key" data-d="3">3</button>
-            <button type="button" class="key key-dec" data-act="dot">.<small>HR</small></button>
+            <button type="button" class="key key-eq row-span-2" data-act="eq">=</button>
             <!-- Row 5 -->
-            <button type="button" class="key span-2" data-d="0">0</button>
-            <button type="button" class="key key-eq span-2" data-act="eq">=</button>
+            <button type="button" class="key" data-d="00">00</button>
+            <button type="button" class="key" data-d="0">0</button>
+            <button type="button" class="key key-dec" data-act="dot">.<small>HR</small></button>
           </div>
         </section>
 
         <!-- VIEW 2: TIME BETWEEN -->
         <section id="view-between" class="hidden" aria-label="Time Between">
-          <div class="display-card" style="margin-bottom: 12px;">
+          <div class="display-card" style="margin-bottom: 10px;">
             <div class="display-top">
               <div id="btw-expr" class="display-expr">Start &rarr; End</div>
               <div id="btw-badge" class="pill-badge pill-cyan">Same day</div>
             </div>
             <div id="btw-readout" class="display-readout" aria-live="polite">01:00</div>
+            <div id="btw-year-banner" class="year-banner hidden">
+              <span id="btw-year-main">1 yr, 0 mos, 0 days</span>
+              <span id="btw-year-sub" class="year-banner-sub">00h 00m</span>
+            </div>
             <div class="display-footer">
               <div class="telemetry">
+                <span id="btw-yrs" class="hidden" style="color:var(--cyan);font-weight:700;">1.00 yrs</span>
+                <span id="btw-yrs-sep" class="hidden">&bull;</span>
                 <span id="btw-dec">1.00 hr</span>
                 <span>&bull;</span>
                 <span id="btw-min">60 min</span>
@@ -1007,82 +1248,102 @@
               </div>
             </div>
             <div class="between-actions">
-              <button id="btn-btw-copy" type="button" class="chip-btn">Copy</button>
-              <button id="btn-btw-save" type="button" class="chip-btn">Save</button>
-              <button id="btn-btw-send" type="button" class="chip-btn amber push-right">&rarr; Send to Calc</button>
+              <button id="btn-btw-copy" type="button" class="action-btn">Copy</button>
+              <button id="btn-btw-save" type="button" class="action-btn">Save</button>
+              <button id="btn-btw-send" type="button" class="action-btn amber">&rarr; Send to Calc</button>
             </div>
           </div>
 
           <div class="dt-stack">
-            <!-- START -->
+            <!-- START CARD -->
             <div class="dt-card">
               <div class="dt-head">
                 <span class="dt-label"><span class="dot dot-emerald"></span>START</span>
-                <div class="quick-pills">
-                  <button type="button" class="q-pill" data-t="start" data-q="now">Now</button>
-                  <button type="button" class="q-pill" data-t="start" data-q="-1d">-1d</button>
-                  <button type="button" class="q-pill" data-t="start" data-q="today">Today</button>
-                  <button type="button" class="q-pill" data-t="start" data-q="+1d">+1d</button>
-                </div>
               </div>
               <div class="dt-grid">
-                <input id="in-s-date" type="date" class="dark-input" aria-label="Start date" />
-                <div class="time-wrap">
-                  <input id="in-s-time" type="text" inputmode="numeric" maxlength="5" placeholder="HHMM" class="dark-input" aria-label="Start time" />
+                <div class="date-picker-box" id="box-s-date">
+                  <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="3"/>
+                    <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/>
+                  </svg>
+                  <div class="date-text-stack">
+                    <span id="lbl-s-date" class="date-main-line">Pick date</span>
+                    <span id="lbl-s-year" class="date-year-tag">2026</span>
+                  </div>
+                  <input id="in-s-date" type="date" class="native-date-overlay" aria-label="Start date" />
+                </div>
+                <div class="time-picker-box" id="box-s-time">
+                  <input id="in-s-time" type="text" inputmode="numeric" maxlength="5" placeholder="HHMM" class="time-text-input" aria-label="Start time" />
                   <span class="clock-trigger" title="Pick time">
-                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/>
                     </svg>
                     <input id="pk-s-time" type="time" aria-label="Start time picker" />
                   </span>
                 </div>
               </div>
+              <div class="quick-pills">
+                <button type="button" class="q-pill" data-t="start" data-q="now">Now</button>
+                <button type="button" class="q-pill yr-jump" data-t="start" data-q="-1y">-1y</button>
+                <button type="button" class="q-pill" data-t="start" data-q="-1d">-1d</button>
+                <button type="button" class="q-pill" data-t="start" data-q="today">Today</button>
+              </div>
             </div>
 
-            <!-- SWAP -->
+            <!-- SWAP PILL -->
             <div class="swap-wrap">
-              <button id="btn-swap" type="button" class="swap-btn" aria-label="Swap Start and End">&#8645;</button>
+              <button id="btn-swap" type="button" class="swap-btn" aria-label="Swap Start and End">&#8645; Swap Dates &amp; Times</button>
             </div>
 
-            <!-- END -->
+            <!-- END CARD -->
             <div class="dt-card">
               <div class="dt-head">
                 <span class="dt-label"><span class="dot dot-amber"></span>END</span>
-                <div class="quick-pills">
-                  <button type="button" class="q-pill" data-t="end" data-q="now">Now</button>
-                  <button type="button" class="q-pill" data-t="end" data-q="-1d">-1d</button>
-                  <button type="button" class="q-pill" data-t="end" data-q="today">Today</button>
-                  <button type="button" class="q-pill" data-t="end" data-q="+1d">+1d</button>
-                </div>
               </div>
               <div class="dt-grid">
-                <input id="in-e-date" type="date" class="dark-input" aria-label="End date" />
-                <div class="time-wrap">
-                  <input id="in-e-time" type="text" inputmode="numeric" maxlength="5" placeholder="HHMM" class="dark-input" aria-label="End time" />
+                <div class="date-picker-box" id="box-e-date">
+                  <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="3"/>
+                    <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/>
+                  </svg>
+                  <div class="date-text-stack">
+                    <span id="lbl-e-date" class="date-main-line">Pick date</span>
+                    <span id="lbl-e-year" class="date-year-tag">2026</span>
+                  </div>
+                  <input id="in-e-date" type="date" class="native-date-overlay" aria-label="End date" />
+                </div>
+                <div class="time-picker-box" id="box-e-time">
+                  <input id="in-e-time" type="text" inputmode="numeric" maxlength="5" placeholder="HHMM" class="time-text-input" aria-label="End time" />
                   <span class="clock-trigger" title="Pick time">
-                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/>
                     </svg>
                     <input id="pk-e-time" type="time" aria-label="End time picker" />
                   </span>
                 </div>
               </div>
+              <div class="quick-pills">
+                <button type="button" class="q-pill" data-t="end" data-q="now">Now</button>
+                <button type="button" class="q-pill" data-t="end" data-q="today">Today</button>
+                <button type="button" class="q-pill" data-t="end" data-q="+1d">+1d</button>
+                <button type="button" class="q-pill yr-jump" data-t="end" data-q="+1y">+1y</button>
+              </div>
             </div>
 
             <!-- SMART OVERNIGHT HELPER -->
             <div id="overnight-bar" class="overnight-bar hidden">
-              <span>End time is earlier than Start on the same day</span>
-              <button id="btn-overnight" type="button" class="overnight-btn">Set End to Next Day (+1d)</button>
+              <span>End time is earlier than Start time.</span>
+              <button id="btn-overnight" type="button" class="chip-btn amber">Next Day (+1d)</button>
             </div>
           </div>
         </section>
       </div>
 
       <!-- DESKTOP HISTORY TAPE -->
-      <aside id="hist-desktop-panel" class="history-panel" aria-label="History Tape">
+      <aside class="hist-panel-desktop" aria-label="History Tape">
         <div class="panel-head">
-          <h2 class="panel-title">History Tape</h2>
-          <button id="btn-clear-d" type="button" class="btn-sm hidden">Clear</button>
+          <span class="panel-title">History Tape</span>
+          <button id="btn-clear-d" type="button" class="btn-sm">Clear</button>
         </div>
         <div id="hist-list-d" class="hist-list"></div>
       </aside>
@@ -1090,175 +1351,381 @@
   </div>
 
   <!-- SLIDE-OVER MENU DRAWER -->
-  <div id="drawer-ov" class="drawer-overlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <div id="menu-ov" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Menu">
     <nav class="drawer">
       <div class="drawer-head">
         <div>
-          <strong style="font-size:1rem;">Time Calc</strong>
-          <div style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);">v1.9 Offline PWA</div>
+          <strong style="font-size:1.05rem;">Time Calc</strong>
+          <div style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);">Offline iOS PWA</div>
         </div>
-        <button id="btn-close-menu" type="button" class="btn-sm">&times;</button>
+        <button id="btn-close-menu" type="button" class="btn-close-lg" aria-label="Close Menu">&times;</button>
       </div>
 
       <button id="nav-calc" type="button" class="nav-item active">
-        <span>Time Calculator<span class="nav-sub">HHMM math &amp; decimal HR</span></span>
+        <span>
+          Time Calculator
+          <span class="nav-sub">HHMM math, Next Day &amp; . HR converter</span>
+        </span>
       </button>
+
       <button id="nav-between" type="button" class="nav-item">
-        <span>Time Between<span class="nav-sub">Two dates &amp; times</span></span>
+        <span>
+          Time Between
+          <span class="nav-sub">Duration across two dates &amp; years</span>
+        </span>
       </button>
+
       <div class="nav-div"></div>
+
       <button id="nav-hist" type="button" class="nav-item">
-        <span>History Tape<span class="nav-sub">Saved CALC &amp; SPAN entries</span></span>
-        <span id="nav-hist-cnt" class="btn-sm" style="pointer-events:none;">0</span>
+        <span>
+          History Tape
+          <span class="nav-sub">Tap any result to reuse it</span>
+        </span>
+        <span id="nav-hist-cnt" class="pill-badge pill-amber">0</span>
       </button>
+
       <button id="nav-status" type="button" class="nav-item">
-        <span>App Status &amp; Updates<span class="nav-sub">Offline cache &amp; hosting pack</span></span>
+        <span>
+          App Status &amp; Updates
+          <span class="nav-sub">Offline diagnostics &amp; hosting pack</span>
+        </span>
         <span id="nav-upd-dot" class="dot dot-cyan hidden"></span>
       </button>
+
+      <div class="drawer-footer">
+        <span>Time Calc</span>
+        <span>v2.1</span>
+      </div>
     </nav>
   </div>
 
   <!-- MOBILE HISTORY SHEET -->
-  <div id="hist-ov" class="overlay hidden" role="dialog" aria-modal="true" aria-label="History">
+  <div id="hist-ov" class="overlay overlay-bottom hidden" role="dialog" aria-modal="true" aria-label="History">
     <div class="sheet">
       <div class="panel-head">
-        <h2 class="panel-title">History Tape</h2>
-        <div style="display:flex;gap:6px;">
-          <button id="btn-clear-m" type="button" class="btn-sm hidden">Clear</button>
-          <button id="btn-close-hist" type="button" class="btn-sm">Done</button>
+        <span class="panel-title">History Tape</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="btn-clear-m" type="button" class="btn-sm">Clear</button>
+          <button id="btn-close-hist" type="button" class="btn-close-lg" aria-label="Close History">&times;</button>
         </div>
       </div>
       <div id="hist-list-m" class="hist-list"></div>
     </div>
   </div>
 
-  <!-- APP STATUS & UPDATES MODAL -->
-  <div id="status-ov" class="overlay hidden" role="dialog" aria-modal="true" aria-label="App Status and Updates">
-    <div class="sheet">
-      <div class="panel-head">
-        <h2 class="panel-title">App Status &amp; Updates</h2>
-        <button id="btn-close-status" type="button" class="btn-sm">Done</button>
+  <!-- APP STATUS, UPDATES & OFFLINE SETUP MODAL -->
+  <div id="status-ov" class="overlay overlay-center hidden" role="dialog" aria-modal="true" aria-label="App Status and Updates">
+    <div class="modal-card">
+      <div class="panel-head" style="margin-bottom:0;">
+        <span class="panel-title">App Status &amp; Updates</span>
+        <button id="btn-close-status" type="button" class="btn-close-lg" aria-label="Close Status">&times;</button>
       </div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button id="btn-check-upd" type="button" class="btn-cyan" style="flex:1;">Check for Update</button>
-        <button id="btn-force-cache" type="button" class="btn-sm" style="padding:8px 12px;">Force Refresh Cache</button>
+        <button id="btn-check-upd" type="button" class="btn-cyan" style="flex:1;min-height:44px;">Check for Update</button>
+        <button id="btn-force-cache" type="button" class="btn-sm" style="min-height:44px;padding:8px 14px;">Force Refresh Cache</button>
       </div>
-      <div id="upd-msg" style="font-size:0.76rem;color:var(--muted);">Running v1.9. Tap Check for Update anytime.</div>
+      <div id="upd-msg" style="font-size:0.78rem;color:var(--muted);">Running v2.1. Tap Check for Update anytime.</div>
 
       <div class="diag-grid">
-        <div class="diag-box"><div class="diag-lbl">App Version</div><div class="diag-val" style="color:var(--cyan);">v1.9</div></div>
+        <div class="diag-box"><div class="diag-lbl">App Version</div><div class="diag-val" style="color:var(--cyan);">v2.1</div></div>
         <div class="diag-box"><div class="diag-lbl">Network</div><div id="diag-net" class="diag-val">Online</div></div>
         <div class="diag-box"><div class="diag-lbl">SW Cache</div><div id="diag-sw" class="diag-val">Checking...</div></div>
         <div class="diag-box"><div class="diag-lbl">LocalStorage</div><div id="diag-ls" class="diag-val">Ready</div></div>
       </div>
 
       <div class="pack-box">
-        <strong style="font-size:0.82rem;">Offline Hosting Pack (v1.9)</strong>
+        <strong style="font-size:0.84rem;">Offline Hosting Pack (v2.1)</strong>
+        <div style="font-size:0.74rem;color:var(--muted);line-height:1.45;">
+          Host <code>index.html</code> alongside these two files on GitHub Pages or Netlify, open in Safari, then tap <strong>Share &rarr; Add to Home Screen</strong>.
+        </div>
         <div class="pack-row">
-          <span>sw.js</span>
+          <span style="font-family:var(--mono);font-size:0.78rem;">sw.js</span>
           <div class="pack-btns">
-            <button type="button" class="btn-sm" data-pack="sw" data-act="copy">Copy</button>
-            <button type="button" class="btn-sm" data-pack="sw" data-act="dl">Download</button>
+            <button id="btn-copy-sw" type="button" class="btn-sm">Copy</button>
+            <button id="btn-dl-sw" type="button" class="btn-sm">Download</button>
           </div>
         </div>
         <div class="pack-row">
-          <span>manifest.json</span>
+          <span style="font-family:var(--mono);font-size:0.78rem;">manifest.json</span>
           <div class="pack-btns">
-            <button type="button" class="btn-sm" data-pack="manifest" data-act="copy">Copy</button>
-            <button type="button" class="btn-sm" data-pack="manifest" data-act="dl">Download</button>
+            <button id="btn-copy-mf" type="button" class="btn-sm">Copy</button>
+            <button id="btn-dl-mf" type="button" class="btn-sm">Download</button>
           </div>
         </div>
-      </div>
-
-      <div class="pack-box" style="font-size:0.76rem;color:var(--muted);line-height:1.45;">
-        <strong style="color:var(--text);">Install on iPhone (Safari):</strong>
-        Open your hosted HTTPS link in Safari &rarr; tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong> &rarr; launch once online to cache for Airplane Mode.
       </div>
     </div>
   </div>
 
   <!-- FLOATING UPDATE BANNER -->
-  <div id="upd-banner" class="update-banner hidden">
-    <div style="font-size:0.8rem;">
-      <strong id="upd-banner-title" style="color:var(--cyan);">Update Available</strong>
-      <div style="font-size:0.72rem;color:var(--muted);">Tap to install the latest version</div>
+  <div id="upd-banner" class="update-banner hidden" role="status">
+    <div style="min-width:0;">
+      <div style="font-size:0.84rem;font-weight:700;color:#e0f2fe;">Update Available</div>
+      <div id="upd-banner-sub" style="font-size:0.74rem;color:var(--muted);">A newer version is ready to install.</div>
     </div>
     <button id="btn-upd-now" type="button" class="btn-cyan">Update Now</button>
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="toast hidden">Saved</div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       'use strict';
 
-      var APP_VER = '1.9';
-      var KEY_S = 'tc_v19_state';
-      var KEY_H = 'tc_v19_hist';
+      var APP_VER = '2.1';
+      var KEY_S = 'tc_v21_state';
+      var KEY_H = 'tc_v21_hist';
       var MIN_DAY = 1440;
+      var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      var MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
       function $(id) { return document.getElementById(id); }
       function pad2(n) { return (n < 10 ? '0' : '') + n; }
       function dateStr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
       function timeStr(d) { return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
 
-      function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-      function lsSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function lsGet(k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return null; }
+      }
+      function lsSet(k, v) {
+        try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; }
+      }
 
       var toastTimer = null;
       function showToast(msg) {
-        var t = $('toast');
-        t.textContent = msg;
-        t.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { t.classList.add('hidden'); }, 1600);
+        var el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2200);
       }
 
-      function copyStr(text, cb) {
+      function copyStr(text, onDone) {
         try {
           var ta = document.createElement('textarea');
           ta.value = text;
           ta.setAttribute('readonly', '');
           ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
           ta.style.opacity = '0';
           document.body.appendChild(ta);
           ta.select();
-          document.execCommand('copy');
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
           document.body.removeChild(ta);
-          if (cb) cb();
-          return;
-        } catch (e) {}
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () { if (cb) cb(); });
+          if (ok) {
+            if (onDone) onDone();
+            return;
           }
         } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            if (onDone) onDone();
+          }).catch(function () { showToast('Copy failed'); });
+        } else {
+          showToast('Copy unavailable');
+        }
       }
 
-      // STATE
-      var now0 = new Date();
-      var plus1 = new Date(now0.getTime() + 3600000);
+      function downloadFile(name, content, mime) {
+        try {
+          var blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast('Downloading ' + name);
+        } catch (e) {
+          showToast('Download unavailable');
+        }
+      }
+
+      function parseIsoParts(iso) {
+        if (!iso || typeof iso !== 'string') return null;
+        var p = iso.split('-');
+        if (p.length !== 3) return null;
+        var y = parseInt(p[0], 10);
+        var m = parseInt(p[1], 10) - 1;
+        var d = parseInt(p[2], 10);
+        if (isNaN(y) || isNaN(m) || isNaN(d)) return null;
+        return { y: y, m: m, d: d };
+      }
+
+      function fmtDateParts(iso) {
+        var pt = parseIsoParts(iso);
+        if (!pt) return { main: 'Pick date', year: '', shortFull: '' };
+        var dt = new Date(pt.y, pt.m, pt.d);
+        return {
+          main: DAYS[dt.getDay()] + ', ' + pad2(pt.d) + ' ' + MONS[pt.m],
+          year: String(pt.y),
+          shortFull: pad2(pt.d) + ' ' + MONS[pt.m] + ' ' + pt.y
+        };
+      }
+
+      // Exact calendar span (years, months, days, hours, minutes) accounting for leap years & month lengths
+      function calcCalendarSpan(sIso, ps, eIso, pe) {
+        var sp = parseIsoParts(sIso);
+        var ep = parseIsoParts(eIso);
+        if (!sp || !ep) return null;
+        var sMs = Date.UTC(sp.y, sp.m, sp.d, ps.h, ps.m);
+        var eMs = Date.UTC(ep.y, ep.m, ep.d, pe.h, pe.m);
+        var neg = eMs < sMs;
+        var a = neg
+          ? { y: ep.y, m: ep.m, d: ep.d, h: pe.h, mi: pe.m }
+          : { y: sp.y, m: sp.m, d: sp.d, h: ps.h, mi: ps.m };
+        var b = neg
+          ? { y: sp.y, m: sp.m, d: sp.d, h: ps.h, mi: ps.m }
+          : { y: ep.y, m: ep.m, d: ep.d, h: pe.h, mi: pe.m };
+
+        var years = b.y - a.y;
+        var months = b.m - a.m;
+        var days = b.d - a.d;
+        var hrs = b.h - a.h;
+        var mins = b.mi - a.mi;
+
+        if (mins < 0) { mins += 60; hrs -= 1; }
+        if (hrs < 0) { hrs += 24; days -= 1; }
+        if (days < 0) {
+          var prevMonthDays = new Date(Date.UTC(b.y, b.m, 0)).getUTCDate();
+          days += prevMonthDays;
+          months -= 1;
+        }
+        if (months < 0) { months += 12; years -= 1; }
+        if (years < 0) years = 0;
+
+        return { neg: neg, years: years, months: months, days: days, hrs: hrs, mins: mins };
+      }
+
+      function fmtCalSpanText(cs) {
+        if (!cs) return '';
+        var yLbl = cs.years === 1 ? '1 yr' : cs.years + ' yrs';
+        var mLbl = cs.months === 1 ? '1 mo' : cs.months + ' mos';
+        var dLbl = cs.days === 1 ? '1 day' : cs.days + ' days';
+        return (cs.neg ? '-' : '') + yLbl + ', ' + mLbl + ', ' + dLbl;
+      }
+
+      // Parse HHMM or HH:MM (24-hour clock) for Time Between
+      function parse24h(raw) {
+        if (typeof raw !== 'string') return null;
+        var s = raw.trim();
+        if (!s) return null;
+        var h = 0;
+        var m = 0;
+        if (s.indexOf(':') !== -1) {
+          var pts = s.split(':');
+          if (pts.length !== 2 || pts[0] === '' || pts[1] === '') return null;
+          h = parseInt(pts[0], 10);
+          m = parseInt(pts[1], 10);
+        } else {
+          var d = s.replace(/\D/g, '');
+          if (d.length === 0 || d.length > 4) return null;
+          if (d.length <= 2) {
+            h = parseInt(d, 10);
+            m = 0;
+          } else {
+            h = parseInt(d.slice(0, -2), 10);
+            m = parseInt(d.slice(-2), 10);
+          }
+        }
+        if (isNaN(h) || isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return null;
+        return { h: h, m: m, str: pad2(h) + ':' + pad2(m) };
+      }
+
+      // Format total integer minutes with optional 24h Next Day wrap
+      function fmtMin(totalMin, use24h, compact) {
+        var n = Math.round(totalMin);
+        var badge = '';
+        var bType = 'emerald';
+        var dispMin = n;
+
+        if (use24h) {
+          var dayShift = Math.floor(n / MIN_DAY);
+          dispMin = ((n % MIN_DAY) + MIN_DAY) % MIN_DAY;
+          if (dayShift === 1) { badge = 'Next day'; bType = 'emerald'; }
+          else if (dayShift > 1) { badge = '+' + dayShift + ' days'; bType = 'emerald'; }
+          else if (dayShift === -1) { badge = 'Prev day'; bType = 'amber'; }
+          else if (dayShift < -1) { badge = dayShift + ' days'; bType = 'amber'; }
+        }
+
+        var neg = dispMin < 0;
+        var abs = Math.abs(dispMin);
+        var h = Math.floor(abs / 60);
+        var m = abs % 60;
+        var hStr = pad2(h);
+        var mStr = pad2(m);
+        var text = (neg ? '-' : '') + (compact ? (hStr + mStr) : (hStr + ':' + mStr));
+
+        return { text: text, badge: badge, bType: bType, dispMin: dispMin };
+      }
+
+      // Parse calculator raw entry (either HHMM digits or decimal hours like 1.2)
+      function parseCalcBuf(buf, isDec) {
+        if (!buf) return 0;
+        if (isDec) {
+          var num = parseFloat(buf);
+          if (!isFinite(num)) return 0;
+          return Math.round(num * 60);
+        }
+        var d = buf.replace(/\D/g, '');
+        if (!d) return 0;
+        if (d.length <= 2) return parseInt(d, 10);
+        var hrs = parseInt(d.slice(0, -2), 10);
+        var mins = parseInt(d.slice(-2), 10);
+        return hrs * 60 + mins;
+      }
+
+      function fmtBufPreview(buf, isDec, compact) {
+        if (!buf) return compact ? '0000' : '00:00';
+        if (isDec) return buf + ' hr';
+        var d = buf.replace(/\D/g, '');
+        if (!d) return compact ? '0000' : '00:00';
+        var padded = d.length < 4 ? ('0000' + d).slice(-4) : d;
+        var hPart = padded.slice(0, -2);
+        var mPart = padded.slice(-2);
+        return compact ? (hPart + mPart) : (hPart + ':' + mPart);
+      }
+
+      // DEFAULT STATE
+      var nowInit = new Date();
+      var plus1Init = new Date(nowInit.getTime() + 3600000);
       var st = {
         view: 'calc',
-        input: '',
-        acc: null,
-        op: null,
-        val: 0,
-        expr: 'Enter HHMM or decimal HR',
-        evaled: false,
         use24h: true,
         compact: false,
-        btw: { sDate: dateStr(now0), sTime: timeStr(now0), eDate: dateStr(plus1), eTime: timeStr(plus1), diff: 60, valid: true },
-        hist: [],
-        remoteVer: null,
-        swReady: false
+        val: 0,
+        acc: null,
+        op: null,
+        buf: '',
+        isDec: false,
+        justEq: false,
+        lastExpr: '',
+        btw: {
+          sDate: dateStr(nowInit),
+          sTime: timeStr(nowInit),
+          eDate: dateStr(plus1Init),
+          eTime: timeStr(plus1Init),
+          diff: 60,
+          valid: true
+        },
+        hist: []
       };
 
-      // Hydrate
+      // Hydrate from localStorage
       try {
-        var rs = lsGet(KEY_S);
+        var rs = lsGet(KEY_S) || lsGet('tc_v20_state') || lsGet('tc_v19_state');
         if (rs) {
           var p = JSON.parse(rs);
           if (p.view === 'calc' || p.view === 'between') st.view = p.view;
@@ -1272,7 +1739,7 @@
             if (p.btw.eTime) st.btw.eTime = p.btw.eTime;
           }
         }
-        var rh = lsGet(KEY_H);
+        var rh = lsGet(KEY_H) || lsGet('tc_v20_hist') || lsGet('tc_v19_hist');
         if (rh) {
           var arr = JSON.parse(rh);
           if (Array.isArray(arr)) st.hist = arr.slice(0, 50);
@@ -1281,150 +1748,149 @@
 
       function saveState() {
         lsSet(KEY_S, JSON.stringify({
-          view: st.view, use24h: st.use24h, compact: st.compact, val: st.val,
-          btw: { sDate: st.btw.sDate, sTime: st.btw.sTime, eDate: st.btw.eDate, eTime: st.btw.eTime }
+          view: st.view,
+          use24h: st.use24h,
+          compact: st.compact,
+          val: st.val,
+          btw: {
+            sDate: st.btw.sDate,
+            sTime: st.btw.sTime,
+            eDate: st.btw.eDate,
+            eTime: st.btw.eTime
+          }
         }));
       }
-      function saveHist() { lsSet(KEY_H, JSON.stringify(st.hist)); }
 
-      // TIME MATH
-      function parseInputToMin(raw) {
-        if (!raw) return 0;
-        if (raw.indexOf('.') !== -1) {
-          var num = parseFloat(raw);
-          return isNaN(num) ? 0 : Math.round(num * 60);
-        }
-        var digits = raw.replace(/\D/g, '');
-        if (!digits) return 0;
-        var mins = digits.length <= 2 ? parseInt(digits, 10) : parseInt(digits.slice(-2), 10);
-        var hrs = digits.length <= 2 ? 0 : parseInt(digits.slice(0, -2), 10);
-        return hrs * 60 + mins;
+      function saveHist() {
+        lsSet(KEY_H, JSON.stringify(st.hist.slice(0, 50)));
       }
 
-      function fmtMin(total, use24h, compact) {
-        var sep = compact ? '' : ':';
-        if (use24h) {
-          var dayShift = Math.floor(total / MIN_DAY);
-          var mod = ((total % MIN_DAY) + MIN_DAY) % MIN_DAY;
-          var h = Math.floor(mod / 60);
-          var m = mod % 60;
-          var badge = '';
-          var bType = '';
-          if (dayShift === 1) { badge = 'Next day'; bType = 'emerald'; }
-          else if (dayShift > 1) { badge = '+' + dayShift + ' days'; bType = 'emerald'; }
-          else if (dayShift === -1) { badge = 'Prev day'; bType = 'rose'; }
-          else if (dayShift < -1) { badge = dayShift + ' days'; bType = 'rose'; }
-          return { text: pad2(h) + sep + pad2(m), badge: badge, bType: bType };
-        }
-        var neg = total < 0;
-        var abs = Math.abs(total);
-        var h2 = Math.floor(abs / 60);
-        var m2 = abs % 60;
-        return { text: (neg ? '-' : '') + pad2(h2) + sep + pad2(m2), badge: '', bType: '' };
-      }
-
-      function parse24h(raw) {
-        var s = String(raw || '').trim();
-        if (!s) return null;
-        var h, m;
-        if (s.indexOf(':') !== -1) {
-          var parts = s.split(':');
-          if (parts.length !== 2 || !/^\d{1,2}$/.test(parts[0]) || !/^\d{1,2}$/.test(parts[1])) return null;
-          h = parseInt(parts[0], 10); m = parseInt(parts[1], 10);
-        } else {
-          if (!/^\d{1,4}$/.test(s)) return null;
-          if (s.length <= 2) { h = parseInt(s, 10); m = 0; }
-          else { h = parseInt(s.slice(0, -2), 10); m = parseInt(s.slice(-2), 10); }
-        }
-        if (h < 0 || h > 23 || m < 0 || m > 59) return null;
-        return { h: h, m: m, str: pad2(h) + ':' + pad2(m) };
-      }
-
-      function shiftDate(ds, delta) {
-        var p = String(ds || '').split('-');
-        var d = p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : new Date();
-        d.setDate(d.getDate() + delta);
+      function shiftDate(ds, deltaDays, deltaYears) {
+        var pt = parseIsoParts(ds);
+        var d = pt ? new Date(pt.y, pt.m, pt.d) : new Date();
+        if (deltaYears) d.setFullYear(d.getFullYear() + deltaYears);
+        if (deltaDays) d.setDate(d.getDate() + deltaDays);
         return dateStr(d);
       }
 
-      // RENDERING
+      // RENDER FUNCTIONS
       function renderView() {
         var isCalc = st.view === 'calc';
-        $('app-title').textContent = isCalc ? 'Time Calc' : 'Time Between';
-        $('bar-calc').classList.toggle('hidden', !isCalc);
-        $('bar-between').classList.toggle('hidden', isCalc);
         $('view-calc').classList.toggle('hidden', !isCalc);
         $('view-between').classList.toggle('hidden', isCalc);
+        $('brand-title').textContent = isCalc ? 'Time Calc' : 'Time Between';
+        $('btn-24h').classList.toggle('hidden', !isCalc);
+        $('btn-reset-today').classList.toggle('hidden', isCalc);
         $('nav-calc').classList.toggle('active', isCalc);
         $('nav-between').classList.toggle('active', !isCalc);
       }
 
       function renderControls() {
-        $('btn-24h').classList.toggle('is-on', st.use24h);
-        $('btn-24h').setAttribute('aria-checked', String(st.use24h));
-        [$('seg-calc'), $('seg-between')].forEach(function (seg) {
-          seg.classList.toggle('is-compact', st.compact);
-          var btns = seg.querySelectorAll('.seg-btn');
-          btns[0].classList.toggle('is-active', !st.compact);
-          btns[1].classList.toggle('is-active', st.compact);
-        });
+        var sw = $('btn-24h');
+        sw.classList.toggle('is-on', st.use24h);
+        sw.setAttribute('aria-checked', st.use24h ? 'true' : 'false');
+
+        $('seg-fmt').classList.toggle('is-compact', st.compact);
+        $('btn-fmt-colon').classList.toggle('is-active', !st.compact);
+        $('btn-fmt-compact').classList.toggle('is-active', st.compact);
       }
 
       function renderCalc() {
-        var readout = $('calc-readout');
-        var badge = $('calc-badge');
-        var curMin = st.input ? parseInputToMin(st.input) : st.val;
+        var ro = $('calc-readout');
+        var ex = $('calc-expr');
+        var bg = $('calc-badge');
+        var activeMin = st.buf !== '' ? parseCalcBuf(st.buf, st.isDec) : st.val;
 
-        $('calc-expr').textContent = st.expr || 'Enter HHMM or decimal HR';
+        if (st.buf !== '') {
+          var prevText = fmtBufPreview(st.buf, st.isDec, st.compact);
+          ro.textContent = prevText;
+          ro.classList.toggle('is-long', prevText.length >= 8);
 
-        if (st.input && st.input.indexOf('.') !== -1) {
-          readout.textContent = st.input + ' hr';
-          var conv = fmtMin(curMin, false, st.compact);
-          badge.textContent = '= ' + conv.text;
-          badge.className = 'pill-badge pill-cyan';
-        } else if (st.input) {
-          var fRaw = fmtMin(curMin, false, st.compact);
-          readout.textContent = fRaw.text;
-          badge.className = 'pill-badge hidden';
-        } else {
-          var fVal = fmtMin(st.val, st.use24h, st.compact);
-          readout.textContent = fVal.text;
-          if (fVal.badge) {
-            badge.textContent = fVal.badge;
-            badge.className = 'pill-badge pill-' + fVal.bType;
+          if (st.acc !== null && st.op) {
+            var accTxt = fmtMin(st.acc, false, st.compact).text;
+            ex.textContent = accTxt + ' ' + (st.op === '-' ? '−' : '+') + ' ' + prevText;
           } else {
-            badge.className = 'pill-badge hidden';
+            ex.textContent = st.isDec ? 'Decimal hours input' : 'HHMM input';
+          }
+
+          if (st.isDec) {
+            var conv = fmtMin(activeMin, false, st.compact).text;
+            bg.className = 'pill-badge pill-cyan';
+            bg.textContent = '= ' + conv;
+            bg.classList.remove('hidden');
+          } else {
+            bg.classList.add('hidden');
+          }
+        } else {
+          var f = fmtMin(st.val, st.use24h, st.compact);
+          ro.textContent = f.text;
+          ro.classList.toggle('is-long', f.text.length >= 8);
+
+          if (st.acc !== null && st.op) {
+            ex.textContent = fmtMin(st.acc, false, st.compact).text + ' ' + (st.op === '-' ? '−' : '+');
+          } else if (st.lastExpr) {
+            ex.textContent = st.lastExpr;
+          } else {
+            ex.textContent = 'Enter HHMM or 1.2 hr';
+          }
+
+          if (f.badge) {
+            bg.className = 'pill-badge pill-' + f.bType;
+            bg.textContent = f.badge;
+            bg.classList.remove('hidden');
+          } else {
+            bg.classList.add('hidden');
           }
         }
 
-        $('calc-dec').textContent = (curMin / 60).toFixed(2) + ' hr';
-        $('calc-min').textContent = curMin + ' min';
+        $('calc-dec').textContent = (activeMin / 60).toFixed(2) + ' hr';
+        $('calc-min').textContent = activeMin + ' min';
+      }
+
+      function updateDateLabel(lblEl, yrEl, iso, diffYear) {
+        var fp = fmtDateParts(iso);
+        lblEl.textContent = fp.main;
+        lblEl.classList.toggle('is-empty', !fp.year);
+        yrEl.textContent = fp.year || '----';
+        yrEl.classList.toggle('is-diff-year', Boolean(diffYear && fp.year));
       }
 
       function syncBetweenInputs() {
+        var sp = parseIsoParts(st.btw.sDate);
+        var ep = parseIsoParts(st.btw.eDate);
+        var diffYr = Boolean(sp && ep && sp.y !== ep.y);
+
         $('in-s-date').value = st.btw.sDate;
+        updateDateLabel($('lbl-s-date'), $('lbl-s-year'), st.btw.sDate, diffYr);
         $('in-s-time').value = st.btw.sTime;
         var ps = parse24h(st.btw.sTime);
         if (ps) $('pk-s-time').value = ps.str;
 
         $('in-e-date').value = st.btw.eDate;
+        updateDateLabel($('lbl-e-date'), $('lbl-e-year'), st.btw.eDate, diffYr);
         $('in-e-time').value = st.btw.eTime;
         var pe = parse24h(st.btw.eTime);
         if (pe) $('pk-e-time').value = pe.str;
       }
 
       function renderBetween() {
-        var sd = String(st.btw.sDate || '').split('-');
-        var ed = String(st.btw.eDate || '').split('-');
+        var sd = parseIsoParts(st.btw.sDate);
+        var ed = parseIsoParts(st.btw.eDate);
         var ps = parse24h(st.btw.sTime);
         var pe = parse24h(st.btw.eTime);
 
-        $('in-s-time').classList.toggle('invalid', !ps);
-        $('in-e-time').classList.toggle('invalid', !pe);
+        var diffYr = Boolean(sd && ed && sd.y !== ed.y);
+        updateDateLabel($('lbl-s-date'), $('lbl-s-year'), st.btw.sDate, diffYr);
+        updateDateLabel($('lbl-e-date'), $('lbl-e-year'), st.btw.eDate, diffYr);
 
-        if (sd.length !== 3 || ed.length !== 3 || !ps || !pe) {
+        $('box-s-time').classList.toggle('invalid', !ps);
+        $('box-e-time').classList.toggle('invalid', !pe);
+
+        if (!sd || !ed || !ps || !pe) {
           st.btw.valid = false;
           $('btw-readout').textContent = '--:--';
+          $('btw-readout').classList.remove('is-long');
+          $('btw-year-banner').classList.add('hidden');
           $('btw-badge').className = 'pill-badge pill-rose';
           $('btw-badge').textContent = 'Check input';
           $('overnight-bar').classList.add('hidden');
@@ -1432,29 +1898,55 @@
         }
 
         st.btw.valid = true;
-        var sMs = Date.UTC(+sd[0], +sd[1] - 1, +sd[2], ps.h, ps.m);
-        var eMs = Date.UTC(+ed[0], +ed[1] - 1, +ed[2], pe.h, pe.m);
+        var sMs = Date.UTC(sd.y, sd.m, sd.d, ps.h, ps.m);
+        var eMs = Date.UTC(ed.y, ed.m, ed.d, pe.h, pe.m);
         var diff = Math.round((eMs - sMs) / 60000);
         st.btw.diff = diff;
 
         var f = fmtMin(diff, false, st.compact);
-        $('btw-readout').textContent = f.text;
-        $('btw-expr').textContent = st.btw.sDate + ' ' + ps.str + ' → ' + st.btw.eDate + ' ' + pe.str;
+        var ro = $('btw-readout');
+        ro.textContent = f.text;
+        ro.classList.toggle('is-long', f.text.length >= 8);
+
+        var sPretty = fmtDateParts(st.btw.sDate).shortFull;
+        var ePretty = fmtDateParts(st.btw.eDate).shortFull;
+        $('btw-expr').textContent = sPretty + ' ' + ps.str + ' → ' + ePretty + ' ' + pe.str;
 
         var abs = Math.abs(diff);
         var days = Math.floor(abs / MIN_DAY);
         var rem = abs % MIN_DAY;
         var hrs = Math.floor(rem / 60);
         var mins = rem % 60;
+        var cs = calcCalendarSpan(st.btw.sDate, ps, st.btw.eDate, pe);
+        var isMultiYear = Boolean(cs && (cs.years >= 1 || days >= 365));
 
         $('btw-dec').textContent = (diff / 60).toFixed(2) + ' hr';
         $('btw-min').textContent = diff + ' min';
         $('btw-span').textContent = (diff < 0 ? '-' : '') + days + 'd ' + hrs + 'h ' + mins + 'm';
 
+        if (isMultiYear && cs) {
+          var decYrs = (diff / (365.2425 * MIN_DAY)).toFixed(2) + ' yrs';
+          $('btw-yrs').textContent = decYrs;
+          $('btw-yrs').classList.remove('hidden');
+          $('btw-yrs-sep').classList.remove('hidden');
+          $('btw-year-main').textContent = fmtCalSpanText(cs);
+          $('btw-year-sub').textContent = pad2(cs.hrs) + 'h ' + pad2(cs.mins) + 'm';
+          $('btw-year-banner').classList.remove('hidden');
+        } else {
+          $('btw-yrs').classList.add('hidden');
+          $('btw-yrs-sep').classList.add('hidden');
+          $('btw-year-banner').classList.add('hidden');
+        }
+
         var b = $('btw-badge');
         if (diff < 0) {
           b.className = 'pill-badge pill-amber';
           b.textContent = 'End before Start';
+        } else if (isMultiYear && cs) {
+          b.className = 'pill-badge pill-cyan';
+          b.textContent = cs.years >= 1
+            ? (cs.years === 1 ? '1+ year span' : cs.years + '+ years span')
+            : '365+ days';
         } else if (diff >= MIN_DAY) {
           b.className = 'pill-badge pill-cyan';
           b.textContent = days + (days === 1 ? ' day, ' : ' days, ') + hrs + ' hr ' + mins + ' min';
@@ -1469,17 +1961,12 @@
         $('overnight-bar').classList.toggle('hidden', !(st.btw.sDate === st.btw.eDate && diff < 0));
       }
 
-      function esc(s) {
-        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      }
-
       function renderHist() {
         var n = st.hist.length;
         $('nav-hist-cnt').textContent = String(n);
-        $('hist-badge').textContent = n > 99 ? '99+' : String(n);
-        $('hist-badge').classList.toggle('hidden', n === 0);
-        $('btn-clear-d').classList.toggle('hidden', n === 0);
-        $('btn-clear-m').classList.toggle('hidden', n === 0);
+        var hb = $('hist-badge');
+        hb.textContent = n > 99 ? '99+' : String(n);
+        hb.classList.toggle('hidden', n === 0);
 
         var html = '';
         if (n === 0) {
@@ -1488,13 +1975,18 @@
             '<button type="button" class="chip-btn" data-demo="add">Try 0305 + 0055</button>' +
             '<button type="button" class="chip-btn amber" data-demo="next">Try 2200 + 0400</button>' +
             '<button type="button" class="chip-btn" data-demo="dec">Try 1.2 hr</button>' +
+            '<button type="button" class="chip-btn" data-demo="year">Try 1+ yr span</button>' +
             '</div></div>';
         } else {
           html = st.hist.map(function (it, i) {
             var isSpan = it.kind === 'span';
             var f = fmtMin(it.min, isSpan ? false : st.use24h, st.compact);
-            var bHtml = f.badge ? '<span class="pill-badge pill-' + f.bType + '">' + esc(f.badge) + '</span>' : '';
-            var tHtml = isSpan ? '<span class="hist-tag tag-span">SPAN</span>' : '<span class="hist-tag tag-calc">CALC</span>';
+            var bHtml = it.meta
+              ? '<span class="pill-badge pill-cyan">' + esc(it.meta) + '</span>'
+              : (f.badge ? '<span class="pill-badge pill-' + f.bType + '">' + esc(f.badge) + '</span>' : '');
+            var tHtml = isSpan
+              ? '<span class="hist-tag tag-span">SPAN</span>'
+              : '<span class="hist-tag tag-calc">CALC</span>';
             return '<button type="button" class="hist-item" data-hi="' + i + '">' +
               '<span class="hist-top"><span>' + esc(it.expr) + '</span>' + tHtml + '</span>' +
               '<span class="hist-val-row"><span>' + esc(f.text) + '</span>' + bHtml + '</span></button>';
@@ -1512,158 +2004,216 @@
         renderHist();
       }
 
-      function addHist(expr, min, kind) {
-        st.hist.unshift({ expr: expr, min: min, kind: kind || 'calc' });
+      function addHist(expr, min, kind, meta) {
+        st.hist.unshift({ expr: expr, min: min, kind: kind || 'calc', meta: meta || '' });
         if (st.hist.length > 50) st.hist.length = 50;
         saveHist();
         renderHist();
       }
 
-      // CALCULATOR ACTIONS
+      // CALCULATOR ENGINE
       function inputDigit(d) {
-        if (st.evaled && !st.op) { st.val = 0; st.expr = ''; st.evaled = false; }
-        if (st.input.length + d.length > 7) return;
-        st.input += d;
+        if (st.justEq && !st.op) {
+          st.val = 0;
+          st.lastExpr = '';
+          st.justEq = false;
+        }
+        if (st.isDec) {
+          if (st.buf.length >= 8) return;
+          st.buf += d;
+        } else {
+          if (st.buf.length + d.length > 7) return;
+          st.buf += d;
+        }
         renderCalc();
       }
 
       function inputDot() {
-        if (st.evaled && !st.op) { st.val = 0; st.expr = ''; st.evaled = false; }
-        if (st.input.indexOf('.') !== -1) return;
-        st.input = st.input ? st.input + '.' : '0.';
+        if (st.justEq && !st.op) {
+          st.val = 0;
+          st.lastExpr = '';
+          st.justEq = false;
+        }
+        if (st.isDec) return;
+        st.isDec = true;
+        st.buf = st.buf === '' ? '0.' : (st.buf + '.');
+        renderCalc();
+      }
+
+      function actCE() {
+        st.buf = '';
+        st.isDec = false;
+        if (!st.op) {
+          st.val = 0;
+          st.lastExpr = '';
+        }
+        saveState();
+        renderCalc();
+      }
+
+      function actAC() {
+        st.val = 0;
+        st.acc = null;
+        st.op = null;
+        st.buf = '';
+        st.isDec = false;
+        st.justEq = false;
+        st.lastExpr = '';
+        saveState();
+        renderCalc();
+      }
+
+      function actBk() {
+        if (st.buf === '') return;
+        st.buf = st.buf.slice(0, -1);
+        if (st.buf.indexOf('.') === -1) st.isDec = false;
         renderCalc();
       }
 
       function applyOp(nextOp) {
-        if (st.input) {
-          var cur = parseInputToMin(st.input);
+        if (st.buf !== '') {
+          var cur = parseCalcBuf(st.buf, st.isDec);
           if (st.acc !== null && st.op) {
-            st.acc = st.op === '+' ? st.acc + cur : st.acc - cur;
+            var prev = st.acc;
+            var res = st.op === '+' ? (prev + cur) : (prev - cur);
+            var rhsLabel = st.isDec ? (st.buf + ' hr') : fmtMin(cur, false, st.compact).text;
+            var expr = fmtMin(prev, false, st.compact).text + ' ' + (st.op === '-' ? '−' : '+') + ' ' + rhsLabel;
+            addHist(expr, res, 'calc');
+            st.acc = res;
+            st.val = res;
+            st.lastExpr = expr;
           } else {
             st.acc = cur;
+            st.val = cur;
           }
-          st.val = st.acc;
-          st.input = '';
+          st.buf = '';
+          st.isDec = false;
         } else if (st.acc === null) {
           st.acc = st.val;
         }
         st.op = nextOp;
-        st.evaled = false;
-        st.expr = fmtMin(st.acc, false, st.compact).text + ' ' + (nextOp === '+' ? '+' : '−');
+        st.justEq = false;
         saveState();
         renderCalc();
       }
 
       function evaluate() {
-        if (st.op && st.acc !== null) {
-          var rhsStr = st.input;
-          var rhs = rhsStr ? parseInputToMin(rhsStr) : st.val;
-          var res = st.op === '+' ? st.acc + rhs : st.acc - rhs;
-          var lhsLabel = fmtMin(st.acc, false, st.compact).text;
-          var rhsLabel = (rhsStr && rhsStr.indexOf('.') !== -1) ? (rhsStr + ' hr') : fmtMin(rhs, false, st.compact).text;
-          var exp = lhsLabel + ' ' + (st.op === '+' ? '+' : '−') + ' ' + rhsLabel + ' =';
+        if (st.acc !== null && st.op) {
+          var cur = st.buf !== '' ? parseCalcBuf(st.buf, st.isDec) : st.acc;
+          var res = st.op === '+' ? (st.acc + cur) : (st.acc - cur);
+          var rhsLabel = (st.buf !== '' && st.isDec)
+            ? (st.buf + ' hr')
+            : fmtMin(cur, false, st.compact).text;
+          var expr = fmtMin(st.acc, false, st.compact).text + ' ' + (st.op === '-' ? '−' : '+') + ' ' + rhsLabel;
           st.val = res;
+          st.lastExpr = expr;
           st.acc = null;
           st.op = null;
-          st.input = '';
-          st.expr = exp;
-          st.evaled = true;
-          addHist(exp, res, 'calc');
+          st.buf = '';
+          st.isDec = false;
+          st.justEq = true;
+          addHist(expr, res, 'calc');
           saveState();
           renderCalc();
-        } else if (st.input) {
-          var isDec = st.input.indexOf('.') !== -1;
-          var m = parseInputToMin(st.input);
-          var eStr = isDec ? (st.input + ' hr → ' + fmtMin(m, false, st.compact).text) : (fmtMin(m, false, st.compact).text + ' =');
-          st.val = m;
-          st.input = '';
-          st.expr = eStr;
-          st.evaled = true;
-          if (isDec) addHist(eStr, m, 'calc');
+          return;
+        }
+
+        if (st.buf !== '') {
+          var mins = parseCalcBuf(st.buf, st.isDec);
+          if (st.isDec) {
+            var dExpr = st.buf + ' hr → ' + fmtMin(mins, false, st.compact).text;
+            st.val = mins;
+            st.lastExpr = dExpr;
+            addHist(dExpr, mins, 'calc');
+          } else {
+            st.val = mins;
+            st.lastExpr = fmtBufPreview(st.buf, false, st.compact);
+          }
+          st.buf = '';
+          st.isDec = false;
+          st.justEq = true;
           saveState();
           renderCalc();
         }
       }
 
-      function actAC() {
-        st.input = ''; st.acc = null; st.op = null; st.val = 0; st.expr = 'Enter HHMM or decimal HR'; st.evaled = false;
-        saveState(); renderCalc();
-      }
-      function actCE() { st.input = ''; renderCalc(); }
-      function actBS() { if (st.input) { st.input = st.input.slice(0, -1); renderCalc(); } }
-
-      // EVENTS
+      // EVENT BINDINGS: KEYPAD & CONTROLS
       $('keypad').addEventListener('click', function (e) {
-        var b = e.target.closest('button');
-        if (!b) return;
-        if (b.dataset.d) inputDigit(b.dataset.d);
-        else if (b.dataset.op) applyOp(b.dataset.op);
-        else if (b.dataset.act === 'dot') inputDot();
-        else if (b.dataset.act === 'eq') evaluate();
-        else if (b.dataset.act === 'ac') actAC();
-        else if (b.dataset.act === 'ce') actCE();
-        else if (b.dataset.act === 'bs') actBS();
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        if (btn.dataset.d !== undefined) inputDigit(btn.dataset.d);
+        else if (btn.dataset.op) applyOp(btn.dataset.op);
+        else if (btn.dataset.act === 'dot') inputDot();
+        else if (btn.dataset.act === 'ac') actAC();
+        else if (btn.dataset.act === 'ce') actCE();
+        else if (btn.dataset.act === 'bk') actBk();
+        else if (btn.dataset.act === 'eq') evaluate();
       });
 
       $('btn-24h').addEventListener('click', function () {
-        st.use24h = !st.use24h; saveState(); renderControls(); renderCalc(); renderHist();
+        st.use24h = !st.use24h;
+        saveState();
+        renderControls();
+        renderCalc();
+        renderHist();
       });
 
-      [$('seg-calc'), $('seg-between')].forEach(function (seg) {
-        seg.addEventListener('click', function (e) {
-          var b = e.target.closest('[data-fmt]');
-          if (!b) return;
-          st.compact = b.dataset.fmt === 'compact';
-          saveState(); renderAll();
-        });
+      $('btn-fmt-colon').addEventListener('click', function () {
+        st.compact = false;
+        saveState();
+        renderAll();
+      });
+
+      $('btn-fmt-compact').addEventListener('click', function () {
+        st.compact = true;
+        saveState();
+        renderAll();
       });
 
       $('btn-calc-copy').addEventListener('click', function () {
-        var curMin = st.input ? parseInputToMin(st.input) : st.val;
-        var f = fmtMin(curMin, st.input ? false : st.use24h, st.compact);
+        var m = st.buf !== '' ? parseCalcBuf(st.buf, st.isDec) : st.val;
+        var f = fmtMin(m, st.buf === '' && st.use24h, st.compact);
         var txt = f.badge ? (f.text + ' (' + f.badge + ')') : f.text;
         copyStr(txt, function () { showToast('Copied ' + txt); });
       });
 
-      // MENU & MODALS
-      function closeDrawer() { $('drawer-ov').classList.remove('open'); }
-      $('btn-menu').addEventListener('click', function () { $('drawer-ov').classList.add('open'); });
-      $('btn-close-menu').addEventListener('click', closeDrawer);
-      $('drawer-ov').addEventListener('click', function (e) { if (e.target === $('drawer-ov')) closeDrawer(); });
+      // PHYSICAL KEYBOARD SUPPORT (Calculator view)
+      document.addEventListener('keydown', function (e) {
+        if (st.view !== 'calc') return;
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea') return;
+        if (!$('menu-ov').classList.contains('hidden')) return;
+        if (!$('status-ov').classList.contains('hidden')) return;
 
-      $('nav-calc').addEventListener('click', function () { st.view = 'calc'; saveState(); renderView(); closeDrawer(); });
-      $('nav-between').addEventListener('click', function () { st.view = 'between'; saveState(); syncBetweenInputs(); renderView(); renderBetween(); closeDrawer(); });
-      $('nav-hist').addEventListener('click', function () {
-        closeDrawer();
-        if (window.innerWidth >= 860) {
-          $('hist-desktop-panel').classList.add('pulse');
-          setTimeout(function () { $('hist-desktop-panel').classList.remove('pulse'); }, 900);
-        } else {
-          $('hist-ov').classList.remove('hidden');
-        }
+        if (e.key >= '0' && e.key <= '9') { e.preventDefault(); inputDigit(e.key); }
+        else if (e.key === '.') { e.preventDefault(); inputDot(); }
+        else if (e.key === '+' || e.key === '-') { e.preventDefault(); applyOp(e.key); }
+        else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); evaluate(); }
+        else if (e.key === 'Backspace') { e.preventDefault(); actBk(); }
+        else if (e.key === 'Escape') { e.preventDefault(); actAC(); }
+        else if (e.key === 'c' || e.key === 'C') { e.preventDefault(); actCE(); }
       });
-      $('nav-status').addEventListener('click', function () { closeDrawer(); updateDiag(); $('status-ov').classList.remove('hidden'); });
 
-      $('btn-history').addEventListener('click', function () {
-        if (window.innerWidth >= 860) {
-          $('hist-desktop-panel').classList.add('pulse');
-          setTimeout(function () { $('hist-desktop-panel').classList.remove('pulse'); }, 900);
-        } else {
-          $('hist-ov').classList.remove('hidden');
-        }
-      });
-      $('btn-close-hist').addEventListener('click', function () { $('hist-ov').classList.add('hidden'); });
-      $('hist-ov').addEventListener('click', function (e) { if (e.target === $('hist-ov')) $('hist-ov').classList.add('hidden'); });
-
-      $('btn-status').addEventListener('click', function () { updateDiag(); $('status-ov').classList.remove('hidden'); });
-      $('btn-close-status').addEventListener('click', function () { $('status-ov').classList.add('hidden'); });
-      $('status-ov').addEventListener('click', function (e) { if (e.target === $('status-ov')) $('status-ov').classList.add('hidden'); });
-
+      // HISTORY INTERACTIONS
       function onHistClick(e) {
         var demo = e.target.closest('[data-demo]');
         if (demo) {
           var kind = demo.dataset.demo;
-          st.view = 'calc'; actAC();
+          if (kind === 'year') {
+            var n = new Date();
+            st.btw.sDate = dateStr(n);
+            st.btw.sTime = '09:00';
+            st.btw.eDate = shiftDate(st.btw.sDate, 12, 1);
+            st.btw.eTime = '13:30';
+            st.view = 'between';
+            syncBetweenInputs();
+            saveState();
+            renderAll();
+            $('hist-ov').classList.add('hidden');
+            return;
+          }
+          st.view = 'calc';
+          actAC();
           if (kind === 'add') { inputDigit('0305'); applyOp('+'); inputDigit('0055'); evaluate(); }
           else if (kind === 'next') { st.use24h = true; inputDigit('2200'); applyOp('+'); inputDigit('0400'); evaluate(); }
           else if (kind === 'dec') { inputDigit('1'); inputDot(); inputDigit('2'); evaluate(); }
@@ -1671,44 +2221,84 @@
           renderAll();
           return;
         }
-        var it = e.target.closest('[data-hi]');
-        if (it) {
-          var entry = st.hist[parseInt(it.dataset.hi, 10)];
-          if (entry) {
-            st.input = ''; st.acc = null; st.op = null; st.val = entry.min;
-            st.expr = 'Loaded from history'; st.evaled = true; st.view = 'calc';
-            saveState(); renderAll(); $('hist-ov').classList.add('hidden');
-          }
+
+        var item = e.target.closest('[data-hi]');
+        if (!item) return;
+        var idx = parseInt(item.dataset.hi, 10);
+        var entry = st.hist[idx];
+        if (!entry) return;
+        st.view = 'calc';
+        if (st.op) {
+          st.buf = fmtMin(Math.abs(entry.min), false, true).text;
+          st.isDec = false;
+        } else {
+          st.val = entry.min;
+          st.acc = null;
+          st.buf = '';
+          st.isDec = false;
+          st.lastExpr = 'Reused: ' + entry.expr;
+          st.justEq = true;
         }
+        $('hist-ov').classList.add('hidden');
+        saveState();
+        renderAll();
+        showToast('Loaded into Calculator');
       }
+
       $('hist-list-d').addEventListener('click', onHistClick);
       $('hist-list-m').addEventListener('click', onHistClick);
 
-      function clearHist() { st.hist = []; saveHist(); renderHist(); }
+      function clearHist() {
+        st.hist = [];
+        saveHist();
+        renderHist();
+        showToast('History cleared');
+      }
       $('btn-clear-d').addEventListener('click', clearHist);
       $('btn-clear-m').addEventListener('click', clearHist);
 
-      // TIME BETWEEN EVENTS
-      $('in-s-date').addEventListener('change', function () { st.btw.sDate = this.value; saveState(); renderBetween(); });
-      $('in-e-date').addEventListener('change', function () { st.btw.eDate = this.value; saveState(); renderBetween(); });
+      // TIME BETWEEN EVENTS (iOS-safe overlay date & bidirectional HHMM/clock)
+      function bindDateOverlay(inputEl, field) {
+        inputEl.addEventListener('change', function () {
+          st.btw[field] = this.value;
+          saveState();
+          renderBetween();
+        });
+        inputEl.addEventListener('click', function () {
+          try { if (typeof this.showPicker === 'function') this.showPicker(); } catch (e) {}
+        });
+      }
+      bindDateOverlay($('in-s-date'), 'sDate');
+      bindDateOverlay($('in-e-date'), 'eDate');
 
-      $('in-s-time').addEventListener('input', function () { st.btw.sTime = this.value; saveState(); renderBetween(); });
-      $('in-s-time').addEventListener('blur', function () {
-        var p = parse24h(this.value);
-        if (p) { st.btw.sTime = p.str; this.value = p.str; $('pk-s-time').value = p.str; saveState(); renderBetween(); }
-      });
-      $('pk-s-time').addEventListener('change', function () {
-        if (this.value) { st.btw.sTime = this.value; $('in-s-time').value = this.value; saveState(); renderBetween(); }
-      });
-
-      $('in-e-time').addEventListener('input', function () { st.btw.eTime = this.value; saveState(); renderBetween(); });
-      $('in-e-time').addEventListener('blur', function () {
-        var p = parse24h(this.value);
-        if (p) { st.btw.eTime = p.str; this.value = p.str; $('pk-e-time').value = p.str; saveState(); renderBetween(); }
-      });
-      $('pk-e-time').addEventListener('change', function () {
-        if (this.value) { st.btw.eTime = this.value; $('in-e-time').value = this.value; saveState(); renderBetween(); }
-      });
+      function bindTimePair(textEl, pickerEl, field) {
+        textEl.addEventListener('input', function () {
+          st.btw[field] = this.value;
+          var parsed = parse24h(this.value);
+          if (parsed) pickerEl.value = parsed.str;
+          saveState();
+          renderBetween();
+        });
+        textEl.addEventListener('blur', function () {
+          var parsed = parse24h(this.value);
+          if (parsed) {
+            this.value = parsed.str;
+            st.btw[field] = parsed.str;
+            pickerEl.value = parsed.str;
+            saveState();
+            renderBetween();
+          }
+        });
+        pickerEl.addEventListener('change', function () {
+          if (!this.value) return;
+          st.btw[field] = this.value;
+          textEl.value = this.value;
+          saveState();
+          renderBetween();
+        });
+      }
+      bindTimePair($('in-s-time'), $('pk-s-time'), 'sTime');
+      bindTimePair($('in-e-time'), $('pk-e-time'), 'eTime');
 
       $('view-between').addEventListener('click', function (e) {
         var qp = e.target.closest('[data-q]');
@@ -1719,165 +2309,205 @@
         if (tgt === 'start') {
           if (q === 'now') { st.btw.sDate = dateStr(now); st.btw.sTime = timeStr(now); }
           else if (q === 'today') st.btw.sDate = dateStr(now);
-          else if (q === '-1d') st.btw.sDate = shiftDate(st.btw.sDate, -1);
-          else if (q === '+1d') st.btw.sDate = shiftDate(st.btw.sDate, 1);
+          else if (q === '-1d') st.btw.sDate = shiftDate(st.btw.sDate, -1, 0);
+          else if (q === '-1y') st.btw.sDate = shiftDate(st.btw.sDate, 0, -1);
         } else {
           if (q === 'now') { st.btw.eDate = dateStr(now); st.btw.eTime = timeStr(now); }
           else if (q === 'today') st.btw.eDate = dateStr(now);
-          else if (q === '-1d') st.btw.eDate = shiftDate(st.btw.eDate, -1);
-          else if (q === '+1d') st.btw.eDate = shiftDate(st.btw.eDate, 1);
+          else if (q === '+1d') st.btw.eDate = shiftDate(st.btw.eDate, 1, 0);
+          else if (q === '+1y') st.btw.eDate = shiftDate(st.btw.eDate, 0, 1);
         }
-        syncBetweenInputs(); saveState(); renderBetween();
+        syncBetweenInputs();
+        saveState();
+        renderBetween();
       });
 
       $('btn-swap').addEventListener('click', function () {
-        var td = st.btw.sDate, tt = st.btw.sTime;
-        st.btw.sDate = st.btw.eDate; st.btw.sTime = st.btw.eTime;
-        st.btw.eDate = td; st.btw.eTime = tt;
-        syncBetweenInputs(); saveState(); renderBetween();
+        var td = st.btw.sDate;
+        var tt = st.btw.sTime;
+        st.btw.sDate = st.btw.eDate;
+        st.btw.sTime = st.btw.eTime;
+        st.btw.eDate = td;
+        st.btw.eTime = tt;
+        syncBetweenInputs();
+        saveState();
+        renderBetween();
       });
 
       $('btn-overnight').addEventListener('click', function () {
-        st.btw.eDate = shiftDate(st.btw.eDate, 1);
-        syncBetweenInputs(); saveState(); renderBetween();
+        st.btw.eDate = shiftDate(st.btw.eDate, 1, 0);
+        syncBetweenInputs();
+        saveState();
+        renderBetween();
       });
 
       $('btn-reset-today').addEventListener('click', function () {
-        var n = new Date(), p1 = new Date(n.getTime() + 3600000);
-        st.btw.sDate = dateStr(n); st.btw.sTime = timeStr(n);
-        st.btw.eDate = dateStr(p1); st.btw.eTime = timeStr(p1);
-        syncBetweenInputs(); saveState(); renderBetween();
+        var n = new Date();
+        var p1 = new Date(n.getTime() + 3600000);
+        st.btw.sDate = dateStr(n);
+        st.btw.sTime = timeStr(n);
+        st.btw.eDate = dateStr(p1);
+        st.btw.eTime = timeStr(p1);
+        syncBetweenInputs();
+        saveState();
+        renderBetween();
       });
 
       $('btn-btw-copy').addEventListener('click', function () {
         if (!st.btw.valid) return;
-        var txt = fmtMin(st.btw.diff, false, st.compact).text;
-        copyStr(txt, function () { showToast('Copied ' + txt); });
+        var ps = parse24h(st.btw.sTime);
+        var pe = parse24h(st.btw.eTime);
+        var f = fmtMin(st.btw.diff, false, st.compact).text;
+        var cs = calcCalendarSpan(st.btw.sDate, ps, st.btw.eDate, pe);
+        var absDays = Math.floor(Math.abs(st.btw.diff) / MIN_DAY);
+        var txt = f;
+        if (cs && (cs.years >= 1 || absDays >= 365)) {
+          var sP = fmtDateParts(st.btw.sDate).shortFull;
+          var eP = fmtDateParts(st.btw.eDate).shortFull;
+          txt = sP + ' ' + ps.str + ' → ' + eP + ' ' + pe.str + ' = ' + f + ' (' + fmtCalSpanText(cs) + ', ' + cs.hrs + 'h ' + cs.mins + 'm)';
+        }
+        copyStr(txt, function () { showToast('Copied ' + f); });
       });
 
       $('btn-btw-save').addEventListener('click', function () {
         if (!st.btw.valid) return;
-        var ps = parse24h(st.btw.sTime), pe = parse24h(st.btw.eTime);
-        addHist(st.btw.sDate.slice(5) + ' ' + ps.str + ' → ' + st.btw.eDate.slice(5) + ' ' + pe.str, st.btw.diff, 'span');
+        var ps = parse24h(st.btw.sTime);
+        var pe = parse24h(st.btw.eTime);
+        var cs = calcCalendarSpan(st.btw.sDate, ps, st.btw.eDate, pe);
+        var absDays = Math.floor(Math.abs(st.btw.diff) / MIN_DAY);
+        var isMultiYear = Boolean(cs && (cs.years >= 1 || absDays >= 365));
+        var sLabel = isMultiYear ? fmtDateParts(st.btw.sDate).shortFull : st.btw.sDate.slice(5);
+        var eLabel = isMultiYear ? fmtDateParts(st.btw.eDate).shortFull : st.btw.eDate.slice(5);
+        var meta = isMultiYear ? fmtCalSpanText(cs) : '';
+        addHist(sLabel + ' ' + ps.str + ' → ' + eLabel + ' ' + pe.str, st.btw.diff, 'span', meta);
         showToast('Saved to History');
       });
 
       $('btn-btw-send').addEventListener('click', function () {
         if (!st.btw.valid) return;
-        st.input = ''; st.acc = null; st.op = null; st.val = st.btw.diff;
-        st.expr = 'From Time Between'; st.evaled = true; st.view = 'calc';
-        saveState(); renderAll(); showToast('Loaded into Calculator');
+        st.view = 'calc';
+        st.val = st.btw.diff;
+        st.acc = null;
+        st.op = null;
+        st.buf = '';
+        st.isDec = false;
+        st.justEq = true;
+        st.lastExpr = 'From Time Between';
+        saveState();
+        renderAll();
+        showToast('Sent to Calculator');
       });
 
-      // PHYSICAL KEYBOARD
-      document.addEventListener('keydown', function (e) {
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
-        if (e.key === 'Escape') {
-          closeDrawer(); $('hist-ov').classList.add('hidden'); $('status-ov').classList.add('hidden');
-          if (st.view === 'calc') actAC();
-          return;
-        }
-        var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
-        if (tag === 'INPUT' || st.view !== 'calc') return;
-        if (/^[0-9]$/.test(e.key)) { e.preventDefault(); inputDigit(e.key); }
-        else if (e.key === '.') { e.preventDefault(); inputDot(); }
-        else if (e.key === '+' || e.key === '-') { e.preventDefault(); applyOp(e.key); }
-        else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); evaluate(); }
-        else if (e.key === 'Backspace') { e.preventDefault(); actBS(); }
-        else if (e.key === 'c' || e.key === 'C') { e.preventDefault(); actAC(); }
+      // DRAWER, SHEETS & MODALS
+      function closeAllOverlays() {
+        $('menu-ov').classList.add('hidden');
+        $('hist-ov').classList.add('hidden');
+        $('status-ov').classList.add('hidden');
+      }
+
+      $('btn-menu').addEventListener('click', function () { $('menu-ov').classList.remove('hidden'); });
+      $('btn-close-menu').addEventListener('click', function () { $('menu-ov').classList.add('hidden'); });
+      $('menu-ov').addEventListener('click', function (e) { if (e.target === this) this.classList.add('hidden'); });
+
+      $('nav-calc').addEventListener('click', function () {
+        st.view = 'calc';
+        closeAllOverlays();
+        saveState();
+        renderAll();
+      });
+      $('nav-between').addEventListener('click', function () {
+        st.view = 'between';
+        closeAllOverlays();
+        syncBetweenInputs();
+        saveState();
+        renderAll();
+      });
+      $('nav-hist').addEventListener('click', function () {
+        $('menu-ov').classList.add('hidden');
+        $('hist-ov').classList.remove('hidden');
+      });
+      $('nav-status').addEventListener('click', function () {
+        $('menu-ov').classList.add('hidden');
+        openStatusModal();
       });
 
-      // APPLE TOUCH ICON GENERATOR (Canvas)
-      try {
-        var cv = document.createElement('canvas');
-        cv.width = 180; cv.height = 180;
-        var ctx = cv.getContext('2d');
-        if (ctx) {
-          var g = ctx.createLinearGradient(0, 0, 180, 180);
-          g.addColorStop(0, '#1c2233'); g.addColorStop(1, '#090a0f');
-          ctx.fillStyle = g; ctx.fillRect(0, 0, 180, 180);
-          ctx.strokeStyle = '#ff9f0a'; ctx.lineWidth = 10;
-          ctx.beginPath(); ctx.arc(90, 90, 52, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = '#f5f7fa'; ctx.lineWidth = 10; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(90, 90); ctx.lineTo(90, 56); ctx.moveTo(90, 90); ctx.lineTo(118, 106); ctx.stroke();
-          var lnk = document.createElement('link');
-          lnk.rel = 'apple-touch-icon'; lnk.href = cv.toDataURL('image/png');
-          document.head.appendChild(lnk);
-        }
-      } catch (e) {}
+      $('btn-hist-mobile').addEventListener('click', function () { $('hist-ov').classList.remove('hidden'); });
+      $('btn-close-hist').addEventListener('click', function () { $('hist-ov').classList.add('hidden'); });
+      $('hist-ov').addEventListener('click', function (e) { if (e.target === this) this.classList.add('hidden'); });
 
-      // OFFLINE HOSTING PACK
+      function openStatusModal() {
+        updateDiagnostics();
+        $('status-ov').classList.remove('hidden');
+      }
+      $('btn-status').addEventListener('click', openStatusModal);
+      $('btn-close-status').addEventListener('click', function () { $('status-ov').classList.add('hidden'); });
+      $('status-ov').addEventListener('click', function (e) { if (e.target === this) this.classList.add('hidden'); });
+
+      // OFFLINE HOSTING PACK (v2.1)
       var SW_TXT = [
-        "const CACHE_NAME = 'time-calc-v1.9';",
+        "const CACHE_NAME = 'time-calc-v2.1';",
         "const CORE = ['./', './index.html', './manifest.json'];",
-        "self.addEventListener('install', e => {",
-        "  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));",
+        "self.addEventListener('install', (e) => {",
+        "  self.skipWaiting();",
+        "  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE)).catch(() => {}));",
         "});",
-        "self.addEventListener('activate', e => {",
-        "  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));",
+        "self.addEventListener('activate', (e) => {",
+        "  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));",
         "});",
-        "self.addEventListener('fetch', e => {",
+        "self.addEventListener('fetch', (e) => {",
         "  if (e.request.method !== 'GET') return;",
-        "  const isNav = e.request.mode === 'navigate' || (e.request.headers.get('accept') || '').includes('text/html');",
+        "  const url = new URL(e.request.url);",
+        "  const isNav = e.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');",
         "  if (isNav) {",
-        "    e.respondWith(fetch(e.request).then(r => { const cl = r.clone(); caches.open(CACHE_NAME).then(c => c.put('./index.html', cl)); return r; }).catch(() => caches.match('./index.html', { ignoreSearch: true }) || caches.match('./', { ignoreSearch: true })));",
-        "  } else {",
-        "    e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(c => c || fetch(e.request)));",
+        "    e.respondWith(fetch(e.request).then((res) => {",
+        "      const copy = res.clone();",
+        "      caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch(() => {});",
+        "      return res;",
+        "    }).catch(() => caches.match('./index.html', { ignoreSearch: true })));",
+        "    return;",
         "  }",
+        "  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request)));",
         "});"
       ].join('\n');
 
-      var MANIFEST_TXT = [
-        '{',
-        '  "name": "Time Calc",',
-        '  "short_name": "Time Calc",',
-        '  "start_url": "./index.html",',
-        '  "display": "standalone",',
-        '  "background_color": "#090a0f",',
-        '  "theme_color": "#090a0f"',
-        '}'
-      ].join('\n');
+      var MF_TXT = JSON.stringify({
+        name: 'Time Calc',
+        short_name: 'Time Calc',
+        start_url: './index.html',
+        display: 'standalone',
+        background_color: '#090a0f',
+        theme_color: '#090a0f',
+        orientation: 'portrait'
+      }, null, 2);
 
-      $('status-ov').addEventListener('click', function (e) {
-        var b = e.target.closest('[data-pack]');
-        if (!b) return;
-        var isSw = b.dataset.pack === 'sw';
-        var content = isSw ? SW_TXT : MANIFEST_TXT;
-        var fname = isSw ? 'sw.js' : 'manifest.json';
-        if (b.dataset.act === 'copy') {
-          copyStr(content, function () { showToast('Copied ' + fname); });
-        } else {
-          try {
-            var blob = new Blob([content], { type: isSw ? 'application/javascript' : 'application/json' });
-            var a = document.createElement('a');
-            a.href = URL.createObjectURL(blob); a.download = fname;
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
-          } catch (err) {}
-        }
-      });
+      $('btn-copy-sw').addEventListener('click', function () { copyStr(SW_TXT, function () { showToast('Copied sw.js'); }); });
+      $('btn-dl-sw').addEventListener('click', function () { downloadFile('sw.js', SW_TXT, 'application/javascript'); });
+      $('btn-copy-mf').addEventListener('click', function () { copyStr(MF_TXT, function () { showToast('Copied manifest.json'); }); });
+      $('btn-dl-mf').addEventListener('click', function () { downloadFile('manifest.json', MF_TXT, 'application/json'); });
 
-      // DIAGNOSTICS, SW & AUTO-UPDATER
-      function updateDiag() {
-        var on = true;
-        try { on = navigator.onLine !== false; } catch (e) {}
-        $('diag-net').textContent = on ? 'Online' : 'Offline';
-        $('diag-net').style.color = on ? 'var(--emerald)' : 'var(--amber)';
-        $('diag-sw').textContent = st.swReady ? 'Active' : 'Not hosted';
-        $('diag-sw').style.color = st.swReady ? 'var(--emerald)' : 'var(--muted)';
-        $('diag-ls').textContent = lsSet('tc_test', '1') ? 'OK' : 'Restricted';
+      // DIAGNOSTICS, AUTO-UPDATER & SERVICE WORKER
+      var pendingVer = null;
 
-        var pill = $('btn-status'), dot = $('status-dot'), txt = $('status-text');
-        pill.classList.remove('is-update');
-        $('nav-upd-dot').classList.toggle('hidden', !st.remoteVer);
-        if (st.remoteVer) {
-          pill.classList.add('is-update');
+      function updateStatusPill() {
+        var online = navigator.onLine !== false;
+        var pill = $('btn-status');
+        var dot = $('status-dot');
+        var txt = $('status-text');
+
+        if (pendingVer) {
+          pill.classList.add('has-update');
           dot.className = 'dot dot-cyan';
-          txt.textContent = 'Update Ready';
-          $('btn-check-upd').textContent = 'Install Update (v' + st.remoteVer + ')';
-        } else if (!on) {
+          txt.textContent = 'Update v' + pendingVer;
+          $('nav-upd-dot').classList.remove('hidden');
+          return;
+        }
+        pill.classList.remove('has-update');
+        $('nav-upd-dot').classList.add('hidden');
+
+        if (!online) {
           dot.className = 'dot dot-amber';
           txt.textContent = 'Offline Mode';
-        } else if (st.swReady) {
+        } else if (navigator.serviceWorker && navigator.serviceWorker.controller) {
           dot.className = 'dot dot-emerald';
           txt.textContent = 'Offline Ready';
         } else {
@@ -1886,76 +2516,154 @@
         }
       }
 
-      function cmpVer(a, b) {
-        var pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
-        for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
-          var da = pa[i] || 0, db = pb[i] || 0;
-          if (da !== db) return da > db ? 1 : -1;
+      function updateDiagnostics() {
+        $('diag-net').textContent = (navigator.onLine !== false) ? 'Online' : 'Offline';
+        $('diag-ls').textContent = lsSet('tc_probe', '1') ? 'Active' : 'Unavailable';
+        if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+          $('diag-sw').textContent = 'Cached';
+        } else if ('serviceWorker' in navigator) {
+          $('diag-sw').textContent = 'Standby';
+        } else {
+          $('diag-sw').textContent = 'Unsupported';
         }
-        return 0;
       }
 
-      function forceRefresh() {
-        $('upd-msg').textContent = 'Refreshing offline cache...';
+      function applyUpdateReload() {
+        var tasks = [];
         try {
-          var tasks = [];
-          if (window.caches && caches.keys) {
-            tasks.push(caches.keys().then(function (ks) {
-              return Promise.all(ks.map(function (k) { return caches.delete(k); }));
-            }));
+          if ('caches' in window) {
+            tasks.push(caches.open('time-calc-v' + APP_VER).then(function (c) {
+              return fetch('./index.html?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+                if (r.ok) {
+                  return Promise.all([c.put('./index.html', r.clone()), c.put('./', r.clone())]);
+                }
+              });
+            }).catch(function () {}));
           }
-          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-            tasks.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
-              return Promise.all(regs.map(function (r) { return r.update(); }));
-            }));
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+            tasks.push(navigator.serviceWorker.getRegistration().then(function (reg) {
+              if (reg) return reg.update().catch(function () {});
+            }).catch(function () {}));
           }
-          Promise.all(tasks).finally(function () { window.location.reload(); });
-        } catch (e) { window.location.reload(); }
+        } catch (e) {}
+
+        Promise.all(tasks).finally(function () {
+          try {
+            var base = window.location.href.split('?')[0];
+            window.location.replace(base + '?v=' + Date.now());
+          } catch (e) {
+            window.location.reload();
+          }
+        });
       }
 
-      function checkUpdate(manual) {
-        if (st.remoteVer && manual) { forceRefresh(); return; }
-        if (manual) $('upd-msg').textContent = 'Checking for updates...';
+      function checkForUpdate(manual) {
+        if (navigator.onLine === false) {
+          if (manual) $('upd-msg').textContent = 'Offline right now. Connect to check for updates.';
+          return;
+        }
+        if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+          if (manual) $('upd-msg').textContent = 'Preview mode (v' + APP_VER + '). Host on HTTPS for live updates.';
+          return;
+        }
+        if (manual) $('upd-msg').textContent = 'Checking server for newer version...';
+
+        fetch('./index.html?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) { return res.ok ? res.text() : null; })
+          .then(function (html) {
+            if (!html) {
+              if (manual) $('upd-msg').textContent = 'Could not reach server. Running v' + APP_VER + '.';
+              return;
+            }
+            var m = html.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
+            var remoteVer = m ? m[1].trim() : null;
+            if (remoteVer && remoteVer !== APP_VER) {
+              pendingVer = remoteVer;
+              updateStatusPill();
+              $('upd-banner-sub').textContent = 'v' + remoteVer + ' is ready (current: v' + APP_VER + ').';
+              $('upd-banner').classList.remove('hidden');
+              $('upd-msg').textContent = 'Update found: v' + remoteVer + '. Tap Install Update below.';
+              $('btn-check-upd').textContent = 'Install Update (v' + remoteVer + ')';
+            } else if (manual) {
+              $('upd-msg').textContent = 'You are up to date on v' + APP_VER + '.';
+              showToast('Up to date (v' + APP_VER + ')');
+            }
+          })
+          .catch(function () {
+            if (manual) $('upd-msg').textContent = 'Update check skipped (offline or local preview).';
+          });
+      }
+
+      $('btn-check-upd').addEventListener('click', function () {
+        if (pendingVer) applyUpdateReload();
+        else checkForUpdate(true);
+      });
+      $('btn-upd-now').addEventListener('click', applyUpdateReload);
+      $('btn-force-cache').addEventListener('click', function () {
+        showToast('Refreshing cache...');
+        applyUpdateReload();
+      });
+
+      window.addEventListener('online', function () { updateStatusPill(); checkForUpdate(false); });
+      window.addEventListener('offline', updateStatusPill);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkForUpdate(false);
+      });
+
+      // GENERATE CRISP 180x180 iOS APPLE-TOUCH-ICON VIA OFFSCREEN CANVAS
+      function buildTouchIcon() {
         try {
-          fetch('./index.html?t=' + Date.now(), { cache: 'no-store' })
-            .then(function (r) { return r.ok ? r.text() : ''; })
-            .then(function (html) {
-              var m = html.match(/name=["']app-version["'][^>]*content=["']([^"']+)["']/i);
-              if (m && m[1] && cmpVer(m[1], APP_VER) > 0) {
-                st.remoteVer = m[1];
-                $('upd-banner-title').textContent = 'Update Available (v' + m[1] + ')';
-                $('upd-banner').classList.remove('hidden');
-                $('upd-msg').textContent = 'New version v' + m[1] + ' is ready to install.';
-                updateDiag();
-              } else if (manual) {
-                $('upd-msg').textContent = 'You are on the latest version (v' + APP_VER + ').';
-              }
-            })
-            .catch(function () { if (manual) $('upd-msg').textContent = 'Offline or local preview — cannot check remote.'; });
+          var c = document.createElement('canvas');
+          c.width = 180;
+          c.height = 180;
+          var ctx = c.getContext('2d');
+          if (!ctx) return;
+          var g = ctx.createLinearGradient(0, 0, 180, 180);
+          g.addColorStop(0, '#1c2233');
+          g.addColorStop(1, '#090a0f');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 180, 180);
+          ctx.strokeStyle = '#ff9f0a';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.arc(90, 90, 56, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = '#f4f6fb';
+          ctx.lineWidth = 9;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(90, 90);
+          ctx.lineTo(90, 54);
+          ctx.moveTo(90, 90);
+          ctx.lineTo(120, 108);
+          ctx.stroke();
+          $('apple-icon').href = c.toDataURL('image/png');
         } catch (e) {}
       }
 
-      $('btn-check-upd').addEventListener('click', function () { checkUpdate(true); });
-      $('btn-force-cache').addEventListener('click', forceRefresh);
-      $('btn-upd-now').addEventListener('click', forceRefresh);
+      function initServiceWorker() {
+        try {
+          if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+            navigator.serviceWorker.register('./sw.js').then(function (reg) {
+              updateStatusPill();
+              reg.addEventListener('updatefound', function () {
+                checkForUpdate(false);
+              });
+            }).catch(function () {});
+          }
+        } catch (e) {}
+      }
 
-      window.addEventListener('online', function () { updateDiag(); checkUpdate(false); });
-      window.addEventListener('offline', updateDiag);
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) checkUpdate(false); });
-
-      try {
-        if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-          navigator.serviceWorker.register('./sw.js').then(function () {
-            st.swReady = true; updateDiag();
-          }).catch(function () {});
-        }
-      } catch (e) {}
-
-      // INIT
+      // BOOT
       syncBetweenInputs();
       renderAll();
-      updateDiag();
-      setTimeout(function () { checkUpdate(false); }, 1500);
+      updateStatusPill();
+
+      window.addEventListener('load', function () {
+        buildTouchIcon();
+        initServiceWorker();
+        setTimeout(function () { checkForUpdate(false); }, 1800);
+      });
     })();
   </script>
 </body>
